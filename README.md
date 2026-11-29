@@ -16,7 +16,8 @@ Cloudflare Pages.
 | `data/events.json` | Sectionals and regionals |
 | `data/rankings.json` | New member rankings by month |
 | `data/site.json` | News, officers, board, committees, contacts, links, In Memoriam PDFs, masterpoint race links |
-| `img/` | Flyers and photos |
+| `img/` | Flyer images and photos |
+| `docs/` | PDFs: tournament flyers and In Memoriam lists |
 
 ## Pages
 
@@ -50,6 +51,10 @@ Add a tournament (`data/events.json`). Events disappear from the site automatica
 }
 ```
 
+To add a PDF (a flyer, a new In Memoriam list), put it in `docs/` with a lowercase,
+hyphenated name such as `in-memoriam-2026.pdf`, then link it from the data file as
+`"docs/in-memoriam-2026.pdf"`.
+
 Club flags: `"seasonal": true` shows a Seasonal badge; `"stale": true` shows "Check before going"
 and hides the club from the home page; `"note"` shows a line of extra detail.
 
@@ -67,6 +72,6 @@ python3 -m http.server 8000
 - The Dennis 499er listing still shows 2023 dates; it's flagged "Check before going".
 - Several clubs have no listed phone or contact; New England Chinese Bridge has no contact at all.
 - The Education Resources page on BridgeWebs had questions but no working links; the Learn page replaces it.
-- In Memoriam PDFs, the December flyer and the old results archive still link to bridgewebs.com.
-  Copy those files into `img/` (or a `docs/` folder) before the BridgeWebs site is retired.
+- The "Older EMBA results archive" link still points to bridgewebs.com. It will break when the
+  BridgeWebs site is retired; results since then are on ACBL Live.
 - Session start times aren't on the BridgeWebs calendar, so the Tournaments page points to each flyer for times.
