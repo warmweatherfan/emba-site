@@ -1,0 +1,100 @@
+{
+  "contacts": {
+    "webmaster": { "name": "Gary Peterson", "email": "gspeterson7@gmail.com" },
+    "clubCoordinator": { "name": "Lynn Duncan", "email": "lynnduncan@verizon.net" }
+  },
+  "news": [
+    {
+      "date": "2026-11", "title": "December Sectional in Watertown",
+      "body": "The Winter Sectional is December 12 and 13 at the Armenian Cultural Center, 47 Nichols Ave, Watertown. Silver Point Pairs on Saturday, Silver Point Teams on Sunday.",
+      "link": { "href": "https://www.bridgewebs.com/emba/WatertownMA_Dec2026.pdf", "text": "Schedule (PDF)" },
+      "image": "img/watertownma_dec2026.jpg"
+    },
+    {
+      "date": "2026-10", "title": "A tribute to Bobbi Arbetter",
+      "body": "At our October Sectional, EMBA paid tribute to Bobbi Arbetter.",
+      "image": "img/BobbiArbetterTribute.jpg"
+    },
+    {
+      "date": "2026-04", "title": "Belmont Bridge Club moves to Arlington",
+      "body": "The Belmont Bridge Club now plays at St Camillus Church, 1175 Concord Turnpike (Route 2), Arlington. Game time is Wednesdays at 12:30 pm. Questions go to Ann Marie Gruber, 617-257-1833.",
+      "tag": "Club news"
+    },
+    {
+      "date": "2026-03", "title": "Sagamore Bridge Club opens with three games",
+      "body": "Stan Piltch has opened the Sagamore Bridge Club: Monday and Friday at 12:15 pm at St Peter's Church, Osterville, and Thursday at 10:15 am at Zion Lutheran Church, Plymouth.",
+      "link": { "href": "https://www.sagamorebridgeclub.net/", "text": "sagamorebridgeclub.net" },
+      "tag": "Club news"
+    },
+    {
+      "date": "2026-02", "title": "Weston Tuesday game goes to 24 boards",
+      "body": "The Weston Bridge Club (part of Metrowest Bridge) has expanded its Tuesday morning game to a full three hours, 24 boards, starting at 9:30 am.",
+      "tag": "Club news"
+    }
+  ],
+  "memoriam": [
+    { "year": 2025, "href": "https://www.bridgewebs.com/emba/InMemoriam2025_Revised.pdf" },
+    { "year": 2024, "href": "https://www.bridgewebs.com/emba/InMemoriam2024.pdf" },
+    { "year": 2023, "href": "https://www.bridgewebs.com/emba/InMemoriam2023Updated.pdf" },
+    { "year": 2022, "href": "https://www.bridgewebs.com/emba/InMemoriam2022.pdf" },
+    { "year": 2021, "href": "https://www.bridgewebs.com/emba/InMemoriam2021.pdf" },
+    { "year": 2020, "href": "https://www.bridgewebs.com/emba/InMemoriam2020.pdf" }
+  ],
+  "officers": [
+    { "role": "President", "name": "Lynn Duncan" },
+    { "role": "Vice President", "name": "Stan Piltch" },
+    { "role": "Secretary", "name": "Rita Vachani" },
+    { "role": "Treasurer", "name": "Walt Fey" }
+  ],
+  "board": ["David Aronson", "Natalie Bassil", "Curtis Barton", "Peter Clay", "Brenda Montague", "Richard Giles", "Dori Senerchia", "Rick Howard", "Rob Jones", "Neil Montague", "Jen Reidy", "Tom Shea", "Carolyn Bitetti", "Abhijit Dutta", "Sam Gallo", "Max Senter", "Sue Geer", "Mary Schaeffer", "Hardin Matthews", "Jo Megna-Wallace", "Muriel Golden"],
+  "committees": [
+    { "name": "Appeals", "chair": "Adam Grossack", "members": [] },
+    { "name": "Audit", "chair": "David Aronson", "members": [] },
+    { "name": "Clubs in EMBA", "chair": null, "members": [], "vacant": true },
+    { "name": "District Board of Delegates", "chair": null, "members": ["David Aronson", "Carolyn Bitetti", "Peter Clay", "Lynn Duncan", "Abhijit Dutta", "Sam Gallo", "Paul Harris", "Sabrina Miles", "Brenda Montague", "Stan Piltch", "Rita Vachani"], "alternates": ["Neil Montague", "Linda Robinson", "Saul Agranoff", "Stuart Whittle", "Hardin Matthews"] },
+    { "name": "District Executive Committee", "chair": null, "members": ["Lynn Duncan", "Brenda Montague", "Curtis Barton"] },
+    { "name": "District Nominating", "chair": null, "members": ["Brenda Montague"] },
+    { "name": "Educational Liaison", "chair": null, "members": ["Tom Shea", "Sam Gallo", "Jen Reidy", "Rick Howard"] },
+    { "name": "Finance", "chair": "Richard Giles", "members": ["Walt Fey", "Abhijit Dutta", "David Aronson", "Peter Clay", "Linda Robinson"] },
+    { "name": "Flyers", "chair": null, "members": ["Sue Geer"] },
+    { "name": "Membership", "chair": "Rita Vachani", "members": ["Abhijit Dutta", "Carolyn Bitetti"] },
+    { "name": "Newcomers", "chair": "Natalie Bassil", "members": [] },
+    { "name": "Nominating / Election", "chair": "Jo Megna-Wallace", "members": ["Stan Piltch"] },
+    { "name": "Partnership", "chair": "Lynn Duncan", "members": [] },
+    { "name": "Publicity", "chair": "Rob Jones", "members": ["Lynn Duncan", "Carolyn Bitetti", "Sue Geer"] },
+    { "name": "Recorder", "chair": "Neil Montague", "members": [] },
+    { "name": "STAC Coordinator", "chair": "Timothy Wright", "members": [] },
+    { "name": "Seeding", "chair": "Sheila Gabay", "members": [] },
+    { "name": "Tournament", "chair": "Stan Piltch", "members": ["Lynn Duncan", "Saul Agranoff", "David Aronson", "Cathy Cooper", "David Metcalf", "Rita Vachani", "Abhijit Dutta", "Rob Jones", "Hardin Matthews", "Curtis Barton"] },
+    { "name": "Tournament Liaison", "chair": null, "members": [], "vacant": true },
+    { "name": "Unit Tournament Coordinator", "chair": null, "members": ["Saul Agranoff"] },
+    { "name": "Unit-Wide Games", "chair": null, "members": ["Tim Hill"] },
+    { "name": "Webmaster", "chair": "Gary Peterson", "members": [] }
+  ],
+  "links": [
+    { "group": "Bridge organizations", "items": [
+      { "text": "American Contract Bridge League (ACBL)", "href": "https://www.acbl.org/" },
+      { "text": "District 25 (New England)", "href": "https://nebridge.org/" },
+      { "text": "Bridge Base Online", "href": "https://www.bridgebase.com/" }
+    ]},
+    { "group": "Other New England units", "items": [
+      { "text": "Unit 113, Central Massachusetts", "href": "https://www.bridgewebs.com/centralmass" },
+      { "text": "Unit 126, Connecticut", "href": "http://www.ctbridge.org/" },
+      { "text": "Unit 145, Rhode Island", "href": "http://www.ribridge.org/" },
+      { "text": "Unit 150, New Hampshire", "href": "https://www.nhbridge.com/" },
+      { "text": "Unit 175, Vermont", "href": "http://vtbridge.org/" },
+      { "text": "Unit 189, Maine", "href": "https://www.bridgewebs.com/unit189/" }
+    ]},
+    { "group": "Neighboring districts", "items": [
+      { "text": "District 3: Eastern New York and New Jersey", "href": "http://www.bridge-district3.org/index.php" },
+      { "text": "District 4: Central NY, Eastern PA, Delaware, Southern NJ", "href": "http://www.district4.info/" },
+      { "text": "Gatlinburg, TN Regional", "href": "http://gatlinburgregional.org/" }
+    ]}
+  ],
+  "races": {
+    "lifetime": "https://web3.acbl.org/mpraces/?year=2025&unit=108&race=500&showDeceased=Y",
+    "nifty": "https://web3.acbl.org/mpraces/?year={year}&unit=108&race=MM&showDeceased=Y",
+    "aceOfClubs": "https://web2.acbl.org/As400/mpraces/unit/{year}/ac108.htm",
+    "years": [2025, 2024, 2023, 2022, 2021, 2020, 2019]
+  }
+}

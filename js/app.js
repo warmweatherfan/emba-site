@@ -1,0 +1,388 @@
+/* EMBA site. All content lives in /data/*.json; this script only renders it. */
+(function () {
+  "use strict";
+
+  var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  var DAY_NAMES = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var REGIONS = ["Greater Boston", "MetroWest", "North Shore", "South Shore", "Cape & Islands"];
+  var LM_RANKS = /Life Master|Grand Life Master/;
+
+  var data = null;
+  var view = document.getElementById("view");
+  var dialog = document.getElementById("club-dialog");
+
+  var play = { day: todayKey(), region: "All", when: "any", newcomer: false, q: "" };
+  var rank = { q: "", month: "all" };
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function todayKey() { return DAYS[(new Date().getDay() + 6) % 7]; }
+  function parseDate(iso) { var p = iso.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2] || 1); }
+  function startOfToday() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function daysUntil(iso) { return Math.round((parseDate(iso) - startOfToday()) / 86400000); }
+  function fmtTime(t) {
+    var p = t.split(":").map(Number), h = p[0], m = p[1];
+    var suffix = h >= 12 ? "pm" : "am";
+    var hh = h % 12 === 0 ? 12 : h % 12;
+    return hh + ":" + String(m).padStart(2, "0") + " " + suffix;
+  }
+  function timeBand(t) { var h = Number(t.split(":")[0]); return h < 12 ? "morning" : h < 17 ? "afternoon" : "evening"; }
+  function fmtShort(iso) { var d = parseDate(iso); return DAY_NAMES[DAYS[(d.getDay() + 6) % 7]].slice(0, 3) + " " + MONTHS[d.getMonth()].slice(0, 3) + " " + d.getDate(); }
+  function fmtMonth(ym) { var p = ym.split("-").map(Number); return MONTHS[p[1] - 1] + " " + p[0]; }
+  function fmtRange(ev) {
+    var a = parseDate(ev.start), b = parseDate(ev.end);
+    var ma = MONTHS[a.getMonth()], mb = MONTHS[b.getMonth()];
+    if (ev.start === ev.end) return ma + " " + a.getDate() + ", " + a.getFullYear();
+    if (a.getMonth() === b.getMonth()) return ma + " " + a.getDate() + "–" + b.getDate() + ", " + a.getFullYear();
+    return ma + " " + a.getDate() + " – " + mb + " " + b.getDate() + ", " + b.getFullYear();
+  }
+  function mapsUrl(addr) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr); }
+  function gcalUrl(ev) {
+    var end = parseDate(ev.end); end.setDate(end.getDate() + 1);
+    var ymd = function (d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"); };
+    var details = ev.sessions.length ? ev.sessions.map(function (s) { return fmtShort(s.date) + ": " + s.name; }).join("\n") : ev.kind;
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent("EMBA: " + ev.title) +
+      "&dates=" + ymd(parseDate(ev.start)) + "/" + ymd(end) +
+      "&location=" + encodeURIComponent(ev.address) +
+      "&details=" + encodeURIComponent(details);
+  }
+  function ext(href, text, cls) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener"' + (cls ? ' class="' + cls + '"' : "") + ">" + text + "</a>"; }
+  function upcoming() { return data.events.filter(function (e) { return daysUntil(e.end) >= 0; }); }
+  function allGames() {
+    var out = [];
+    data.clubs.forEach(function (c) { c.games.forEach(function (g) { out.push({ club: c, game: g }); }); });
+    return out.sort(function (a, b) { return a.game.time.localeCompare(b.game.time); });
+  }
+  function storage(key, val) {
+    try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; }
+  }
+
+  /* ---------- home ---------- */
+  function renderHome() {
+    var tk = todayKey();
+    var today = allGames().filter(function (x) { return x.game.day === tk && !x.club.stale; });
+    var next = upcoming()[0];
+    var news = data.site.news.slice(0, 4);
+
+    var todayList = today.length ? today.map(function (x) {
+      return '<li><span class="t">' + fmtTime(x.game.time) + '</span><span class="c"><strong>' + esc(x.club.name) +
+        "</strong>" + esc(x.club.town) + " &middot; " + esc(x.game.label) + (x.club.seasonal ? ' <span class="badge">Seasonal</span>' : "") + "</span></li>";
+    }).join("") : '<li><span class="t">&mdash;</span><span class="c">No club games are listed for today. Try tomorrow, or play online on Bridge Base Online.</span></li>';
+
+    var nextHtml = "";
+    if (next) {
+      var n = daysUntil(next.start);
+      var countdown = n <= 0 ? "<b>Now</b><span>In progress</span>" : "<b>" + n + "</b><span>" + (n === 1 ? "day to go" : "days to go") + "</span>";
+      nextHtml = '<section class="next-event" aria-label="Next tournament"><div class="countdown">' + countdown +
+        '</div><div style="display:grid;gap:6px;min-width:0"><span class="eyebrow">Next tournament &middot; ' + esc(next.kind) + "</span><h2>" +
+        esc(next.title) + "</h2><p>" + fmtRange(next) + " &middot; " + esc(next.venue) + (next.venue !== next.address ? ", " + esc(next.address) : "") +
+        '</p></div><a class="btn" href="#tournaments">Details and schedule</a></section>';
+    }
+
+    view.innerHTML =
+      '<section class="hero">' +
+        '<div class="hero-intro">' +
+          '<span class="eyebrow">ACBL Unit 108 &middot; District 25</span>' +
+          "<h1>Bridge is played somewhere in Eastern Massachusetts <span class=\"suit-red\">every day</span>.</h1>" +
+          "<p>" + data.clubs.length + " clubs from Cambridge to Nantucket run duplicate games every week. Find one near you, come to a sectional, or learn the game from scratch.</p>" +
+          '<div class="btn-row"><a class="btn" href="#play">Find a game</a><a class="btn ghost" href="#learn">New to bridge?</a></div>' +
+        "</div>" +
+        '<section class="today" aria-labelledby="today-h"><div class="today-head"><h2 id="today-h">Games today</h2><span class="eyebrow">' +
+          DAY_NAMES[tk] + "</span></div><ol>" + todayList + '</ol><div class="today-foot"><a href="#play">See the full weekly schedule &rarr;</a></div></section>' +
+      "</section>" +
+      nextHtml +
+      '<nav class="quick" aria-label="Sections">' +
+        '<a href="#play"><span class="s" aria-hidden="true">&#9827;</span><strong>Play</strong><span>Club games by day, town and time</span></a>' +
+        '<a href="#tournaments"><span class="s r" aria-hidden="true">&#9830;</span><strong>Tournaments</strong><span>EMBA sectionals and District 25 regionals</span></a>' +
+        '<a href="#learn"><span class="s r" aria-hidden="true">&#9829;</span><strong>Learn</strong><span>Lessons, teachers and newcomer games</span></a>' +
+        '<a href="#members"><span class="s" aria-hidden="true">&#9824;</span><strong>Members</strong><span>New ranks, masterpoint races, In Memoriam</span></a>' +
+      "</nav>" +
+      '<section class="section"><div class="section-head"><h2>News</h2></div><div class="news">' +
+        news.map(newsCard).join("") + "</div></section>";
+  }
+  function newsCard(n) {
+    return "<article><div class=\"when\"><span class=\"eyebrow\">" + fmtMonth(n.date) + "</span>" + (n.tag ? '<span class="badge">' + esc(n.tag) + "</span>" : "") +
+      "</div><h3>" + esc(n.title) + "</h3><p>" + esc(n.body) + "</p>" +
+      (n.image ? '<img src="' + esc(n.image) + '" alt="' + esc(n.title) + '" loading="lazy">' : "") +
+      (n.link ? "<p>" + ext(n.link.href, esc(n.link.text)) + "</p>" : "") + "</article>";
+  }
+
+  /* ---------- play ---------- */
+  function renderPlay() {
+    var tk = todayKey();
+    var dayChips = '<button class="chip" type="button" data-day="All" aria-pressed="' + (play.day === "All") + '">Any day</button>' +
+      DAYS.map(function (d) {
+        return '<button class="chip" type="button" data-day="' + d + '" aria-pressed="' + (play.day === d) + '">' + d + (d === tk ? '<span class="today-dot" title="Today"></span>' : "") + "</button>";
+      }).join("");
+    var whenChips = [["any", "Any time"], ["morning", "Morning"], ["afternoon", "Afternoon"], ["evening", "Evening"]].map(function (w) {
+      return '<button class="chip" type="button" data-when="' + w[0] + '" aria-pressed="' + (play.when === w[0]) + '">' + w[1] + "</button>";
+    }).join("");
+    var regionOpts = ["All"].concat(REGIONS).map(function (r) {
+      return '<option value="' + esc(r) + '"' + (play.region === r ? " selected" : "") + ">" + (r === "All" ? "All regions" : esc(r)) + "</option>";
+    }).join("");
+
+    view.innerHTML =
+      '<header class="page-head"><span class="eyebrow">&#9827; Play</span><h1>Find a game</h1>' +
+      "<p>Every ACBL-sanctioned club game in the unit. Pick a day to see games in start-time order, or choose Any day for the weekly grid.</p></header>" +
+      '<section class="filters" aria-label="Filters">' +
+        '<div class="filter-row"><span id="lbl-day">Day</span><div class="chips" role="group" aria-labelledby="lbl-day">' + dayChips + "</div></div>" +
+        '<div class="filter-row"><span id="lbl-when">Time</span><div class="chips" role="group" aria-labelledby="lbl-when">' + whenChips + "</div></div>" +
+        '<div class="filter-row"><label for="f-region">Region</label><select id="f-region">' + regionOpts + "</select></div>" +
+        '<div class="filter-row"><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Town or club name" value="' + esc(play.q) + '"></div>' +
+        '<div class="filter-row"><span>Level</span><label class="check"><input id="f-new" type="checkbox"' + (play.newcomer ? " checked" : "") + "> Newcomer-friendly only (499er, novice, lessons, relaxed)</label></div>" +
+      "</section>" +
+      '<section class="section" aria-live="polite"><div class="section-head"><h2 id="play-h"></h2><span class="result-count" id="play-count"></span></div><div id="play-results"></div></section>' +
+      '<p class="muted">Club details change. Something out of date? Email ' + esc(data.site.contacts.clubCoordinator.name) + ", our club coordinator, at <strong>" +
+        esc(data.site.contacts.clubCoordinator.email) + "</strong>.</p>";
+
+    view.querySelectorAll("[data-day]").forEach(function (b) { b.addEventListener("click", function () { play.day = b.dataset.day; renderPlay(); }); });
+    view.querySelectorAll("[data-when]").forEach(function (b) { b.addEventListener("click", function () { play.when = b.dataset.when; renderPlay(); }); });
+    document.getElementById("f-region").addEventListener("change", function (e) { play.region = e.target.value; drawPlayResults(); });
+    document.getElementById("f-new").addEventListener("change", function (e) { play.newcomer = e.target.checked; drawPlayResults(); });
+    document.getElementById("f-q").addEventListener("input", function (e) { play.q = e.target.value; drawPlayResults(); });
+    drawPlayResults();
+  }
+  function gameMatches(x) {
+    var q = play.q.trim().toLowerCase();
+    if (play.day !== "All" && x.game.day !== play.day) return false;
+    if (play.when !== "any" && timeBand(x.game.time) !== play.when) return false;
+    if (play.region !== "All" && x.club.region !== play.region) return false;
+    if (play.newcomer && !x.game.newcomer) return false;
+    if (q && (x.club.name + " " + x.club.town + " " + (x.club.venue || "")).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  }
+  function drawPlayResults() {
+    var games = allGames().filter(gameMatches);
+    var out = document.getElementById("play-results");
+    var h = document.getElementById("play-h"), count = document.getElementById("play-count");
+    if (play.day !== "All") {
+      h.textContent = DAY_NAMES[play.day] + " games";
+      count.textContent = games.length + (games.length === 1 ? " game" : " games");
+      out.innerHTML = games.length ? '<div class="games">' + games.map(gameCard).join("") + "</div>" : emptyState();
+    } else {
+      var ids = {}; games.forEach(function (x) { ids[x.club.id] = true; });
+      var clubs = data.clubs.filter(function (c) { return ids[c.id]; });
+      h.textContent = "Weekly schedule";
+      count.textContent = clubs.length + (clubs.length === 1 ? " club" : " clubs");
+      out.innerHTML = clubs.length ? clubTable(clubs, games) : emptyState();
+    }
+    out.querySelectorAll("[data-club]").forEach(function (b) { b.addEventListener("click", function () { openClub(b.dataset.club); }); });
+  }
+  function emptyState() { return '<div class="empty">No games match these filters. Try another day, or clear the search.</div>'; }
+  function gameCard(x) {
+    var c = x.club, g = x.game;
+    var badges = (g.newcomer ? '<span class="badge new">Newcomer-friendly</span>' : "") + (c.seasonal ? '<span class="badge">Seasonal</span>' : "") + (c.stale ? '<span class="badge warn">Check before going</span>' : "");
+    return '<article class="game"><div class="time">' + fmtTime(g.time) + "<small>" + timeBand(g.time) + '</small></div><div class="body"><h3>' + esc(c.name) + badges + "</h3>" +
+      "<div>" + esc(g.label) + '</div><div class="meta">' + esc(c.town) + " &middot; " + esc(c.venue ? c.venue + ", " : "") + esc(c.address) + "</div>" +
+      (c.note ? '<div class="meta">' + esc(c.note) + "</div>" : "") + "</div>" +
+      '<div class="actions"><button class="btn sm" type="button" data-club="' + esc(c.id) + '">Club details</button>' + ext(mapsUrl(c.address), "Directions", "btn ghost sm") + "</div></article>";
+  }
+  function clubTable(clubs, games) {
+    var rows = clubs.map(function (c) {
+      var days = {}; games.forEach(function (x) { if (x.club.id === c.id) days[x.game.day] = true; });
+      return '<tr><td class="name"><button class="link" type="button" data-club="' + esc(c.id) + '">' + esc(c.name) + "</button>" +
+        (c.stale ? ' <span class="badge warn">Check</span>' : "") + (c.seasonal ? ' <span class="badge">Seasonal</span>' : "") +
+        "</td><td>" + esc(c.town) + '<div class="muted" style="font-size:.85rem">' + esc(c.region) + "</div></td>" +
+        DAYS.map(function (d) { return '<td class="d">' + (days[d] ? '<span class="pip" title="' + DAY_NAMES[d] + '"></span><span class="skip">' + DAY_NAMES[d] + "</span>" : '<span class="pip off" aria-hidden="true"></span>') + "</td>"; }).join("") + "</tr>";
+    }).join("");
+    return '<div class="club-table-wrap"><table class="club-table"><thead><tr><th>Club</th><th>Town</th>' +
+      DAYS.map(function (d) { return '<th class="d">' + d.charAt(0) + "</th>"; }).join("") + "</tr></thead><tbody>" + rows + "</tbody></table></div>";
+  }
+  function openClub(id) {
+    var c = data.clubs.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    var sched = DAYS.map(function (d) { return c.games.filter(function (g) { return g.day === d; }); })
+      .reduce(function (a, b) { return a.concat(b); }, [])
+      .map(function (g) { return '<li><span class="dy">' + g.day + '</span><span class="t">' + fmtTime(g.time) + "</span><span>" + esc(g.label) + "</span></li>"; }).join("");
+    var kv = "";
+    if (c.venue) kv += "<dt>Venue</dt><dd>" + esc(c.venue) + "</dd>";
+    kv += "<dt>Address</dt><dd>" + esc(c.address) + "</dd>";
+    if (c.contact) kv += "<dt>Contact</dt><dd>" + esc(c.contact) + "</dd>";
+    if (c.phone) kv += '<dt>Phone</dt><dd><a href="tel:' + esc(c.phone.replace(/\D/g, "")) + '">' + esc(c.phone) + "</a></dd>";
+    if (c.email) kv += '<dt>Email</dt><dd><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a><button class="copy" type="button" data-copy="' + esc(c.email) + '">Copy</button></dd>';
+    dialog.innerHTML = '<div class="dialog-inner"><div class="dialog-top"><div><span class="eyebrow">' + esc(c.town) + " &middot; " + esc(c.region) +
+      '</span><h2 id="club-dialog-title">' + esc(c.name) + '</h2></div><button class="close" type="button" aria-label="Close">&times;</button></div>' +
+      (c.note ? '<p class="callout" style="padding:12px 16px">' + esc(c.note) + "</p>" : "") +
+      "<div><h3 style=\"margin-bottom:8px\">Weekly games</h3><ul class=\"schedule\">" + sched + "</ul></div>" +
+      '<dl class="kv">' + kv + "</dl>" +
+      '<div class="btn-row">' + ext(mapsUrl(c.address), "Directions", "btn") + (c.web ? ext(c.web, "Club website", "btn ghost") : "") +
+      (c.acbl ? ext(c.acbl, "Results on ACBL", "btn ghost") : "") + "</div></div>";
+    dialog.querySelector(".close").addEventListener("click", function () { dialog.close(); });
+    dialog.querySelectorAll("[data-copy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var done = function () { b.textContent = "Copied"; };
+        if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function () { selectText(b.previousElementSibling); });
+        else selectText(b.previousElementSibling);
+      });
+    });
+    if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
+  }
+  function selectText(el) { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+
+  /* ---------- tournaments ---------- */
+  function renderTournaments() {
+    var list = upcoming();
+    var events = list.map(function (ev, i) {
+      var d = parseDate(ev.start);
+      var silver = ev.sessions.some(function (s) { return /Silver/.test(s.name); });
+      var sessions = ev.sessions.length ? '<ul class="sessions">' + ev.sessions.map(function (s) {
+        return '<li><span class="dt">' + fmtShort(s.date) + "</span><span>" + esc(s.name) + "</span></li>";
+      }).join("") + "</ul>" : "<p>Five days of pairs and team events. See the District 25 site for the schedule.</p>";
+      return '<article class="event' + (i === 0 ? " featured" : "") + '"><div class="datebox"><span class="m">' + MONTHS[d.getMonth()].slice(0, 3) +
+        '</span><span class="d">' + d.getDate() + (ev.end !== ev.start ? "–" + parseDate(ev.end).getDate() : "") + '</span><span class="y">' + d.getFullYear() + "</span></div>" +
+        '<div class="body"><div class="title-row"><h3>' + esc(ev.title) + '</h3><span class="badge">' + esc(ev.kind) + "</span>" +
+        (silver ? '<span class="badge silver">Silver points</span>' : "") + (ev.kind === "Regional" ? '<span class="badge gold">Gold points</span>' : "") + "</div>" +
+        '<div class="muted">' + fmtRange(ev) + " &middot; " + esc(ev.venue) + (ev.venue !== ev.address ? ", " + esc(ev.address) : "") + "</div>" + sessions +
+        '<div class="btn-row">' + ext(gcalUrl(ev), "Add to Google Calendar", "btn sm") + ext(mapsUrl(ev.address), "Directions", "btn ghost sm") +
+        (ev.flyer ? ext(ev.flyer, "Flyer and session times (PDF)", "btn ghost sm") : "") + (ev.link ? ext(ev.link, "District 25 website", "btn ghost sm") : "") +
+        "</div></div></article>";
+    }).join("");
+    var media = list.filter(function (e) { return e.image; }).slice(0, 2).map(function (e) {
+      return '<figure><img src="' + esc(e.image) + '" alt="Flyer for the ' + esc(e.title) + '" loading="lazy"><figcaption>' + esc(e.title) + ", " + fmtRange(e) + "</figcaption></figure>";
+    }).join("");
+
+    view.innerHTML =
+      '<header class="page-head"><span class="eyebrow"><span class="suit-red">&#9830;</span> Tournaments</span><h1>Tournaments</h1>' +
+      "<p>EMBA runs a sectional about every two months, most at the Armenian Cultural Center in Watertown. Sectionals award silver points; District 25 regionals award gold and red.</p></header>" +
+      '<section class="section"><div class="events">' + (events || '<div class="empty">No tournaments are scheduled yet.</div>') + "</div></section>" +
+      (media ? '<section class="section"><h2>Flyers</h2><div class="event-media">' + media + "</div></section>" : "") +
+      '<section class="section two-col"><div class="section"><h2>Results</h2><p>Sectional and regional results are posted to ACBL Live within hours of each session. Club game results are on each club\'s ACBL page, linked from <a href="#play">Find a game</a>.</p>' +
+        '<ul class="link-list">' + "<li>" + ext("https://live.acbl.org/", "ACBL Live tournament results") + "</li><li>" +
+        ext("https://www.bridgewebs.com/cgi-bin/bwor/bw.cgi?pid=display_past&wd=1&club=emba", "Older EMBA results archive") + "</li></ul></div>" +
+        '<div class="section"><h2>More tournaments</h2><ul class="link-list"><li>' + ext("https://calendar.nebridge.org/", "District 25 tournament calendar") +
+        "</li><li>" + ext("https://tournaments.acbl.org/", "ACBL tournament master schedule") + "</li></ul></div></section>";
+  }
+
+  /* ---------- learn ---------- */
+  function renderLearn() {
+    var nc = allGames().filter(function (x) { return x.game.newcomer && !x.club.stale; });
+    var ncList = nc.map(function (x) {
+      return "<li><a href=\"#play\" data-goto=\"" + x.game.day + "\"><span><strong>" + DAY_NAMES[x.game.day] + " " + fmtTime(x.game.time) + "</strong> &middot; " +
+        esc(x.club.name) + ", " + esc(x.club.town) + '<br><span class="muted">' + esc(x.game.label) + "</span></span></a></li>";
+    }).join("");
+    var liaisons = data.site.committees.filter(function (c) { return c.name === "Educational Liaison"; })[0];
+    var newcomers = data.site.committees.filter(function (c) { return c.name === "Newcomers"; })[0];
+
+    view.innerHTML =
+      '<header class="page-head"><span class="eyebrow"><span class="suit-red">&#9829;</span> Learn</span><h1>Learn to play bridge</h1>' +
+      "<p>You need three other people, a deck of cards and a few lessons. Our clubs and teachers will supply the first two.</p></header>" +
+      '<section class="steps">' +
+        '<div class="step"><span class="n">STEP 1</span><h3>Take a beginner course</h3><p>Most courses run six to eight weeks and assume no experience. ACBL-accredited teachers across the unit teach at clubs, libraries and senior centers.</p>' +
+          ext("https://www.acbl.org/learn/", "Find a teacher on ACBL", "btn sm") + "</div>" +
+        '<div class="step"><span class="n">STEP 2</span><h3>Play a newcomer game</h3><p>499er, novice and supervised games are limited to newer players. Some include a short lesson before play.</p><a class="btn sm" href="#play" data-newcomer="1">Show newcomer games</a></div>' +
+        '<div class="step"><span class="n">STEP 3</span><h3>Try a sectional</h3><p>Sectionals have events for every level. Pairs is the usual starting point; Swiss Teams puts you at a table with three partners.</p><a class="btn sm" href="#tournaments">Upcoming sectionals</a></div>' +
+      "</section>" +
+      '<section class="two-col"><div class="section"><h2>Newcomer-friendly games</h2><ul class="link-list">' + ncList + "</ul></div>" +
+      '<div class="section"><h2>Lessons for your group</h2><p>Want bridge lessons at your community center, senior center or school? Our education liaisons can connect you with a teacher.</p>' +
+        '<div class="callout"><h3>Education liaisons</h3><p>' + esc(liaisons.members.join(", ")) + "</p>" +
+        (newcomers ? "<p class=\"muted\">Newcomers chair: " + esc(newcomers.chair) + "</p>" : "") + "</div>" +
+        '<h3>Practice online</h3><p>Bridge Base Online has free robot games and casual tables at any hour.</p><p>' + ext("https://www.bridgebase.com/", "Play on Bridge Base Online") + "</p></div></section>";
+
+    view.querySelectorAll("[data-goto]").forEach(function (a) { a.addEventListener("click", function () { play.day = a.dataset.goto; play.newcomer = true; play.when = "any"; }); });
+    view.querySelectorAll("[data-newcomer]").forEach(function (a) { a.addEventListener("click", function () { play.day = "All"; play.newcomer = true; play.when = "any"; }); });
+  }
+
+  /* ---------- members ---------- */
+  function renderMembers() {
+    var months = data.rankings.map(function (m) { return m.month; });
+    var r = data.site.races;
+    view.innerHTML =
+      '<header class="page-head"><span class="eyebrow">&#9824; Members</span><h1>Members</h1><p>New ranks, masterpoint races and the people we remember.</p></header>' +
+      '<section class="section"><div class="section-head"><h2>New member rankings</h2><span class="result-count" id="rank-count"></span></div>' +
+        '<div class="filters"><div class="filter-row"><label for="r-q">Find a name</label><input id="r-q" type="search" placeholder="Type a name or a rank" value="' + esc(rank.q) + '"></div>' +
+        '<div class="filter-row"><label for="r-m">Month</label><select id="r-m"><option value="all">Past ' + months.length + " months</option>" +
+          months.map(function (m) { return '<option value="' + m + '"' + (rank.month === m ? " selected" : "") + ">" + fmtMonth(m) + "</option>"; }).join("") + "</select></div></div>" +
+        '<div id="rank-out"></div></section>' +
+      '<section class="two-col"><div class="section"><h2>Masterpoint races</h2>' +
+        "<p>" + ext(r.lifetime, "Lifetime EMBA masterpoint leaders") + "</p>" +
+        '<div><h3>Nifty 150</h3><p class="muted">Top point earners in the unit for the year</p><div class="years" style="margin-top:8px">' +
+          r.years.map(function (y) { return ext(r.nifty.replace("{year}", y), String(y), "chip"); }).join("") + "</div></div>" +
+        '<div><h3>Ace of Clubs</h3><p class="muted">Top earners of club masterpoints for the year</p><div class="years" style="margin-top:8px">' +
+          r.years.map(function (y) { return ext(r.aceOfClubs.replace("{year}", y), String(y), "chip"); }).join("") + "</div></div></div>" +
+      '<div class="section"><h2>In Memoriam</h2><p>We remember our EMBA friends who have passed. Each year opens a PDF.</p><div class="years">' +
+        data.site.memoriam.map(function (m) { return ext(m.href, String(m.year), "chip"); }).join("") + "</div>" +
+        '<h2 style="margin-top:16px">2025 EMBA winners</h2><figure style="margin:0"><img src="img/emba2025winners.png" alt="2025 EMBA award winners" loading="lazy" style="border-radius:8px;border:1px solid var(--line)"></figure></div></section>';
+
+    document.getElementById("r-q").addEventListener("input", function (e) { rank.q = e.target.value; drawRanks(); });
+    document.getElementById("r-m").addEventListener("change", function (e) { rank.month = e.target.value; drawRanks(); });
+    drawRanks();
+  }
+  function drawRanks() {
+    var q = rank.q.trim().toLowerCase(), rows = [];
+    data.rankings.forEach(function (m) {
+      if (rank.month !== "all" && m.month !== rank.month) return;
+      m.people.forEach(function (p) { if (!q || (p.name + " " + p.rank).toLowerCase().indexOf(q) !== -1) rows.push({ month: m.month, name: p.name, rank: p.rank }); });
+    });
+    var hi = function (s) {
+      if (!q) return esc(s);
+      var i = s.toLowerCase().indexOf(q);
+      return i === -1 ? esc(s) : esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + q.length)) + "</mark>" + esc(s.slice(i + q.length));
+    };
+    document.getElementById("rank-count").textContent = rows.length + (rows.length === 1 ? " player" : " players");
+    document.getElementById("rank-out").innerHTML = rows.length ?
+      '<div class="rank-table-wrap"><table class="rank-table"><thead><tr><th>Name</th><th>New rank</th><th>Month</th></tr></thead><tbody>' +
+      rows.map(function (x) { return "<tr><td>" + hi(x.name) + '</td><td class="' + (LM_RANKS.test(x.rank) ? "rank-tier-lm" : "") + '">' + hi(x.rank) + '</td><td class="mo">' + fmtMonth(x.month) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>" : '<div class="empty">No one matches that search in these months.</div>';
+  }
+
+  /* ---------- about ---------- */
+  function renderAbout() {
+    var s = data.site;
+    var committees = s.committees.map(function (c) {
+      var people = (c.chair ? '<span class="chair">' + esc(c.chair) + "</span>" : "") +
+        (c.members.length ? "<span>" + esc(c.members.join(", ")) + "</span>" : "") +
+        (c.alternates ? '<span class="muted">Alternates: ' + esc(c.alternates.join(", ")) + "</span>" : "") +
+        (c.vacant ? '<span class="muted">Vacant. Interested? Contact the president.</span>' : "");
+      return '<div class="committee"><h3>' + esc(c.name) + "</h3>" + people + "</div>";
+    }).join("");
+    view.innerHTML =
+      '<header class="page-head"><span class="eyebrow">About EMBA</span><h1>Who we are</h1>' +
+      "<p>The Eastern Massachusetts Bridge Association is ACBL Unit 108, part of District 25 (New England). Volunteers run our tournaments, support local clubs and promote the game.</p></header>" +
+      '<section class="section"><h2>Officers</h2><div class="officers">' + s.officers.map(function (o) { return '<div><span class="eyebrow">' + esc(o.role) + "</span><strong>" + esc(o.name) + "</strong></div>"; }).join("") + "</div>" +
+        '<h3>Board members</h3><div class="name-cloud">' + s.board.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div></section>" +
+      '<section class="section"><h2>Committees</h2><div class="committees">' + committees + "</div></section>" +
+      '<section class="two-col"><div class="section"><h2>Contact us</h2>' +
+        "<p>Website corrections and suggestions: <strong>" + esc(s.contacts.webmaster.name) + "</strong>, webmaster, at <strong>" + esc(s.contacts.webmaster.email) + "</strong></p>" +
+        "<p>Club listing updates: <strong>" + esc(s.contacts.clubCoordinator.name) + "</strong>, club coordinator, at <strong>" + esc(s.contacts.clubCoordinator.email) + "</strong></p></div>" +
+      '<div class="section"><h2>Useful links</h2>' + s.links.map(function (g) {
+        return "<div><h3 style=\"margin-bottom:4px\">" + esc(g.group) + '</h3><ul class="link-list">' + g.items.map(function (l) { return "<li>" + ext(l.href, esc(l.text)) + "</li>"; }).join("") + "</ul></div>";
+      }).join("") + "</div></section>";
+  }
+
+  /* ---------- router ---------- */
+  var ROUTES = { home: renderHome, play: renderPlay, tournaments: renderTournaments, learn: renderLearn, members: renderMembers, about: renderAbout };
+  function route() {
+    var name = (location.hash || "#home").slice(1);
+    if (!ROUTES[name]) name = "home";
+    if (dialog.open) dialog.close();
+    ROUTES[name]();
+    document.querySelectorAll(".nav a").forEach(function (a) {
+      if (a.getAttribute("href") === "#" + name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    document.title = (name === "home" ? "" : name.charAt(0).toUpperCase() + name.slice(1) + " · ") + "Eastern Massachusetts Bridge Association";
+  }
+  window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
+
+  /* ---------- text size ---------- */
+  var ts = document.getElementById("text-size");
+  function applySize(on) { document.documentElement.classList.toggle("large-text", on); ts.setAttribute("aria-pressed", String(on)); ts.textContent = on ? "Standard text" : "Larger text"; }
+  applySize(storage("emba-large-text") === "1");
+  ts.addEventListener("click", function () { var on = !document.documentElement.classList.contains("large-text"); applySize(on); storage("emba-large-text", on ? "1" : "0"); });
+
+  /* ---------- boot ---------- */
+  function load(name) { return fetch("data/" + name + ".json").then(function (r) { if (!r.ok) throw new Error(name); return r.json(); }); }
+  Promise.all([load("clubs"), load("events"), load("rankings"), load("site")]).then(function (res) {
+    data = { clubs: res[0], events: res[1].sort(function (a, b) { return a.start.localeCompare(b.start); }), rankings: res[2], site: res[3] };
+    document.getElementById("footer-contact").innerHTML = "Corrections: " + esc(data.site.contacts.webmaster.email);
+    route();
+  }).catch(function () {
+    view.innerHTML = '<div class="empty">The schedule could not load. Refresh the page; if it keeps happening, email the webmaster.</div>';
+  });
+})();

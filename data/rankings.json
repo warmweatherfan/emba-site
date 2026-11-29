@@ -1,0 +1,537 @@
+[
+ {
+  "month": "2026-11",
+  "people": [
+   {
+    "name": "Barry Margolin",
+    "rank": "Platinum Life Master"
+   },
+   {
+    "name": "Fredrick P Magnus",
+    "rank": "Sapphire Life Master"
+   },
+   {
+    "name": "David E Levin",
+    "rank": "Gold Life Master"
+   },
+   {
+    "name": "Marguerite L Levin",
+    "rank": "Gold Life Master"
+   },
+   {
+    "name": "Ulla M Winkler",
+    "rank": "Gold Life Master"
+   },
+   {
+    "name": "Nicole N Gardner",
+    "rank": "Ruby Life Master"
+   },
+   {
+    "name": "Charlotte M Bailey",
+    "rank": "Silver Life Master"
+   },
+   {
+    "name": "Ken Einstein",
+    "rank": "Silver Life Master"
+   },
+   {
+    "name": "Martha Meier",
+    "rank": "Bronze Life Master"
+   },
+   {
+    "name": "Kenneth Wong",
+    "rank": "Bronze Life Master"
+   },
+   {
+    "name": "Kenneth Wong",
+    "rank": "Life Master"
+   },
+   {
+    "name": "Lester L Starr Jr",
+    "rank": "Advanced NABC Master"
+   },
+   {
+    "name": "Judy Price",
+    "rank": "NABC Master"
+   },
+   {
+    "name": "Margaret A Butteriss",
+    "rank": "Regional Master"
+   },
+   {
+    "name": "Mary E Fowler",
+    "rank": "Regional Master"
+   },
+   {
+    "name": "Patricia Grasso",
+    "rank": "Regional Master"
+   },
+   {
+    "name": "Andrew Groh",
+    "rank": "Regional Master"
+   },
+   {
+    "name": "Ashan Rodriguez",
+    "rank": "Regional Master"
+   },
+   {
+    "name": "Scott Tirrell",
+    "rank": "Regional Master"
+   },
+   {
+    "name": "Julia Adam",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Catherine S Austin",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Alvin Huang",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Kathy McKinney",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Brian Burwell",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Jean Chisser",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Susan E Davis",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Linda D Dill",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Laurent Duchesne",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Fathima Faizal",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Duncan Fisher",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Tom Hoffman",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Sarah C Jones",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Robert Paglierani",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Barbara Strong",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Quinny Zimmermann",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Ruth Aronson",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Sumner Blount",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Beverly Bonner",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Sue Boylan",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "James Cloherty",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Hamza Coban",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Ginger Devlin",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Laurent Duchesne",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Jo-Ann Feit",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Pauline Field",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Andrew Fink",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Janet Fisher",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Ellen Graf",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Eleanor Hill",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Tom Hoffman",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Barr Jozwicki",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Elizabeth Kim",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Jerald Korn",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Noah Langowitz",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Xiaohan Ma",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Walter Oney",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Sanjay Padaki",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Robert Paglierani",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Dan Schwab",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Larry Selig",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Barbara Strong",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Richard Swenson",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Manoj Turkhia",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Phyllis Weaver",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Sam Weiler",
+    "rank": "Junior Master"
+   }
+  ]
+ },
+ {
+  "month": "2026-10",
+  "people": [
+   {
+    "name": "Timothy N Hill",
+    "rank": "Gold Life Master"
+   },
+   {
+    "name": "Jeffrey F Sweeney",
+    "rank": "Gold Life Master"
+   },
+   {
+    "name": "Jacqueline M Eby",
+    "rank": "Ruby Life Master"
+   },
+   {
+    "name": "Philip A Pane",
+    "rank": "Silver Life Master"
+   },
+   {
+    "name": "Vipin Mayar",
+    "rank": "Life Master"
+   },
+   {
+    "name": "Robin Z Zelle",
+    "rank": "NABC Master"
+   },
+   {
+    "name": "Beatrice S Macdonald",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Timo T Pekkanen",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Leslie B Stacks",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Richard Lubin",
+    "rank": "Club Master"
+   },
+   {
+    "name": "David Taub",
+    "rank": "Club Master"
+   },
+   {
+    "name": "James Beebee",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Paul Callahan",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Jesse Campbell",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Don Heiman",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Scott Hemphill",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Martin B Jakobsen",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Shirley Mahoney",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Heber C Nielsen",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Maureen Ruettgers",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Andrew D Schwartz",
+    "rank": "Junior Master"
+   }
+  ]
+ },
+ {
+  "month": "2026-09",
+  "people": [
+   {
+    "name": "Ruth J Weston",
+    "rank": "Sapphire Life Master"
+   },
+   {
+    "name": "Jon C Kasdan",
+    "rank": "Gold Life Master"
+   },
+   {
+    "name": "Susan H Bianchi",
+    "rank": "Ruby Life Master"
+   },
+   {
+    "name": "Muriel C Golden",
+    "rank": "Ruby Life Master"
+   },
+   {
+    "name": "Joe Taverna",
+    "rank": "Silver Life Master"
+   },
+   {
+    "name": "Peg Belden",
+    "rank": "Bronze Life Master"
+   },
+   {
+    "name": "John G Shagoury",
+    "rank": "Advanced NABC Master"
+   },
+   {
+    "name": "Bonnie L Dehner",
+    "rank": "NABC Master"
+   },
+   {
+    "name": "Bill Sert",
+    "rank": "NABC Master"
+   },
+   {
+    "name": "Stuart R Traver",
+    "rank": "NABC Master"
+   },
+   {
+    "name": "Rachel Castel",
+    "rank": "Regional Master"
+   },
+   {
+    "name": "Wendy C Etkind",
+    "rank": "Regional Master"
+   },
+   {
+    "name": "Stephen C Vorenberg",
+    "rank": "Regional Master"
+   },
+   {
+    "name": "Daryl M Bladen",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Bonnie Curran",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Caroline G Gregory",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Sandra L Howard",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Carl D Howe",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Jon Palace",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Joyce Rogean",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "John Sargent",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Steven Simon",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Anthony Zhao",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Diane L Zimmermandecker",
+    "rank": "Sectional Master"
+   },
+   {
+    "name": "Sandra Delaney",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Catherine Donovan",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Bernard Harlow",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Shirley Himmelfarb",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Janet L Hirsch",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Lorine Hutchens",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Joan Oustifine",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Agnes M Raeven",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Sandeep Ulman",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Mary Jane Weinstein",
+    "rank": "Club Master"
+   },
+   {
+    "name": "Carolann Barrett",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Joan Best",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Sue Doisneau",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Joe Dwelly",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Judith Gordon",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Steven Gordon",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Nancy Sheehan",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Marsha Shepard",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Gretchen M Sterling",
+    "rank": "Junior Master"
+   },
+   {
+    "name": "Donna Thompson",
+    "rank": "Junior Master"
+   }
+  ]
+ }
+]
