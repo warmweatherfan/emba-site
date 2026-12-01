@@ -256,7 +256,7 @@
       '<section class="section two-col"><div class="section"><h2>Results</h2><p>Sectional and regional results are posted to ACBL Live within hours of each session. Club game results are on each club\'s ACBL page, linked from <a href="#play">Find a game</a>.</p>' +
         '<ul class="link-list">' + "<li>" + ext("https://live.acbl.org/", "ACBL Live tournament results") + "</li><li>" +
         ext("https://www.bridgewebs.com/cgi-bin/bwor/bw.cgi?pid=display_past&wd=1&club=emba", "Older EMBA results archive") + "</li></ul></div>" +
-        '<div class="section"><h2>More tournaments</h2><ul class="link-list"><li>' + ext("https://calendar.nebridge.org/", "District 25 tournament calendar") +
+        '<div class="section"><h2>More tournaments</h2><ul class="link-list"><li>' + ext("https://nebridge.org/calendar/", "District 25 tournament calendar") +
         "</li><li>" + ext("https://tournaments.acbl.org/", "ACBL tournament master schedule") + "</li></ul></div></section>";
   }
 
