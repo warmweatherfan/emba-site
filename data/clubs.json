@@ -1,182 +1,517 @@
 [
-  {
-    "id": "belmont-dbc", "name": "Belmont Duplicate Bridge Club", "town": "Arlington", "region": "Greater Boston",
-    "venue": "St Camillus Church", "address": "1175 Concord Turnpike (Route 2, Exit 132), Arlington, MA 02476",
-    "contact": "Ann Marie Gruber", "phone": "617-257-1833", "email": "belmontbridgeclub@gmail.com",
-    "web": null, "acbl": null,
-    "games": [ { "day": "Wed", "time": "12:30", "label": "Open Pairs" } ]
-  },
-  {
-    "id": "family-friendly", "name": "Family Friendly Bridge Club", "town": "Arlington", "region": "Greater Boston",
-    "venue": "St Camillus Church", "address": "1175 Concord Turnpike, Arlington, MA 02476",
-    "contact": "Bob Gaudet", "phone": "339-223-6484", "email": "familyfriendlybridge@gmail.com",
-    "web": "https://www.familyfriendlybridge.com", "acbl": "https://my.acbl.org/club-results/271817",
-    "games": [
-      { "day": "Mon", "time": "12:30", "label": "Open" },
-      { "day": "Tue", "time": "18:30", "label": "Open" },
-      { "day": "Thu", "time": "09:30", "label": "Novice: 12 boards with a 20-minute lesson", "newcomer": true },
-      { "day": "Thu", "time": "12:30", "label": "Open" },
-      { "day": "Fri", "time": "12:30", "label": "Open" }
-    ]
-  },
-  {
-    "id": "dbc-winchester", "name": "The DBC of Winchester", "town": "Arlington", "region": "Greater Boston",
-    "venue": "St Camillus Church", "address": "1175 Concord Turnpike, Arlington, MA 02476",
-    "contact": "Timothy Francis-Wright", "phone": "617-840-3950", "email": "tim@francis-wright.com",
-    "web": "https://www.bridgewebs.com/winchesterdbc", "acbl": "https://my.acbl.org/club-results/113894",
-    "games": [ { "day": "Wed", "time": "19:00", "label": "Open game" } ]
-  },
-  {
-    "id": "puritan", "name": "Puritan Bridge Club", "town": "Braintree", "region": "South Shore",
-    "venue": null, "address": "22 Faxon St, Braintree, MA 02184",
-    "contact": "Judith Goranson Daley", "phone": "781-843-9621", "email": "elainesheeran02360@gmail.com",
-    "web": "http://www.puritanbridge.org", "acbl": "https://my.acbl.org/club-results/120717",
-    "games": [
-      { "day": "Mon", "time": "10:15", "label": "499er game", "newcomer": true },
-      { "day": "Tue", "time": "10:15", "label": "Open game" },
-      { "day": "Wed", "time": "10:15", "label": "Open game" },
-      { "day": "Fri", "time": "10:15", "label": "Open game" },
-      { "day": "Sat", "time": "12:00", "label": "Open game" }
-    ]
-  },
-  {
-    "id": "mit-draper", "name": "MIT/Draper Lab Bridge Club", "town": "Cambridge", "region": "Greater Boston",
-    "venue": "MIT campus", "address": "Cambridge, MA",
-    "contact": null, "phone": null, "email": null,
-    "web": "http://web.mit.edu/mitdlbc", "acbl": "https://my.acbl.org/club-results/118976",
-    "games": [ { "day": "Tue", "time": "18:30", "label": "Open Pairs" } ]
-  },
-  {
-    "id": "upper-cape", "name": "Upper Cape Bridge Club", "town": "Centerville", "region": "Cape & Islands",
-    "venue": "Centerville Masonic Lodge", "address": "1989 Falmouth Rd, Centerville, MA 02632",
-    "contact": null, "phone": null, "email": "uppercapebridgeclubs@gmail.com",
-    "web": "https://www.bridgewebs.com/uppercape", "acbl": "https://my.acbl.org/club-results/204131",
-    "games": [ { "day": "Sat", "time": "12:30", "label": "Open game" } ]
-  },
-  {
-    "id": "dennis-499", "name": "Dennis 499er Game", "town": "Dennis", "region": "Cape & Islands",
-    "venue": "Dennis Senior Center", "address": "1045 Route 134, Dennis, MA",
-    "contact": null, "phone": null, "email": "DennisDuplicate@gmail.com",
-    "web": null, "acbl": null,
-    "games": [ { "day": "Mon", "time": "13:00", "label": "499er game, reservations requested", "newcomer": true } ],
-    "note": "The listing on the old site still shows 2023 dates. Check with the organizer before you go.",
-    "stale": true
-  },
-  {
-    "id": "hamilton", "name": "Hamilton DBC", "town": "Hamilton", "region": "North Shore",
-    "venue": "Hamilton Senior Center", "address": "299 Bay Road, Hamilton, MA 01982",
-    "contact": "Robert Bonazoli", "phone": "978-468-1963", "email": "rpbonazoli@gmail.com",
-    "web": "http://hamilton.acblemba.org", "acbl": "https://my.acbl.org/club-results/197251",
-    "games": [ { "day": "Wed", "time": "12:30", "label": "Open game" } ]
-  },
-  {
-    "id": "kathys", "name": "Kathy's Bridge Club", "town": "Harwich", "region": "Cape & Islands",
-    "venue": null, "address": "310 Route 137, Harwich, MA 02645",
-    "contact": "Kathleen Kenney", "phone": "508-280-3009", "email": "kathleen.kenney@comcast.net",
-    "web": "http://kathysbridgeclub.com", "acbl": "https://my.acbl.org/club-results/270553",
-    "games": [ { "day": "Wed", "time": "12:30", "label": "Open game" } ]
-  },
-  {
-    "id": "monomoy", "name": "Monomoy Bridge Club", "town": "Harwich", "region": "Cape & Islands",
-    "venue": "St. Peter's Lutheran Church", "address": "310 Route 137, Harwich, MA 02645",
-    "contact": "Flora Hall", "phone": "508-240-0305", "email": "FMRH@comcast.net",
-    "web": "https://www.bridgewebs.com/monomoy", "acbl": "https://my.acbl.org/club-results/215533",
-    "games": [
-      { "day": "Mon", "time": "09:30", "label": "Open game" },
-      { "day": "Tue", "time": "12:30", "label": "Open game" },
-      { "day": "Fri", "time": "12:30", "label": "Open game" }
-    ]
-  },
-  {
-    "id": "marblehead", "name": "Marblehead Duplicate Bridge Club", "town": "Marblehead", "region": "North Shore",
-    "venue": "Jewish Community Center", "address": "4 Community Road, Marblehead, MA",
-    "contact": "Joe Taverna", "phone": "978-328-8483", "email": "Jat57@verizon.net",
-    "web": "https://www.bridgewebs.com/northshoredbc", "acbl": "https://my.acbl.org/club-results/277913",
-    "games": [ { "day": "Fri", "time": "10:30", "label": "Open game" } ]
-  },
-  {
-    "id": "willowbend", "name": "Willowbend Duplicate Bridge", "town": "Mashpee", "region": "Cape & Islands",
-    "venue": null, "address": "100 Willowbend Dr, Mashpee, MA",
-    "contact": "Ann Bloomfield", "phone": "617-947-2683", "email": "ann.bloomfield@gmail.com",
-    "web": null, "acbl": "https://my.acbl.org/club-results/255737",
-    "games": [
-      { "day": "Mon", "time": "12:15", "label": "Open game, reservations required" },
-      { "day": "Thu", "time": "12:00", "label": "Open game, reservations required" }
-    ],
-    "note": "July through September only.", "seasonal": true
-  },
-  {
-    "id": "nantucket", "name": "Nantucket Bridge Club", "town": "Nantucket", "region": "Cape & Islands",
-    "venue": null, "address": "10 Westmoor Ln, Nantucket, MA",
-    "contact": "Wayne Davies", "phone": "508-325-7154", "email": "wayne.davies@gmail.com",
-    "web": null, "acbl": "https://my.acbl.org/club-results/277582",
-    "games": [ { "day": "Mon", "time": "13:00", "label": "Open game" } ]
-  },
-  {
-    "id": "saltmarsh", "name": "Saltmarsh DBC", "town": "Nantucket", "region": "Cape & Islands",
-    "venue": null, "address": "81 Washington St Ext, Nantucket, MA 02554",
-    "contact": "John Copenhaver", "phone": "917-566-8503", "email": "johncope@rcn.com",
-    "web": null, "acbl": "https://my.acbl.org/club-results/265074",
-    "games": [ { "day": "Thu", "time": "13:30", "label": "Open game" } ]
-  },
-  {
-    "id": "sagamore-osterville", "name": "Sagamore Bridge Club", "town": "Osterville", "region": "Cape & Islands",
-    "venue": "St. Peter's Episcopal Church", "address": "421 Wianno Ave, Osterville, MA 02655",
-    "contact": "Stan Piltch", "phone": "781-465-4050", "email": "stan@piltchservices.com",
-    "web": "https://www.sagamorebridgeclub.net", "acbl": "https://my.acbl.org/club-results/204131",
-    "games": [
-      { "day": "Mon", "time": "12:15", "label": "Open game" },
-      { "day": "Wed", "time": "12:15", "label": "Lessons and supervised play", "newcomer": true },
-      { "day": "Fri", "time": "12:15", "label": "Open game" }
-    ]
-  },
-  {
-    "id": "north-shore", "name": "North Shore Bridge Club", "town": "Peabody", "region": "North Shore",
-    "venue": "Temple Ner Tamid of the North Shore", "address": "368 Lowell Street, Peabody, MA",
-    "contact": "Gary Peterson", "phone": "508-472-4001", "email": "gspeterson7@gmail.com",
-    "web": "https://www.bridgewebs.com/northshoredbc", "acbl": "https://my.acbl.org/club-results/280487",
-    "games": [ { "day": "Tue", "time": "12:15", "label": "Open game" } ]
-  },
-  {
-    "id": "sagamore-plymouth", "name": "Sagamore Bridge Club", "town": "Plymouth", "region": "South Shore",
-    "venue": "Zion Lutheran Church", "address": "384 Court St, Plymouth, MA",
-    "contact": "Stan Piltch", "phone": "781-465-4050", "email": "stan@piltchservices.com",
-    "web": "https://www.sagamorebridgeclub.net", "acbl": "https://my.acbl.org/club-results/204131",
-    "games": [ { "day": "Thu", "time": "10:15", "label": "Open Pairs" } ],
-    "note": "Park in back. Enter through the large glass doors and go downstairs."
-  },
-  {
-    "id": "metrowest-stow", "name": "Metrowest Bridge", "town": "Stow", "region": "MetroWest",
-    "venue": null, "address": "509 Great Rd, Stow, MA",
-    "contact": "Gary Peterson", "phone": "508-472-4001", "email": "gspeterson7@gmail.com",
-    "web": "http://metrowestdbc.com", "acbl": "https://my.acbl.org/club-results/274332",
-    "games": [ { "day": "Thu", "time": "19:00", "label": "Open game" } ]
-  },
-  {
-    "id": "bay-state", "name": "Bay State Bridge Club", "town": "Wellesley", "region": "MetroWest",
-    "venue": "Italo American Educational Club", "address": "75 Pleasant Street, Wellesley, MA",
-    "contact": "Tim Hill", "phone": "781-929-7673", "email": "thill75@wesleyan.edu",
-    "web": "https://www.bridgewebs.com/baystate", "acbl": "https://my.acbl.org/club-results/251371",
-    "games": [
-      { "day": "Mon", "time": "10:30", "label": "Open game" },
-      { "day": "Tue", "time": "10:30", "label": "Open game" },
-      { "day": "Wed", "time": "12:00", "label": "Open game" },
-      { "day": "Thu", "time": "12:00", "label": "Open game" },
-      { "day": "Fri", "time": "10:30", "label": "Open game" }
-    ]
-  },
-  {
-    "id": "metrowest-weston", "name": "Metrowest Bridge", "town": "Weston", "region": "MetroWest",
-    "venue": null, "address": "20 Alphabet Lane, Weston, MA 02493",
-    "contact": "Gary Peterson", "phone": "508-472-4001", "email": "gspeterson7@gmail.com",
-    "web": "http://metrowestdbc.com", "acbl": null,
-    "games": [ { "day": "Tue", "time": "09:30", "label": "Relaxed game, 24 boards", "newcomer": true } ]
-  },
-  {
-    "id": "ne-chinese", "name": "New England Chinese Bridge", "town": "Weston", "region": "MetroWest",
-    "venue": null, "address": "323 Wellesley St, Weston, MA 02493",
-    "contact": null, "phone": null, "email": null,
-    "web": null, "acbl": null,
-    "games": [ { "day": "Sun", "time": "13:00", "label": "Open game, call for reservations" } ]
-  }
+ {
+  "id": "belmont-duplicate-bridge-club-arlington",
+  "name": "Belmont Duplicate Bridge Club",
+  "town": "Arlington",
+  "region": "Greater Boston",
+  "venue": "St Camillus Church",
+  "address": "1175 Concord Turnpike (Route 2, Exit 132), Arlington, MA 02476",
+  "contact": "Ann Marie Gruber",
+  "phone": "617-257-1833",
+  "email": "belmontbridgeclub@gmail.com",
+  "web": null,
+  "acbl": null,
+  "games": [
+   {
+    "day": "Wed",
+    "time": "12:30",
+    "label": "Open Pairs"
+   }
+  ]
+ },
+ {
+  "id": "family-friendly-bridge-club-arlington",
+  "name": "Family Friendly Bridge Club",
+  "town": "Arlington",
+  "region": "Greater Boston",
+  "venue": "St Camillus Church",
+  "address": "1175 Concord Turnpike, Arlington, MA 02476",
+  "contact": "Bob Gaudet",
+  "phone": "339-223-6484",
+  "email": "familyfriendlybridge@gmail.com",
+  "web": "https://www.familyfriendlybridge.com",
+  "acbl": "https://my.acbl.org/club-results/271817",
+  "games": [
+   {
+    "day": "Mon",
+    "time": "12:30",
+    "label": "Open"
+   },
+   {
+    "day": "Tue",
+    "time": "18:30",
+    "label": "Open"
+   },
+   {
+    "day": "Thu",
+    "time": "09:30",
+    "label": "Novice: 12 boards with a 20-minute lesson",
+    "newcomer": true
+   },
+   {
+    "day": "Thu",
+    "time": "12:30",
+    "label": "Open"
+   },
+   {
+    "day": "Fri",
+    "time": "12:30",
+    "label": "Open"
+   }
+  ]
+ },
+ {
+  "id": "the-dbc-of-winchester-arlington",
+  "name": "The DBC of Winchester",
+  "town": "Arlington",
+  "region": "Greater Boston",
+  "venue": "St Camillus Church",
+  "address": "1175 Concord Turnpike, Arlington, MA 02476",
+  "contact": "Timothy Francis-Wright",
+  "phone": "617-840-3950",
+  "email": "tim@francis-wright.com",
+  "web": "https://www.bridgewebs.com/winchesterdbc",
+  "acbl": "https://my.acbl.org/club-results/113894",
+  "games": [
+   {
+    "day": "Wed",
+    "time": "19:00",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "puritan-bridge-club-braintree",
+  "name": "Puritan Bridge Club",
+  "town": "Braintree",
+  "region": "South Shore",
+  "venue": null,
+  "address": "22 Faxon St, Braintree, MA 02184",
+  "contact": "Judith Goranson Daley",
+  "phone": "781-843-9621",
+  "email": "elainesheeran02360@gmail.com",
+  "web": "http://www.puritanbridge.org",
+  "acbl": "https://my.acbl.org/club-results/120717",
+  "games": [
+   {
+    "day": "Mon",
+    "time": "10:15",
+    "label": "499er game",
+    "newcomer": true
+   },
+   {
+    "day": "Tue",
+    "time": "10:15",
+    "label": "Open game"
+   },
+   {
+    "day": "Wed",
+    "time": "10:15",
+    "label": "Open game"
+   },
+   {
+    "day": "Fri",
+    "time": "10:15",
+    "label": "Open game"
+   },
+   {
+    "day": "Sat",
+    "time": "12:00",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "mit-draper-lab-bridge-club-cambridge",
+  "name": "MIT/Draper Lab Bridge Club",
+  "town": "Cambridge",
+  "region": "Greater Boston",
+  "venue": "MIT campus",
+  "address": "Cambridge, MA",
+  "contact": null,
+  "phone": null,
+  "email": null,
+  "web": "http://web.mit.edu/mitdlbc",
+  "acbl": "https://my.acbl.org/club-results/118976",
+  "games": [
+   {
+    "day": "Tue",
+    "time": "18:30",
+    "label": "Open Pairs"
+   }
+  ]
+ },
+ {
+  "id": "upper-cape-bridge-club-centerville",
+  "name": "Upper Cape Bridge Club",
+  "town": "Centerville",
+  "region": "Cape & Islands",
+  "venue": "Centerville Masonic Lodge",
+  "address": "1989 Falmouth Rd, Centerville, MA 02632",
+  "contact": null,
+  "phone": null,
+  "email": "uppercapebridgeclubs@gmail.com",
+  "web": "https://www.bridgewebs.com/uppercape",
+  "acbl": "https://my.acbl.org/club-results/204131",
+  "games": [
+   {
+    "day": "Sat",
+    "time": "12:30",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "dennis-499er-game-dennis",
+  "name": "Dennis 499er Game",
+  "town": "Dennis",
+  "region": "Cape & Islands",
+  "venue": "Dennis Senior Center",
+  "address": "1045 Route 134, Dennis, MA",
+  "contact": null,
+  "phone": null,
+  "email": "DennisDuplicate@gmail.com",
+  "web": null,
+  "acbl": null,
+  "games": [
+   {
+    "day": "Mon",
+    "time": "13:00",
+    "label": "499er game, reservations requested",
+    "newcomer": true
+   }
+  ],
+  "note": "The listing on the old site still shows 2023 dates. Check with the organizer before you go.",
+  "stale": true
+ },
+ {
+  "id": "hamilton-dbc-hamilton",
+  "name": "Hamilton DBC",
+  "town": "Hamilton",
+  "region": "North Shore",
+  "venue": "Hamilton Senior Center",
+  "address": "299 Bay Road, Hamilton, MA 01982",
+  "contact": "Robert Bonazoli",
+  "phone": "978-468-1963",
+  "email": "rpbonazoli@gmail.com",
+  "web": "http://hamilton.acblemba.org",
+  "acbl": "https://my.acbl.org/club-results/197251",
+  "games": [
+   {
+    "day": "Wed",
+    "time": "12:30",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "kathy-s-bridge-club-harwich",
+  "name": "Kathy's Bridge Club",
+  "town": "Harwich",
+  "region": "Cape & Islands",
+  "venue": null,
+  "address": "310 Route 137, Harwich, MA 02645",
+  "contact": "Kathleen Kenney",
+  "phone": "508-280-3009",
+  "email": "kathleen.kenney@comcast.net",
+  "web": "http://kathysbridgeclub.com",
+  "acbl": "https://my.acbl.org/club-results/270553",
+  "games": [
+   {
+    "day": "Wed",
+    "time": "12:30",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "monomoy-bridge-club-harwich",
+  "name": "Monomoy Bridge Club",
+  "town": "Harwich",
+  "region": "Cape & Islands",
+  "venue": "St. Peter's Lutheran Church",
+  "address": "310 Route 137, Harwich, MA 02645",
+  "contact": "Flora Hall",
+  "phone": "508-240-0305",
+  "email": "FMRH@comcast.net",
+  "web": "https://www.bridgewebs.com/monomoy",
+  "acbl": "https://my.acbl.org/club-results/215533",
+  "games": [
+   {
+    "day": "Mon",
+    "time": "09:30",
+    "label": "Open game"
+   },
+   {
+    "day": "Tue",
+    "time": "12:30",
+    "label": "Open game"
+   },
+   {
+    "day": "Fri",
+    "time": "12:30",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "marblehead-duplicate-bridge-club-marblehead",
+  "name": "Marblehead Duplicate Bridge Club",
+  "town": "Marblehead",
+  "region": "North Shore",
+  "venue": "Jewish Community Center",
+  "address": "4 Community Road, Marblehead, MA",
+  "contact": "Joe Taverna",
+  "phone": "978-328-8483",
+  "email": "Jat57@verizon.net",
+  "web": "https://www.bridgewebs.com/northshoredbc",
+  "acbl": "https://my.acbl.org/club-results/277913",
+  "games": [
+   {
+    "day": "Fri",
+    "time": "10:30",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "willowbend-duplicate-bridge-mashpee",
+  "name": "Willowbend Duplicate Bridge",
+  "town": "Mashpee",
+  "region": "Cape & Islands",
+  "venue": null,
+  "address": "100 Willowbend Dr, Mashpee, MA",
+  "contact": "Ann Bloomfield",
+  "phone": "617-947-2683",
+  "email": "ann.bloomfield@gmail.com",
+  "web": null,
+  "acbl": "https://my.acbl.org/club-results/255737",
+  "games": [
+   {
+    "day": "Mon",
+    "time": "12:15",
+    "label": "Open game, reservations required"
+   },
+   {
+    "day": "Thu",
+    "time": "12:00",
+    "label": "Open game, reservations required"
+   }
+  ],
+  "note": "July through September only.",
+  "seasonal": true
+ },
+ {
+  "id": "nantucket-bridge-club-nantucket",
+  "name": "Nantucket Bridge Club",
+  "town": "Nantucket",
+  "region": "Cape & Islands",
+  "venue": null,
+  "address": "10 Westmoor Ln, Nantucket, MA",
+  "contact": "Wayne Davies",
+  "phone": "508-325-7154",
+  "email": "wayne.davies@gmail.com",
+  "web": null,
+  "acbl": "https://my.acbl.org/club-results/277582",
+  "games": [
+   {
+    "day": "Mon",
+    "time": "13:00",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "saltmarsh-dbc-nantucket",
+  "name": "Saltmarsh DBC",
+  "town": "Nantucket",
+  "region": "Cape & Islands",
+  "venue": null,
+  "address": "81 Washington St Ext, Nantucket, MA 02554",
+  "contact": "John Copenhaver",
+  "phone": "917-566-8503",
+  "email": "johncope@rcn.com",
+  "web": null,
+  "acbl": "https://my.acbl.org/club-results/265074",
+  "games": [
+   {
+    "day": "Thu",
+    "time": "13:30",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "sagamore-bridge-club-osterville",
+  "name": "Sagamore Bridge Club",
+  "town": "Osterville",
+  "region": "Cape & Islands",
+  "venue": "St. Peter's Episcopal Church",
+  "address": "421 Wianno Ave, Osterville, MA 02655",
+  "contact": "Stan Piltch",
+  "phone": "781-465-4050",
+  "email": "stan@piltchservices.com",
+  "web": "https://www.sagamorebridgeclub.net",
+  "acbl": "https://my.acbl.org/club-results/204131",
+  "games": [
+   {
+    "day": "Mon",
+    "time": "12:15",
+    "label": "Open game"
+   },
+   {
+    "day": "Wed",
+    "time": "12:15",
+    "label": "Lessons and supervised play",
+    "newcomer": true
+   },
+   {
+    "day": "Fri",
+    "time": "12:15",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "north-shore-bridge-club-peabody",
+  "name": "North Shore Bridge Club",
+  "town": "Peabody",
+  "region": "North Shore",
+  "venue": "Temple Ner Tamid of the North Shore",
+  "address": "368 Lowell Street, Peabody, MA",
+  "contact": "Gary Peterson",
+  "phone": "508-472-4001",
+  "email": "gspeterson7@gmail.com",
+  "web": "https://www.bridgewebs.com/northshoredbc",
+  "acbl": "https://my.acbl.org/club-results/280487",
+  "games": [
+   {
+    "day": "Tue",
+    "time": "12:15",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "sagamore-bridge-club-plymouth",
+  "name": "Sagamore Bridge Club",
+  "town": "Plymouth",
+  "region": "South Shore",
+  "venue": "Zion Lutheran Church",
+  "address": "384 Court St, Plymouth, MA",
+  "contact": "Stan Piltch",
+  "phone": "781-465-4050",
+  "email": "stan@piltchservices.com",
+  "web": "https://www.sagamorebridgeclub.net",
+  "acbl": "https://my.acbl.org/club-results/204131",
+  "games": [
+   {
+    "day": "Thu",
+    "time": "10:15",
+    "label": "Open Pairs"
+   }
+  ],
+  "note": "Park in back. Enter through the large glass doors and go downstairs."
+ },
+ {
+  "id": "metrowest-bridge-stow",
+  "name": "Metrowest Bridge",
+  "town": "Stow",
+  "region": "MetroWest",
+  "venue": null,
+  "address": "509 Great Rd, Stow, MA",
+  "contact": "Gary Peterson",
+  "phone": "508-472-4001",
+  "email": "gspeterson7@gmail.com",
+  "web": "http://metrowestdbc.com",
+  "acbl": "https://my.acbl.org/club-results/274332",
+  "games": [
+   {
+    "day": "Thu",
+    "time": "19:00",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "bay-state-bridge-club-wellesley",
+  "name": "Bay State Bridge Club",
+  "town": "Wellesley",
+  "region": "MetroWest",
+  "venue": "Italo American Educational Club",
+  "address": "75 Pleasant Street, Wellesley, MA",
+  "contact": "Tim Hill",
+  "phone": "781-929-7673",
+  "email": "thill75@wesleyan.edu",
+  "web": "https://www.bridgewebs.com/baystate",
+  "acbl": "https://my.acbl.org/club-results/251371",
+  "games": [
+   {
+    "day": "Mon",
+    "time": "10:30",
+    "label": "Open game"
+   },
+   {
+    "day": "Tue",
+    "time": "10:30",
+    "label": "Open game"
+   },
+   {
+    "day": "Wed",
+    "time": "12:00",
+    "label": "Open game"
+   },
+   {
+    "day": "Thu",
+    "time": "12:00",
+    "label": "Open game"
+   },
+   {
+    "day": "Fri",
+    "time": "10:30",
+    "label": "Open game"
+   }
+  ]
+ },
+ {
+  "id": "metrowest-bridge-weston",
+  "name": "Metrowest Bridge",
+  "town": "Weston",
+  "region": "MetroWest",
+  "venue": null,
+  "address": "20 Alphabet Lane, Weston, MA 02493",
+  "contact": "Gary Peterson",
+  "phone": "508-472-4001",
+  "email": "gspeterson7@gmail.com",
+  "web": "http://metrowestdbc.com",
+  "acbl": null,
+  "games": [
+   {
+    "day": "Tue",
+    "time": "09:30",
+    "label": "Relaxed game, 24 boards",
+    "newcomer": true
+   }
+  ]
+ },
+ {
+  "id": "new-england-chinese-bridge-weston",
+  "name": "New England Chinese Bridge",
+  "town": "Weston",
+  "region": "MetroWest",
+  "venue": null,
+  "address": "323 Wellesley St, Weston, MA 02493",
+  "contact": null,
+  "phone": null,
+  "email": null,
+  "web": null,
+  "acbl": null,
+  "games": [
+   {
+    "day": "Sun",
+    "time": "13:00",
+    "label": "Open game, call for reservations"
+   }
+  ]
+ }
 ]

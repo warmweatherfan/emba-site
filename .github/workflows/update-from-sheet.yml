@@ -21,7 +21,7 @@ concurrency:
 env:
   # The ID from the spreadsheet's address: docs.google.com/spreadsheets/d/<THIS PART>/edit
   # The sheet must be shared as "Anyone with the link: Viewer".
-  SHEET_ID: ""
+  SHEET_ID: "1ZxKU-Y70VXfnVpfQkFEnFAYRhGoziFY72Y1WLsOfPtk"
 
 jobs:
   update:
