@@ -1,76 +1,153 @@
 [
-  {
-    "id": "2026-12-sectional", "title": "December Sectional", "kind": "EMBA Sectional",
-    "start": "2026-12-12", "end": "2026-12-13",
-    "venue": "Armenian Cultural Center", "address": "47 Nichols Ave, Watertown, MA 02472",
-    "sessions": [
-      { "date": "2026-12-12", "name": "Silver Point Pairs" },
-      { "date": "2026-12-13", "name": "Silver Point Teams" }
-    ],
-    "flyer": "https://www.bridgewebs.com/emba/WatertownMA_Dec2026.pdf",
-    "image": "img/watertownma_dec2026.jpg"
-  },
-  {
-    "id": "2027-02-regional", "title": "District 25 Regional", "kind": "Regional",
-    "start": "2027-02-17", "end": "2027-02-21",
-    "venue": "Westport, MA", "address": "Westport, MA",
-    "sessions": [],
-    "link": "https://nebridge.org/",
-    "image": "img/westportma_feb2027_banner.jpg"
-  },
-  {
-    "id": "2027-02-sectional", "title": "February Sectional", "kind": "EMBA Sectional",
-    "start": "2027-02-27", "end": "2027-02-28",
-    "venue": "Armenian Cultural Center", "address": "47 Nichols Ave, Watertown, MA 02472",
-    "sessions": [
-      { "date": "2027-02-27", "name": "Silver Point Pairs" },
-      { "date": "2027-02-28", "name": "Silver Point Teams" }
-    ]
-  },
-  {
-    "id": "2027-05-sectional", "title": "May Sectional", "kind": "EMBA Sectional",
-    "start": "2027-05-21", "end": "2027-05-23",
-    "venue": "Armenian Cultural Center", "address": "47 Nichols Ave, Watertown, MA 02472",
-    "sessions": [
-      { "date": "2027-05-21", "name": "Pro-Am Pairs" },
-      { "date": "2027-05-22", "name": "Silver Point Pairs" },
-      { "date": "2027-05-23", "name": "Silver Point Teams" }
-    ]
-  },
-  {
-    "id": "2027-06-sectional", "title": "June Sectional", "kind": "EMBA Sectional",
-    "start": "2027-06-26", "end": "2027-06-27",
-    "venue": "Mashpee", "address": "26 Frank E Hicks Dr, Mashpee, MA",
-    "sessions": [
-      { "date": "2027-06-26", "name": "Silver Point Pairs" },
-      { "date": "2027-06-27", "name": "Silver Point Teams" }
-    ]
-  },
-  {
-    "id": "2027-07-sectional", "title": "Summer Sectional", "kind": "EMBA Sectional",
-    "start": "2027-07-31", "end": "2027-08-01",
-    "venue": "Armenian Cultural Center", "address": "47 Nichols Ave, Watertown, MA 02472",
-    "sessions": [
-      { "date": "2027-07-31", "name": "Silver Point Pairs" },
-      { "date": "2027-08-01", "name": "Silver Point Teams" }
-    ]
-  },
-  {
-    "id": "2027-10-sectional", "title": "October Sectional", "kind": "EMBA Sectional",
-    "start": "2027-10-02", "end": "2027-10-03",
-    "venue": "Armenian Cultural Center", "address": "47 Nichols Ave, Watertown, MA 02472",
-    "sessions": [
-      { "date": "2027-10-02", "name": "Silver Point Pairs" },
-      { "date": "2027-10-03", "name": "Silver Point Teams" }
-    ]
-  },
-  {
-    "id": "2027-12-sectional", "title": "December Sectional", "kind": "EMBA Sectional",
-    "start": "2027-12-11", "end": "2027-12-12",
-    "venue": "Armenian Cultural Center", "address": "47 Nichols Ave, Watertown, MA 02472",
-    "sessions": [
-      { "date": "2027-12-11", "name": "Silver Point Pairs" },
-      { "date": "2027-12-12", "name": "Silver Point Teams" }
-    ]
-  }
+ {
+  "id": "2026-12-december-sectional",
+  "title": "December Sectional",
+  "kind": "EMBA Sectional",
+  "start": "2026-12-12",
+  "end": "2026-12-13",
+  "venue": "Armenian Cultural Center",
+  "address": "47 Nichols Ave, Watertown, MA 02472",
+  "sessions": [
+   {
+    "date": "2026-12-12",
+    "name": "Silver Point Pairs"
+   },
+   {
+    "date": "2026-12-13",
+    "name": "Silver Point Teams"
+   }
+  ],
+  "flyer": "docs/watertown-sectional-dec-2026.pdf",
+  "image": "img/watertownma_dec2026.jpg"
+ },
+ {
+  "id": "2027-02-district-25-regional",
+  "title": "District 25 Regional",
+  "kind": "Regional",
+  "start": "2027-02-17",
+  "end": "2027-02-21",
+  "venue": "Westport, MA",
+  "address": "Westport, MA",
+  "sessions": [],
+  "link": "https://nebridge.org/",
+  "image": "img/westportma_feb2027_banner.jpg"
+ },
+ {
+  "id": "2027-02-february-sectional",
+  "title": "February Sectional",
+  "kind": "EMBA Sectional",
+  "start": "2027-02-27",
+  "end": "2027-02-28",
+  "venue": "Armenian Cultural Center",
+  "address": "47 Nichols Ave, Watertown, MA 02472",
+  "sessions": [
+   {
+    "date": "2027-02-27",
+    "name": "Silver Point Pairs"
+   },
+   {
+    "date": "2027-02-28",
+    "name": "Silver Point Teams"
+   }
+  ]
+ },
+ {
+  "id": "2027-05-may-sectional",
+  "title": "May Sectional",
+  "kind": "EMBA Sectional",
+  "start": "2027-05-21",
+  "end": "2027-05-23",
+  "venue": "Armenian Cultural Center",
+  "address": "47 Nichols Ave, Watertown, MA 02472",
+  "sessions": [
+   {
+    "date": "2027-05-21",
+    "name": "Pro-Am Pairs"
+   },
+   {
+    "date": "2027-05-22",
+    "name": "Silver Point Pairs"
+   },
+   {
+    "date": "2027-05-23",
+    "name": "Silver Point Teams"
+   }
+  ]
+ },
+ {
+  "id": "2027-06-june-sectional",
+  "title": "June Sectional",
+  "kind": "EMBA Sectional",
+  "start": "2027-06-26",
+  "end": "2027-06-27",
+  "venue": "Mashpee",
+  "address": "26 Frank E Hicks Dr, Mashpee, MA",
+  "sessions": [
+   {
+    "date": "2027-06-26",
+    "name": "Silver Point Pairs"
+   },
+   {
+    "date": "2027-06-27",
+    "name": "Silver Point Teams"
+   }
+  ]
+ },
+ {
+  "id": "2027-07-summer-sectional",
+  "title": "Summer Sectional",
+  "kind": "EMBA Sectional",
+  "start": "2027-07-31",
+  "end": "2027-08-01",
+  "venue": "Armenian Cultural Center",
+  "address": "47 Nichols Ave, Watertown, MA 02472",
+  "sessions": [
+   {
+    "date": "2027-07-31",
+    "name": "Silver Point Pairs"
+   },
+   {
+    "date": "2027-08-01",
+    "name": "Silver Point Teams"
+   }
+  ]
+ },
+ {
+  "id": "2027-10-october-sectional",
+  "title": "October Sectional",
+  "kind": "EMBA Sectional",
+  "start": "2027-10-02",
+  "end": "2027-10-03",
+  "venue": "Armenian Cultural Center",
+  "address": "47 Nichols Ave, Watertown, MA 02472",
+  "sessions": [
+   {
+    "date": "2027-10-02",
+    "name": "Silver Point Pairs"
+   },
+   {
+    "date": "2027-10-03",
+    "name": "Silver Point Teams"
+   }
+  ]
+ },
+ {
+  "id": "2027-12-december-sectional",
+  "title": "December Sectional",
+  "kind": "EMBA Sectional",
+  "start": "2027-12-11",
+  "end": "2027-12-12",
+  "venue": "Armenian Cultural Center",
+  "address": "47 Nichols Ave, Watertown, MA 02472",
+  "sessions": [
+   {
+    "date": "2027-12-11",
+    "name": "Silver Point Pairs"
+   },
+   {
+    "date": "2027-12-12",
+    "name": "Silver Point Teams"
+   }
+  ]
+ }
 ]

@@ -11,12 +11,14 @@ Cloudflare Pages.
 |---|---|
 | `index.html` | Page shell: header, navigation, footer |
 | `css/site.css` | All styling, including dark mode and the "Larger text" setting |
-| `js/app.js` | Renders the pages from the data files. You shouldn't need to edit it to update content |
+| `js/app.js` | Renders the pages from the data files |
 | `data/clubs.json` | Every club and its weekly games |
 | `data/events.json` | Sectionals and regionals |
 | `data/rankings.json` | New member rankings by month |
 | `data/site.json` | News, officers, board, committees, contacts, links, In Memoriam PDFs, masterpoint race links |
-| `img/` | Flyers and photos |
+| `img/` | Flyer images and photos |
+| `scripts/sheets_to_json.py` | Checks the content spreadsheet and converts it to `data/*.json` |
+| `docs/` | PDFs: tournament flyers and In Memoriam lists |
 
 ## Pages
 
@@ -29,29 +31,37 @@ Cloudflare Pages.
 
 ## Updating content
 
-Edit the JSON file and commit. Examples:
+Content is edited in the **EMBA website content** Google Sheet, owned by the shared EMBA Google
+account. Each night `.github/workflows/update-from-sheet.yml` downloads the sheet, runs
+`scripts/sheets_to_json.py` to check it and convert it, commits any changes to `data/` and
+republishes the site. To update right away: **Actions** tab, then **Update content from Google
+Sheet**, then **Run workflow**.
 
-Add a game to a club (`data/clubs.json`). Times are 24-hour `HH:MM`; days are `Mon`..`Sun`.
-Mark games limited to newer players with `"newcomer": true`.
+If the sheet has a problem (a blank required cell, a misspelled day, a game whose club isn't on the
+Clubs tab), the run fails, the site keeps its previous content, and GitHub emails a report that names
+the tab and row to fix.
 
-```json
-{ "day": "Thu", "time": "09:30", "label": "Novice game with a short lesson", "newcomer": true }
+| Sheet tab | Becomes |
+|---|---|
+| Clubs, Games | `data/clubs.json` |
+| Tournaments, Sessions | `data/events.json` |
+| Rankings | `data/rankings.json` |
+| News, People | `news`, `officers`, `board`, `committees` in `data/site.json` |
+
+**Don't hand-edit those files or keys:** the next nightly run overwrites them from the sheet. The rest
+of `data/site.json` (contacts, useful links, In Memoriam PDFs, masterpoint race links) changes rarely
+and is still edited in the file.
+
+To add a PDF (a flyer, a new In Memoriam list), either put it in `docs/` with a lowercase, hyphenated
+name such as `in-memoriam-2026.pdf` and link it as `docs/in-memoriam-2026.pdf`, or paste a link to a
+Google Drive file shared as "Anyone with the link" into the sheet.
+
+To check a downloaded copy of the sheet locally (File, Download, Microsoft Excel):
+
+```sh
+pip install openpyxl
+python3 scripts/sheets_to_json.py ~/Downloads/content.xlsx
 ```
-
-Add a tournament (`data/events.json`). Events disappear from the site automatically the day after `end`.
-
-```json
-{
-  "id": "2028-02-sectional", "title": "February Sectional", "kind": "EMBA Sectional",
-  "start": "2028-02-26", "end": "2028-02-27",
-  "venue": "Armenian Cultural Center", "address": "47 Nichols Ave, Watertown, MA 02472",
-  "sessions": [ { "date": "2028-02-26", "name": "Silver Point Pairs" } ],
-  "flyer": "https://example.org/flyer.pdf"
-}
-```
-
-Club flags: `"seasonal": true` shows a Seasonal badge; `"stale": true` shows "Check before going"
-and hides the club from the home page; `"note"` shows a line of extra detail.
 
 ## Run locally
 
@@ -67,6 +77,6 @@ python3 -m http.server 8000
 - The Dennis 499er listing still shows 2023 dates; it's flagged "Check before going".
 - Several clubs have no listed phone or contact; New England Chinese Bridge has no contact at all.
 - The Education Resources page on BridgeWebs had questions but no working links; the Learn page replaces it.
-- In Memoriam PDFs, the December flyer and the old results archive still link to bridgewebs.com.
-  Copy those files into `img/` (or a `docs/` folder) before the BridgeWebs site is retired.
+- The "Older EMBA results archive" link still points to bridgewebs.com. It will break when the
+  BridgeWebs site is retired; results since then are on ACBL Live.
 - Session start times aren't on the BridgeWebs calendar, so the Tournaments page points to each flyer for times.
