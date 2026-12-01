@@ -1,0 +1,71 @@
+name: Update content from Google Sheet
+
+# Each night, copy the EMBA content spreadsheet into data/*.json and republish the site.
+# If the spreadsheet has a problem, the run fails, nothing changes on the site, and GitHub
+# emails the run's report (which lists the tab and row to fix).
+# To update right away: Actions tab -> "Update content from Google Sheet" -> Run workflow.
+
+on:
+  schedule:
+    - cron: "17 7 * * *"   # about 2-3 AM Boston time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sheet-update
+  cancel-in-progress: false
+
+env:
+  # The ID from the spreadsheet's address: docs.google.com/spreadsheets/d/<THIS PART>/edit
+  # The sheet must be shared as "Anyone with the link: Viewer".
+  SHEET_ID: ""
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install openpyxl==3.1.5
+
+      - name: Download the spreadsheet
+        if: env.SHEET_ID != ''
+        run: |
+          curl -sSfL "https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx" -o content.xlsx
+
+      - name: Convert and check
+        if: env.SHEET_ID != ''
+        run: |
+          status=0
+          python3 scripts/sheets_to_json.py content.xlsx > report.txt 2>&1 || status=$?
+          cat report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      - name: Publish if anything changed
+        if: env.SHEET_ID != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "No changes in the spreadsheet since the last update." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -c user.name="EMBA content update" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Update content from Google Sheet"
+          git push
+          # Pushes made by this job don't trigger a Pages build on their own, so request one.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+          git show --stat --format='Updated: %s' HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Not set up yet
+        if: env.SHEET_ID == ''
+        run: echo "SHEET_ID is not set in this workflow yet, so there is nothing to copy." | tee -a "$GITHUB_STEP_SUMMARY"
