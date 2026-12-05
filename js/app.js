@@ -7,6 +7,12 @@
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var REGIONS = ["Greater Boston", "MetroWest", "North Shore", "South Shore", "Cape & Islands"];
   var LM_RANKS = /Life Master|Grand Life Master/;
+  /* Colour tier for a new rank (Members table): the gemstone or metal in the name, else plain. */
+  function rankTier(r) {
+    var m = /(Grand|Platinum|Emerald|Sapphire|Ruby|Diamond|Gold|Silver|Bronze)/.exec(r);
+    if (m) return "r-" + m[1].toLowerCase();
+    return /Life Master/.test(r) ? "r-lm" : "";
+  }
 
   var data = null;
   var view = document.getElementById("view");
@@ -328,7 +334,7 @@
     document.getElementById("rank-count").textContent = rows.length + (rows.length === 1 ? " player" : " players");
     document.getElementById("rank-out").innerHTML = rows.length ?
       '<div class="rank-table-wrap"><table class="rank-table"><thead><tr><th>Name</th><th>New rank</th><th>Month</th></tr></thead><tbody>' +
-      rows.map(function (x) { return "<tr><td>" + hi(x.name) + '</td><td class="' + (LM_RANKS.test(x.rank) ? "rank-tier-lm" : "") + '">' + hi(x.rank) + '</td><td class="mo">' + fmtMonth(x.month) + "</td></tr>"; }).join("") +
+      rows.map(function (x) { return "<tr><td>" + hi(x.name) + '</td><td class="' + (LM_RANKS.test(x.rank) ? "rank-tier-lm" : "") + '"><span class="rank ' + rankTier(x.rank) + '">' + hi(x.rank) + '</span></td><td class="mo">' + fmtMonth(x.month) + "</td></tr>"; }).join("") +
       "</tbody></table></div>" : '<div class="empty">No one matches that search in these months.</div>';
   }
 
@@ -362,6 +368,7 @@
     var name = (location.hash || "#home").slice(1);
     if (!ROUTES[name]) name = "home";
     if (dialog.open) dialog.close();
+    document.body.setAttribute("data-section", name);
     ROUTES[name]();
     document.querySelectorAll(".nav a").forEach(function (a) {
       if (a.getAttribute("href") === "#" + name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
