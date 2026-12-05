@@ -412,18 +412,18 @@ body[data-section="members"]     { --accent: var(--spade);   --accent-soft: var(
 /* About: officers get a navy top rule */
 .officers div { border-top: 5px solid var(--ink); }
 
-/* ===== Version B only: card-table green band on the home page ===================== */
-html.felt body[data-section="home"] .hero {
+/* ===== Home page: card-table green band behind the hero ===================== */
+body[data-section="home"] .hero {
   padding: 32px; border-radius: 14px; color: #f2f7f3;
   background: radial-gradient(120% 140% at 20% 0%, #1d6b45 0%, #165c3b 55%, #0f4a2f 100%);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
 }
-html.felt body[data-section="home"] .hero-intro h1 { color: #ffffff; }
-html.felt body[data-section="home"] .hero-intro h1 .suit-red { color: #ffd0d6; }
-html.felt body[data-section="home"] .hero-intro p { color: #d7eadf; }
-html.felt body[data-section="home"] .hero-intro .eyebrow { color: #d7eadf; }
-html.felt body[data-section="home"] .hero .btn { background: #ffffff; color: #145a37; }
-html.felt body[data-section="home"] .hero .btn.ghost { background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.55); }
-html.felt body[data-section="home"] .hero .today { border-color: transparent; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
-@media (max-width: 600px) { html.felt body[data-section="home"] .hero { padding: 20px 16px; } }
-html.felt body[data-section="home"] .hero .today { color: var(--text); }
+body[data-section="home"] .hero-intro h1 { color: #ffffff; }
+body[data-section="home"] .hero-intro h1 .suit-red { color: #ffd0d6; }
+body[data-section="home"] .hero-intro p { color: #d7eadf; }
+body[data-section="home"] .hero-intro .eyebrow { color: #d7eadf; }
+body[data-section="home"] .hero .btn { background: #ffffff; color: #145a37; }
+body[data-section="home"] .hero .btn.ghost { background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.55); }
+body[data-section="home"] .hero .today { border-color: transparent; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+@media (max-width: 600px) { body[data-section="home"] .hero { padding: 20px 16px; } }
+body[data-section="home"] .hero .today { color: var(--text); }
