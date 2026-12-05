@@ -296,3 +296,134 @@ figcaption { font-size: var(--step--1); color: var(--muted); }
   .nav { order: 2; }
 }
 .view, .section { grid-template-columns: minmax(0, 1fr); }
+
+/* ===== Colour: four-colour suits ===================================================
+   Each section takes its suit's colour from the four-colour deck players know from
+   Bridge Base Online: clubs green (Play), diamonds orange (Tournaments), hearts red
+   (Learn), spades blue (Members). Home and About stay navy. Ground is a warm cream. */
+:root {
+  --paper: #faf6ee; --line: #e5ddcf;
+  --club: #1d7348;    --club-soft: #e3f2e8;
+  --diamond: #a3460f; --diamond-soft: #fbeadd;
+  --heart: #b0283a;   --heart-soft: #f9e4e7;
+  --spade: #1f5aa6;   --spade-soft: #e2ecf8;
+  --on-dark-club: #7fdcaa; --on-dark-diamond: #ffb27e; --on-dark-heart: #f6909d; --on-dark-spade: #94bcff;
+  --accent: var(--ink); --accent-soft: #ece8df; --accent-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e1420; --line: #2a3550;
+    --club: #6fd3a3; --club-soft: #15302a; --diamond: #ffa36b; --diamond-soft: #3a2618;
+    --heart: #f07a88; --heart-soft: #3a1e27; --spade: #8db6ff; --spade-soft: #182a48;
+    --accent-soft: #1b2639; --accent-fg: #0e1420;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e1420; --line: #2a3550;
+  --club: #6fd3a3; --club-soft: #15302a; --diamond: #ffa36b; --diamond-soft: #3a2618;
+  --heart: #f07a88; --heart-soft: #3a1e27; --spade: #8db6ff; --spade-soft: #182a48;
+  --accent-soft: #1b2639; --accent-fg: #0e1420;
+}
+body[data-section="play"]        { --accent: var(--club);    --accent-soft: var(--club-soft); }
+body[data-section="tournaments"] { --accent: var(--diamond); --accent-soft: var(--diamond-soft); }
+body[data-section="learn"]       { --accent: var(--heart);   --accent-soft: var(--heart-soft); }
+body[data-section="members"]     { --accent: var(--spade);   --accent-soft: var(--spade-soft); }
+
+/* Brand mark and menu: each suit in its own colour */
+.brand-mark span:nth-child(3) { color: #c5561b; }
+.brand-mark span:nth-child(4) { color: #1d7348; }
+.brand-mark span:nth-child(1) { color: #1f5aa6; }
+.brand-mark span:nth-child(2) { color: #b0283a; }
+.nav a[href="#play"] .s        { color: var(--on-dark-club); }
+.nav a[href="#tournaments"] .s { color: var(--on-dark-diamond); }
+.nav a[href="#learn"] .s       { color: var(--on-dark-heart); }
+.nav a[href="#members"] .s     { color: var(--on-dark-spade); }
+.nav a { box-shadow: inset 0 -3px 0 transparent; }
+.nav a[href="#play"][aria-current="page"]        { box-shadow: inset 0 -3px 0 var(--on-dark-club); }
+.nav a[href="#tournaments"][aria-current="page"] { box-shadow: inset 0 -3px 0 var(--on-dark-diamond); }
+.nav a[href="#learn"][aria-current="page"]       { box-shadow: inset 0 -3px 0 var(--on-dark-heart); }
+.nav a[href="#members"][aria-current="page"]     { box-shadow: inset 0 -3px 0 var(--on-dark-spade); }
+
+/* Page heading: a tinted band in the section's colour */
+.page-head { padding: 28px 28px 26px; border-radius: var(--radius); background: var(--accent-soft); border-top: 6px solid var(--accent); }
+.page-head .eyebrow, .page-head .eyebrow .suit-red { color: var(--accent); font-weight: 600; }
+.page-head p { color: var(--text); }
+@media (max-width: 600px) { .page-head { padding: 20px 18px; } }
+
+/* Buttons, chips and controls follow the section colour */
+.btn { background: var(--accent); color: var(--accent-fg); }
+.btn.ghost { background: transparent; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.btn.ghost:hover { border-color: var(--accent); }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.check input { accent-color: var(--accent); }
+.pip { background: var(--accent); }
+.section h2 { position: relative; }
+
+/* Home: section shortcuts carry their suit colour */
+.quick a { border-top: 5px solid var(--qc, var(--ink)); }
+.quick a[href="#play"]        { --qc: var(--club);    --qs: var(--club-soft); }
+.quick a[href="#tournaments"] { --qc: var(--diamond); --qs: var(--diamond-soft); }
+.quick a[href="#learn"]       { --qc: var(--heart);   --qs: var(--heart-soft); }
+.quick a[href="#members"]     { --qc: var(--spade);   --qs: var(--spade-soft); }
+.quick a .s, .quick a .s.r { color: var(--qc); font-size: 2rem; }
+.quick a:hover { border-color: var(--qc); background: var(--qs); }
+.today-head { background: var(--club-soft); }
+.today-head .eyebrow { color: var(--club); font-weight: 600; }
+.today .t { color: var(--club); }
+
+/* Highlights that carry meaning */
+.badge.new { background: var(--club); color: #fff; border-color: var(--club); }
+:root[data-theme="dark"] .badge.new { color: #0e1420; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge.new { color: #0e1420; } }
+.game { border-left: 5px solid var(--club); }
+.game .time { color: var(--club); }
+.event { border-left: 5px solid var(--diamond); }
+.event.featured { border-color: var(--diamond); box-shadow: 0 0 0 1px var(--diamond); }
+.datebox .m { color: var(--diamond); }
+.badge.gold { background: #f6e7b8; color: #6b4f0e; border-color: transparent; }
+.badge.silver { background: #e7eaef; color: #3d4757; border-color: transparent; }
+.step { border-top: 5px solid var(--heart); }
+.step:nth-child(2) { border-top-color: var(--club); }
+.step:nth-child(3) { border-top-color: var(--diamond); }
+.step .n { color: var(--heart); font-weight: 600; }
+.step:nth-child(2) .n { color: var(--club); }
+.step:nth-child(3) .n { color: var(--diamond); }
+.news article:nth-child(4n+1) { border-top-color: var(--spade); }
+.news article:nth-child(4n+2) { border-top-color: var(--heart); }
+.news article:nth-child(4n+3) { border-top-color: var(--diamond); }
+.news article:nth-child(4n+4) { border-top-color: var(--club); }
+.news article { border-top-width: 5px; }
+.news .eyebrow { color: var(--text); font-weight: 600; }
+
+/* New ranks: a pill tinted by the rank's metal or gemstone */
+.rank { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; }
+.rank.r-lm       { background: #e9e4f7; color: #43327a; }
+.rank.r-bronze   { background: #f3e1cf; color: #774016; }
+.rank.r-silver   { background: #e7eaef; color: #3d4757; }
+.rank.r-gold     { background: #f6e7b8; color: #6b4f0e; }
+.rank.r-ruby     { background: #f9dde2; color: #8e1c33; }
+.rank.r-sapphire { background: #dde8f9; color: #1c4683; }
+.rank.r-emerald  { background: #d9f1e2; color: #145a37; }
+.rank.r-diamond  { background: #e2f3f7; color: #1b5866; }
+.rank.r-platinum, .rank.r-grand { background: #e6e6ea; color: #33333d; box-shadow: inset 0 0 0 1px #b9b9c4; }
+.rank-tier-lm { color: inherit; }
+
+/* About: officers get a navy top rule */
+.officers div { border-top: 5px solid var(--ink); }
+
+/* ===== Home page: card-table green band behind the hero ===================== */
+body[data-section="home"] .hero {
+  padding: 32px; border-radius: 14px; color: #f2f7f3;
+  background: radial-gradient(120% 140% at 20% 0%, #1d6b45 0%, #165c3b 55%, #0f4a2f 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+body[data-section="home"] .hero-intro h1 { color: #ffffff; }
+body[data-section="home"] .hero-intro h1 .suit-red { color: #ffd0d6; }
+body[data-section="home"] .hero-intro p { color: #d7eadf; }
+body[data-section="home"] .hero-intro .eyebrow { color: #d7eadf; }
+body[data-section="home"] .hero .btn { background: #ffffff; color: #145a37; }
+body[data-section="home"] .hero .btn.ghost { background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.55); }
+body[data-section="home"] .hero .today { border-color: transparent; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+@media (max-width: 600px) { body[data-section="home"] .hero { padding: 20px 16px; } }
+body[data-section="home"] .hero .today { color: var(--text); }
