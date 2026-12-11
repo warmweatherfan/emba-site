@@ -220,7 +220,7 @@
    {
     "day": "Wed",
     "time": "12:30",
-    "label": "Open game"
+    "label": "Open game for non-Life Masters (1:00 PM March to October)"
    }
   ]
  },
@@ -356,14 +356,25 @@
   "games": [
    {
     "day": "Mon",
+    "time": "10:15",
+    "label": "Supervised play ($10)",
+    "newcomer": true
+   },
+   {
+    "day": "Mon",
     "time": "12:15",
     "label": "Open game"
    },
    {
     "day": "Wed",
-    "time": "12:15",
-    "label": "Lessons and supervised play",
+    "time": "10:15",
+    "label": "Lesson",
     "newcomer": true
+   },
+   {
+    "day": "Wed",
+    "time": "12:15",
+    "label": "Open game"
    },
    {
     "day": "Fri",
@@ -418,7 +429,7 @@
   "name": "Metrowest Bridge",
   "town": "Stow",
   "region": "MetroWest",
-  "venue": null,
+  "venue": "Pompositticut Community Center",
   "address": "509 Great Rd, Stow, MA",
   "contact": "Gary Peterson",
   "phone": "508-472-4001",
@@ -427,9 +438,9 @@
   "acbl": "https://my.acbl.org/club-results/274332",
   "games": [
    {
-    "day": "Thu",
+    "day": "Sat",
     "time": "19:00",
-    "label": "Open game"
+    "label": "First Saturday of the month only, unsanctioned"
    }
   ]
  },
@@ -449,27 +460,34 @@
    {
     "day": "Mon",
     "time": "10:30",
-    "label": "Open game"
+    "label": "Open Pairs ($5 for 499ers)"
+   },
+   {
+    "day": "Tue",
+    "time": "10:00",
+    "label": "Lesson before the game",
+    "newcomer": true
    },
    {
     "day": "Tue",
     "time": "10:30",
-    "label": "Open game"
+    "label": "Open and 499er Pairs"
    },
    {
     "day": "Wed",
     "time": "12:00",
-    "label": "Open game"
+    "label": "Open Pairs"
+   },
+   {
+    "day": "Thu",
+    "time": "09:30",
+    "label": "Supervised play",
+    "newcomer": true
    },
    {
     "day": "Thu",
     "time": "12:00",
-    "label": "Open game"
-   },
-   {
-    "day": "Fri",
-    "time": "10:30",
-    "label": "Open game"
+    "label": "Open Pairs"
    }
   ]
  },
@@ -511,6 +529,26 @@
     "day": "Sun",
     "time": "13:00",
     "label": "Open game, call for reservations"
+   }
+  ]
+ },
+ {
+  "id": "metrowest-bridge-sudbury",
+  "name": "Metrowest Bridge",
+  "town": "Sudbury",
+  "region": "MetroWest",
+  "venue": "Presbyterian Church in Sudbury",
+  "address": "330 Concord Rd, Sudbury, MA",
+  "contact": "Gary Peterson",
+  "phone": "508-472-4001",
+  "email": "gspeterson7@gmail.com",
+  "web": "http://metrowestdbc.com",
+  "acbl": null,
+  "games": [
+   {
+    "day": "Sat",
+    "time": "19:00",
+    "label": "Second Saturday of the month only, unsanctioned"
    }
   ]
  }
