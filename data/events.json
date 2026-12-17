@@ -1,26 +1,5 @@
 [
  {
-  "id": "2026-12-december-sectional",
-  "title": "December Sectional",
-  "kind": "EMBA Sectional",
-  "start": "2026-12-12",
-  "end": "2026-12-13",
-  "venue": "Armenian Cultural Center",
-  "address": "47 Nichols Ave, Watertown, MA 02472",
-  "sessions": [
-   {
-    "date": "2026-12-12",
-    "name": "Silver Point Pairs"
-   },
-   {
-    "date": "2026-12-13",
-    "name": "Silver Point Teams"
-   }
-  ],
-  "flyer": "docs/watertown-sectional-dec-2026.pdf",
-  "image": "img/watertownma_dec2026.jpg"
- },
- {
   "id": "2027-02-district-25-regional",
   "title": "District 25 Regional",
   "kind": "Regional",
