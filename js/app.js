@@ -260,10 +260,37 @@
       '<section class="section"><div class="events">' + (events || '<div class="empty">No tournaments are scheduled yet.</div>') + "</div></section>" +
       (media ? '<section class="section"><h2>Flyers</h2><div class="event-media">' + media + "</div></section>" : "") +
       '<section class="section two-col"><div class="section"><h2>Results</h2><p>Sectional and regional results are posted to ACBL Live within hours of each session. Club game results are on each club\'s ACBL page, linked from <a href="#play">Find a game</a>.</p>' +
-        '<ul class="link-list">' + "<li>" + ext("https://live.acbl.org/", "ACBL Live tournament results") + "</li><li>" +
-        ext("https://www.bridgewebs.com/cgi-bin/bwor/bw.cgi?pid=display_past&wd=1&club=emba", "Older EMBA results archive") + "</li></ul></div>" +
+        (data.results.length ? "<p>Results for every EMBA sectional since " + MONTHS[parseDate(data.results[data.results.length - 1].start).getMonth()] + " " +
+          parseDate(data.results[data.results.length - 1].start).getFullYear() + " are under Past results, below.</p>" : "") +
+        '<ul class="link-list">' + "<li>" + ext("https://live.acbl.org/", "ACBL Live tournament results") + "</li></ul></div>" +
         '<div class="section"><h2>More tournaments</h2><ul class="link-list"><li>' + ext("https://nebridge.org/calendar/", "District 25 tournament calendar") +
-        "</li><li>" + ext("https://tournaments.acbl.org/", "ACBL tournament master schedule") + "</li></ul></div></section>";
+        "</li><li>" + ext("https://tournaments.acbl.org/", "ACBL tournament master schedule") + "</li></ul></div></section>" +
+      pastResults();
+  }
+
+  /* Past sectional results (data/results.json), newest year open. */
+  function pastResults() {
+    if (!data.results.length) return "";
+    var years = [];
+    data.results.forEach(function (t) {
+      var y = t.start.slice(0, 4);
+      if (!years.length || years[years.length - 1].year !== y) years.push({ year: y, list: [] });
+      years[years.length - 1].list.push(t);
+    });
+    return '<section class="section"><h2>Past results</h2><p class="muted">Each link opens that game\'s results on ACBL Live, unless it says PDF.</p><div class="past-results">' +
+      years.map(function (y, i) {
+        return "<details" + (i === 0 ? " open" : "") + "><summary>" + y.year + ' <span class="muted">(' + y.list.length + " sectional" + (y.list.length > 1 ? "s" : "") + ")</span></summary>" +
+          y.list.map(function (t) {
+            return '<article class="past"><div class="title-row"><h3>' + esc(t.title) + '</h3><span class="muted">' + fmtRange(t) + "</span></div>" +
+              '<p class="all">' + ext(t.acbl, "All results on ACBL Live") + "</p>" +
+              t.days.map(function (d) {
+                return '<div class="day"><span class="dt">' + fmtShort(d.date) + '</span><div><strong>' + esc(d.name) + "</strong>" +
+                  (d.links.length ? '<ul class="res-links">' + d.links.map(function (l) {
+                    return "<li>" + ext(l.href, esc(l.text) + (/\.pdf$/i.test(l.href) ? " (PDF)" : "")) + "</li>";
+                  }).join("") + "</ul>" : "") + "</div></div>";
+              }).join("") + "</article>";
+          }).join("") + "</details>";
+      }).join("") + "</div></section>";
   }
 
   /* ---------- learn ---------- */
@@ -384,8 +411,10 @@
 
   /* ---------- boot ---------- */
   function load(name) { return fetch("data/" + name + ".json").then(function (r) { if (!r.ok) throw new Error(name); return r.json(); }); }
-  Promise.all([load("clubs"), load("events"), load("rankings"), load("site")]).then(function (res) {
-    data = { clubs: res[0], events: res[1].sort(function (a, b) { return a.start.localeCompare(b.start); }), rankings: res[2], site: res[3] };
+  // Past results are optional: if that file fails, the rest of the site still loads.
+  var results = load("results").catch(function () { return []; });
+  Promise.all([load("clubs"), load("events"), load("rankings"), load("site"), results]).then(function (res) {
+    data = { clubs: res[0], events: res[1].sort(function (a, b) { return a.start.localeCompare(b.start); }), rankings: res[2], site: res[3], results: res[4] };
     document.getElementById("footer-contact").innerHTML = "Corrections: " + esc(data.site.contacts.webmaster.email);
     route();
   }).catch(function () {

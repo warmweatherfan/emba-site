@@ -16,6 +16,7 @@ Cloudflare Pages.
 | `data/events.json` | Sectionals and regionals |
 | `data/rankings.json` | New member rankings by month |
 | `data/site.json` | News, officers, board, committees, contacts, links, In Memoriam PDFs, masterpoint race links |
+| `data/results.json` | Past sectional results (links to ACBL Live), newest first. Not from the sheet |
 | `img/` | Flyer images and photos |
 | `scripts/sheets_to_json.py` | Checks the content spreadsheet and converts it to `data/*.json` |
 | `docs/` | PDFs: tournament flyers and In Memoriam lists |
@@ -52,6 +53,15 @@ the tab and row to fix.
 of `data/site.json` (contacts, useful links, In Memoriam PDFs, masterpoint race links) changes rarely
 and is still edited in the file.
 
+## Past results
+
+`data/results.json` lists every EMBA sectional since October 2021, copied from the old BridgeWebs
+Results Calendar in December 2026. Almost every link goes to ACBL Live; the few result and hand-record
+PDFs that only lived on BridgeWebs are in `docs/results/`. The nightly sheet job doesn't touch this
+file. After a sectional, add an entry at the top: the title, start and end dates, the tournament's
+ACBL Live page (`https://live.acbl.org/events/<tournament number>`), and, for each day, the game links.
+If the file is missing or broken, the rest of the site still loads; only Past results is hidden.
+
 To add a PDF (a flyer, a new In Memoriam list), either put it in `docs/` with a lowercase, hyphenated
 name such as `in-memoriam-2026.pdf` and link it as `docs/in-memoriam-2026.pdf`, or paste a link to a
 Google Drive file shared as "Anyone with the link" into the sheet.
@@ -77,6 +87,4 @@ python3 -m http.server 8000
 - The Dennis 499er listing still shows 2023 dates; it's flagged "Check before going".
 - Several clubs have no listed phone or contact; New England Chinese Bridge has no contact at all.
 - The Education Resources page on BridgeWebs had questions but no working links; the Learn page replaces it.
-- The "Older EMBA results archive" link still points to bridgewebs.com. It will break when the
-  BridgeWebs site is retired; results since then are on ACBL Live.
 - Session start times aren't on the BridgeWebs calendar, so the Tournaments page points to each flyer for times.
