@@ -224,6 +224,19 @@ dialog.club-dialog::backdrop { background: rgba(10, 15, 25, 0.55); }
 .sessions { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .sessions li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 8px; }
 .sessions .dt { font-family: var(--font-mono); font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Past results on the Tournaments page */
+.past-results { display: grid; gap: 10px; }
+.past-results details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.past-results summary { cursor: pointer; padding: 14px 20px; font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; color: var(--ink); }
+.past-results summary .muted { font-family: var(--font-body); font-size: var(--step--1); font-weight: 400; }
+.past { display: grid; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--line); }
+.past .title-row { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: baseline; }
+.past .all { margin: 0; }
+.past .day { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 8px; }
+.past .dt { font-family: var(--font-mono); font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.res-links { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.res-links a { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .past .day { grid-template-columns: 1fr; gap: 2px; } .past-results summary, .past { padding-left: 14px; padding-right: 14px; } }
 .event.featured { border-color: var(--ink); }
 .event-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 @media (max-width: 700px) { .event-media { grid-template-columns: 1fr; } }
