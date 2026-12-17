@@ -144,8 +144,8 @@
         '<div class="filter-row"><span>Level</span><label class="check"><input id="f-new" type="checkbox"' + (play.newcomer ? " checked" : "") + "> Newcomer-friendly only (499er, novice, lessons, relaxed)</label></div>" +
       "</section>" +
       '<section class="section" aria-live="polite"><div class="section-head"><h2 id="play-h"></h2><span class="result-count" id="play-count"></span></div><div id="play-results"></div></section>' +
-      '<p class="muted">Club details change. Something out of date? Email ' + esc(data.site.contacts.clubCoordinator.name) + ", our club coordinator, at <strong>" +
-        esc(data.site.contacts.clubCoordinator.email) + "</strong>.</p>";
+      '<p class="muted">Club details change. Something out of date? Email ' + esc(data.site.contacts.webmaster.name) + ", our webmaster, at <strong>" +
+        esc(data.site.contacts.webmaster.email) + "</strong>.</p>";
 
     view.querySelectorAll("[data-day]").forEach(function (b) { b.addEventListener("click", function () { play.day = b.dataset.day; renderPlay(); }); });
     view.querySelectorAll("[data-when]").forEach(function (b) { b.addEventListener("click", function () { play.when = b.dataset.when; renderPlay(); }); });
@@ -355,8 +355,7 @@
         '<h3>Board members</h3><div class="name-cloud">' + s.board.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div></section>" +
       '<section class="section"><h2>Committees</h2><div class="committees">' + committees + "</div></section>" +
       '<section class="two-col"><div class="section"><h2>Contact us</h2>' +
-        "<p>Website corrections and suggestions: <strong>" + esc(s.contacts.webmaster.name) + "</strong>, webmaster, at <strong>" + esc(s.contacts.webmaster.email) + "</strong></p>" +
-        "<p>Club listing updates: <strong>" + esc(s.contacts.clubCoordinator.name) + "</strong>, club coordinator, at <strong>" + esc(s.contacts.clubCoordinator.email) + "</strong></p></div>" +
+        "<p>Website corrections, suggestions and club listing updates: <strong>" + esc(s.contacts.webmaster.name) + "</strong>, webmaster, at <strong>" + esc(s.contacts.webmaster.email) + "</strong></p></div>" +
       '<div class="section"><h2>Useful links</h2>' + s.links.map(function (g) {
         return "<div><h3 style=\"margin-bottom:4px\">" + esc(g.group) + '</h3><ul class="link-list">' + g.items.map(function (l) { return "<li>" + ext(l.href, esc(l.text)) + "</li>"; }).join("") + "</ul></div>";
       }).join("") + "</div></section>";
