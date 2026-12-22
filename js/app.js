@@ -342,7 +342,10 @@
           r.years.map(function (y) { return ext(r.aceOfClubs.replace("{year}", y), String(y), "chip"); }).join("") + "</div></div></div>" +
       '<div class="section"><h2>In Memoriam</h2><p>We remember our EMBA friends who have passed. Each year opens a PDF.</p><div class="years">' +
         data.site.memoriam.map(function (m) { return ext(m.href, String(m.year), "chip"); }).join("") + "</div>" +
-        '<h2 style="margin-top:16px">2025 EMBA winners</h2><figure style="margin:0"><img src="img/emba2025winners.png" alt="2025 EMBA award winners" loading="lazy" style="border-radius:8px;border:1px solid var(--line)"></figure></div></section>';
+        '<h2 style="margin-top:16px">2025 EMBA winners</h2><figure style="margin:0"><img src="img/emba2025winners.png" alt="2025 EMBA award winners" loading="lazy" style="border-radius:8px;border:1px solid var(--line)"></figure></div></section>' +
+      '<section class="section"><h2>Useful links</h2><div class="useful-links">' + data.site.links.map(function (g) {
+        return '<div><h3 style="margin-bottom:4px">' + esc(g.group) + '</h3><ul class="link-list">' + g.items.map(function (l) { return "<li>" + ext(l.href, esc(l.text)) + "</li>"; }).join("") + "</ul></div>";
+      }).join("") + "</div></section>";
 
     document.getElementById("r-q").addEventListener("input", function (e) { rank.q = e.target.value; drawRanks(); });
     document.getElementById("r-m").addEventListener("change", function (e) { rank.month = e.target.value; drawRanks(); });
@@ -366,33 +369,101 @@
       "</tbody></table></div>" : '<div class="empty">No one matches that search in these months.</div>';
   }
 
-  /* ---------- about ---------- */
-  function renderAbout() {
+  /* ---------- who's who ---------- */
+  // Every role a person holds, for the contact dialog: "President", "Board member", "Tournament (chair)".
+  function rolesOf(name) {
+    var s = data.site, out = [];
+    s.officers.forEach(function (o) { if (o.name === name) out.push(o.role); });
+    if (s.board.indexOf(name) !== -1) out.push("Board member");
+    s.committees.forEach(function (c) {
+      if (c.chair === name) out.push(c.name + " (chair)");
+      else if (c.members.indexOf(name) !== -1) out.push(c.name);
+      else if (c.alternates && c.alternates.indexOf(name) !== -1) out.push(c.name + " (alternate)");
+    });
+    return out;
+  }
+  function person(name, cls) {
+    return '<button type="button" class="person' + (cls ? " " + cls : "") + '" data-person="' + esc(name) + '">' + esc(name) + "</button>";
+  }
+  function renderWho() {
     var s = data.site;
     var committees = s.committees.map(function (c) {
-      var people = (c.chair ? '<span class="chair">' + esc(c.chair) + "</span>" : "") +
-        (c.members.length ? "<span>" + esc(c.members.join(", ")) + "</span>" : "") +
-        (c.alternates ? '<span class="muted">Alternates: ' + esc(c.alternates.join(", ")) + "</span>" : "") +
-        (c.vacant ? '<span class="muted">Vacant. Interested? Contact the president.</span>' : "");
+      var people = (c.chair ? '<div class="who-row"><span class="tag">Chair</span>' + person(c.chair) + "</div>" : "") +
+        (c.members.length ? '<div class="who-list">' + c.members.map(function (n) { return person(n); }).join("") + "</div>" : "") +
+        (c.alternates ? '<div class="who-row"><span class="tag">Alternates</span><div class="who-list">' + c.alternates.map(function (n) { return person(n); }).join("") + "</div></div>" : "") +
+        (c.vacant ? '<span class="muted">Vacant. Interested? ' + person(presidentName() || "the president", "inline") + "</span>" : "");
       return '<div class="committee"><h3>' + esc(c.name) + "</h3>" + people + "</div>";
     }).join("");
     view.innerHTML =
-      '<header class="page-head"><span class="eyebrow">About EMBA</span><h1>Who we are</h1>' +
-      "<p>The Eastern Massachusetts Bridge Association is ACBL Unit 108, part of District 25 (New England). Volunteers run our tournaments, support local clubs and promote the game.</p></header>" +
-      '<section class="section"><h2>Officers</h2><div class="officers">' + s.officers.map(function (o) { return '<div><span class="eyebrow">' + esc(o.role) + "</span><strong>" + esc(o.name) + "</strong></div>"; }).join("") + "</div>" +
-        '<h3>Board members</h3><div class="name-cloud">' + s.board.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div></section>" +
+      '<header class="page-head"><span class="eyebrow">Who&rsquo;s Who</span><h1>Who&rsquo;s Who in EMBA</h1>' +
+      "<p>The volunteers who run EMBA. Click any name to send that person a message. It reaches them by email, and their address stays private.</p></header>" +
+      '<section class="section"><h2>Officers</h2><div class="officers">' + s.officers.map(function (o) { return '<div><span class="eyebrow">' + esc(o.role) + "</span>" + person(o.name, "big") + "</div>"; }).join("") + "</div>" +
+        '<h2 style="margin-top:8px">Board of directors</h2><div class="who-list board">' + s.board.map(function (n) { return person(n); }).join("") + "</div></section>" +
       '<section class="section"><h2>Committees</h2><div class="committees">' + committees + "</div></section>" +
-      '<section class="two-col"><div class="section"><h2>Contact us</h2>' +
-        "<p>Website corrections, suggestions and club listing updates: <strong>" + esc(s.contacts.webmaster.name) + "</strong>, webmaster, at <strong>" + esc(s.contacts.webmaster.email) + "</strong></p></div>" +
-      '<div class="section"><h2>Useful links</h2>' + s.links.map(function (g) {
-        return "<div><h3 style=\"margin-bottom:4px\">" + esc(g.group) + '</h3><ul class="link-list">' + g.items.map(function (l) { return "<li>" + ext(l.href, esc(l.text)) + "</li>"; }).join("") + "</ul></div>";
-      }).join("") + "</div></section>";
+      '<section class="section about-emba"><h2>About EMBA</h2>' +
+        "<p>The Eastern Massachusetts Bridge Association is ACBL Unit 108, part of District 25 (New England). Volunteers run our tournaments, support local clubs and promote the game.</p>" +
+        "<p>Website corrections, suggestions and club listing updates: " + person(s.contacts.webmaster.name, "inline") + ", webmaster, or email <strong>" + esc(s.contacts.webmaster.email) + "</strong>.</p></section>";
+    view.querySelectorAll("[data-person]").forEach(function (b) { b.addEventListener("click", function () { openContact(b.dataset.person); }); });
+  }
+  function presidentName() { var p = data.site.officers.filter(function (o) { return o.role === "President"; })[0]; return p && p.name; }
+
+  function openContact(name) {
+    var c = data.site.contacts, roles = rolesOf(name);
+    if (name === c.webmaster.name && !roles.some(function (r) { return r.indexOf("Webmaster") === 0; })) roles.unshift("Webmaster");
+    var top = '<div class="dialog-top"><div><span class="eyebrow">Send a message</span><h2 id="club-dialog-title">' + esc(name) + "</h2>" +
+      (roles.length ? '<p class="muted" style="margin:4px 0 0">' + esc(roles.join(" · ")) + "</p>" : "") +
+      '</div><button class="close" type="button" aria-label="Close">&times;</button></div>';
+    if (!c.form) {
+      // No contact form set up yet: send it through the webmaster instead.
+      var mail = "mailto:" + c.webmaster.email + "?subject=" + encodeURIComponent("For " + name + " (via the EMBA website)");
+      dialog.innerHTML = '<div class="dialog-inner">' + top +
+        "<p>Online messages aren&rsquo;t switched on yet. Email the webmaster at <strong>" + esc(c.webmaster.email) + "</strong> and we&rsquo;ll pass your message to " + esc(name) + ".</p>" +
+        '<div class="btn-row"><a class="btn" href="' + esc(mail) + '">Email the webmaster</a></div></div>';
+    } else {
+      dialog.innerHTML = '<div class="dialog-inner">' + top +
+        '<form class="contact-form" novalidate>' +
+          '<label>Your name<input name="from" autocomplete="name" required maxlength="100"></label>' +
+          '<label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>' +
+          '<label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>' +
+          // Hidden from people; bots that fill in every field get caught by it.
+          '<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>' +
+          '<p class="muted small">' + esc(name) + " will get your message by email and can reply to you directly. Your address isn&rsquo;t shown on the website.</p>" +
+          '<p class="form-status" role="status"></p>' +
+          '<div class="btn-row"><button class="btn" type="submit">Send message</button></div>' +
+        "</form></div>";
+      var form = dialog.querySelector("form"), status = form.querySelector(".form-status"), btn = form.querySelector("button[type=submit]");
+      form.addEventListener("input", function () { if (status.classList.contains("err")) { status.textContent = ""; status.className = "form-status"; } });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = form.elements, v = { to: name, from: f.from.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(), website: f.website.value };
+        var bad = !v.from ? "Please add your name." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email) ? "Please check your email address." : !v.message ? "Please write a message." : "";
+        status.className = "form-status";
+        if (bad) { status.textContent = bad; status.classList.add("err"); return; }
+        btn.disabled = true; status.textContent = "Sending…";
+        // Plain-text body keeps this a "simple" request, which Google Apps Script accepts from any site.
+        fetch(c.form, { method: "POST", body: JSON.stringify(v) }).then(function (r) { return r.json(); }).then(function (r) {
+          if (!r.ok) throw new Error(r.error || "failed");
+          form.innerHTML = '<p class="callout" style="padding:12px 16px">Thanks. Your message is on its way to ' + esc(name) + ".</p>" +
+            '<div class="btn-row"><button class="btn ghost" type="button" data-done>Close</button></div>';
+          form.querySelector("[data-done]").addEventListener("click", function () { dialog.close(); });
+        }).catch(function (err) {
+          btn.disabled = false; status.classList.add("err");
+          status.textContent = (err && err.message && err.message !== "failed" && err.message.indexOf("fetch") === -1 && err.message.indexOf("JSON") === -1 ? err.message + " " : "") +
+            "Your message wasn’t sent. Please try again, or email the webmaster at " + c.webmaster.email + ".";
+        });
+      });
+    }
+    dialog.querySelector(".close").addEventListener("click", function () { dialog.close(); });
+    if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
+    var first = dialog.querySelector("input[name=from]"); if (first) first.focus();
   }
 
   /* ---------- router ---------- */
-  var ROUTES = { home: renderHome, play: renderPlay, tournaments: renderTournaments, learn: renderLearn, members: renderMembers, about: renderAbout };
+  var ROUTES = { home: renderHome, play: renderPlay, tournaments: renderTournaments, learn: renderLearn, members: renderMembers, "whos-who": renderWho };
+  var TITLES = { play: "Play", tournaments: "Tournaments", learn: "Learn", members: "Members", "whos-who": "Who\u2019s Who" };
   function route() {
     var name = (location.hash || "#home").slice(1);
+    if (name === "about") name = "whos-who";   // old links to the About page
     if (!ROUTES[name]) name = "home";
     if (dialog.open) dialog.close();
     document.body.setAttribute("data-section", name);
@@ -400,7 +471,7 @@
     document.querySelectorAll(".nav a").forEach(function (a) {
       if (a.getAttribute("href") === "#" + name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    document.title = (name === "home" ? "" : name.charAt(0).toUpperCase() + name.slice(1) + " · ") + "Eastern Massachusetts Bridge Association";
+    document.title = (TITLES[name] ? TITLES[name] + " · " : "") + "Eastern Massachusetts Bridge Association";
   }
   window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
 

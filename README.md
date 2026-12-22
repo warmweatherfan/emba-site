@@ -27,8 +27,8 @@ Cloudflare Pages.
 - **Play**: filter games by day, time of day, region, town/club name, and newcomer-friendly. Each club opens a detail panel with its schedule, contact, directions and ACBL results link.
 - **Tournaments**: upcoming events with sessions, "Add to Google Calendar", directions and flyer links; links to results.
 - **Learn**: a three-step path for new players and a list of newcomer-friendly games.
-- **Members**: searchable new-rank table, Nifty 150 and Ace of Clubs links, In Memoriam, 2025 winners.
-- **About**: officers, board, committees, contacts, useful links.
+- **Members**: searchable new-rank table, Nifty 150 and Ace of Clubs links, In Memoriam, 2025 winners, useful links.
+- **Who's Who**: officers, board and committees. Every name opens a contact form; the message is emailed to that person without showing their address. Ends with a short About EMBA and the webmaster contact. Old `#about` links still land here.
 
 ## Updating content
 
@@ -52,6 +52,34 @@ the tab and row to fix.
 **Don't hand-edit those files or keys:** the next nightly run overwrites them from the sheet. The rest
 of `data/site.json` (contacts, useful links, In Memoriam PDFs, masterpoint race links) changes rarely
 and is still edited in the file.
+
+## Contact form
+
+Names on the Who's Who page open a form. The site sends the message to a Google Apps Script web app
+(`contact-form/Code.gs`) owned by the EMBA Google account, which looks the name up in a **private**
+contacts sheet and emails the message from the EMBA account, with Reply-To set to the sender. The
+addresses are never on the website, in the public content sheet or in this repository. A name with no
+address on the private sheet goes to the fallback address (the webmaster) to pass on. The script
+ignores bots that fill in a hidden field and sends at most 20 messages an hour.
+
+Until `contacts.form` in `data/site.json` holds the web app's URL, the form instead asks visitors to
+email the webmaster.
+
+Setup, signed in as the EMBA Google account:
+
+1. Create a Google Sheet (not shared with anyone), named for example "EMBA contact list". Rename its tab
+   to `Contacts` and put `Name` in A1 and `Email` in B1, then one row per person, with names spelled
+   exactly as on the website.
+2. Open https://script.google.com, start a new project, and paste in `contact-form/Code.gs`.
+3. **Project Settings**, **Script properties**: add `CONTACT_SHEET_ID` (the ID from the contacts sheet's
+   address) and `FALLBACK_EMAIL` (the webmaster address).
+4. Select `testSend` and click **Run**. Approve the permissions it asks for. Check that the first
+   person on the sheet got the test email.
+5. **Deploy**, **New deployment**, type **Web app**: Execute as **Me**, Who has access **Anyone**.
+   Copy the web app URL (it ends in `/exec`) into `contacts.form` in `data/site.json`.
+
+After editing `Code.gs`, use **Deploy**, **Manage deployments**, edit, **New version**, so the URL
+stays the same.
 
 ## Past results
 

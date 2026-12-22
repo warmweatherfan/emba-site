@@ -36,6 +36,6 @@ Google Sheets content pipeline work.
 
 - `node -e "new Function(require('fs').readFileSync('js/app.js','utf8'))"` for script syntax.
 - Serve the folder (`python3 -m http.server`) and load all six views (#home, #play, #tournaments,
-  #learn, #members, #about) at phone and desktop widths: no script errors, no sideways scrolling.
+  #learn, #members, #whos-who) at phone and desktop widths: no script errors, no sideways scrolling.
 - If the converter changes: convert a fresh download of the sheet and confirm the content matches
   `data/` field by field, and that a copy with deliberate mistakes is rejected.
