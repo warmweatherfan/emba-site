@@ -410,7 +410,9 @@
   ts.addEventListener("click", function () { var on = !document.documentElement.classList.contains("large-text"); applySize(on); storage("emba-large-text", on ? "1" : "0"); });
 
   /* ---------- boot ---------- */
-  function load(name) { return fetch("data/" + name + ".json").then(function (r) { if (!r.ok) throw new Error(name); return r.json(); }); }
+  // "no-cache": always ask the server whether the file changed (cheap; unchanged files aren't re-downloaded),
+  // so sheet updates show on the next reload instead of after GitHub Pages' 10-minute browser cache.
+  function load(name) { return fetch("data/" + name + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(name); return r.json(); }); }
   // Past results are optional: if that file fails, the rest of the site still loads.
   var results = load("results").catch(function () { return []; });
   Promise.all([load("clubs"), load("events"), load("rankings"), load("site"), results]).then(function (res) {
