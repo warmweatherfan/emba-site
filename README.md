@@ -38,6 +38,20 @@ account. Each night `.github/workflows/update-from-sheet.yml` downloads the shee
 republishes the site. To update right away: **Actions** tab, then **Update content from Google
 Sheet**, then **Run workflow**.
 
+The sheet is private: only its editors can open it. The nightly job reads it with a Google service
+account (a sign-in that belongs to the job, not a person). `scripts/download_sheet.py` uses the
+account's JSON key from the repository secret `GOOGLE_SERVICE_ACCOUNT`, and the sheet is shared with
+the account's email address as a Viewer. To set it up again, signed in as the EMBA Google account:
+
+1. In Google Cloud Console, create a project, turn on the **Google Drive API**, create a service
+   account (no roles needed), and add a JSON key to it.
+2. In GitHub: **Settings**, **Secrets and variables**, **Actions**, **New repository secret**, named
+   `GOOGLE_SERVICE_ACCOUNT`, with the whole JSON file as its value. Then delete the downloaded file.
+3. Share the sheet with the service account's email (it ends in `iam.gserviceaccount.com`) as a Viewer.
+
+Without the secret, the job falls back to the sheet's public link, which only works if the sheet is
+shared as "Anyone with the link".
+
 If the sheet has a problem (a blank required cell, a misspelled day, a game whose club isn't on the
 Clubs tab), the run fails, the site keeps its previous content, and GitHub emails a report that names
 the tab and row to fix.
