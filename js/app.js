@@ -74,51 +74,48 @@
     var tk = todayKey();
     var today = allGames().filter(function (x) { return x.game.day === tk && !x.club.stale; });
     var next = upcoming()[0];
-    var news = data.site.news.slice(0, 4);
+    var news = data.site.news.slice(0, 3);
+    var nc = allGames().filter(function (x) { return x.game.newcomer && !x.club.stale; });
+    var SHOW = 5;
 
-    var todayList = today.length ? today.map(function (x) {
+    var todayList = today.length ? today.slice(0, SHOW).map(function (x) {
       return '<li><span class="t">' + fmtTime(x.game.time) + '</span><span class="c"><strong>' + esc(x.club.name) +
-        "</strong>" + esc(x.club.town) + " &middot; " + esc(x.game.label) + (x.club.seasonal ? ' <span class="badge">Seasonal</span>' : "") + "</span></li>";
-    }).join("") : '<li><span class="t">&mdash;</span><span class="c">No club games are listed for today. Try tomorrow, or play online on Bridge Base Online.</span></li>';
+        "</strong>" + esc(x.club.town) + " &middot; " + esc(x.game.label) + "</span></li>";
+    }).join("") + (today.length > SHOW ? '<li class="more"><a href="#play">' + (today.length - SHOW) + " more today &rarr;</a></li>" : "")
+      : '<li><span class="c">No club games are listed for today. Try tomorrow, or play online on Bridge Base Online.</span></li>';
 
-    var nextHtml = "";
-    if (next) {
-      var n = daysUntil(next.start);
-      var countdown = n <= 0 ? "<b>Now</b><span>In progress</span>" : "<b>" + n + "</b><span>" + (n === 1 ? "day to go" : "days to go") + "</span>";
-      nextHtml = '<section class="next-event" aria-label="Next tournament"><div class="countdown">' + countdown +
-        '</div><div style="display:grid;gap:6px;min-width:0"><span class="eyebrow">Next tournament &middot; ' + esc(next.kind) + "</span><h2>" +
-        esc(next.title) + "</h2><p>" + fmtRange(next) + " &middot; " + esc(next.venue) + (next.venue !== next.address ? ", " + esc(next.address) : "") +
-        '</p></div><a class="btn" href="#tournaments">Details and schedule</a></section>';
-    }
+    var nextHtml = next ? '<a class="coming" href="#tournaments"><span class="eyebrow">Next tournament &middot; ' + esc(next.kind) + "</span><strong>" +
+      esc(next.title) + "</strong><span>" + fmtRange(next) + " &middot; " + esc(next.venue) + "</span></a>" : "";
+
+    var newsList = news.map(function (n) {
+      return '<li><span class="eyebrow">' + fmtMonth(n.date) + "</span><strong>" + esc(n.title) + "</strong><span>" + esc(n.body) + "</span>" +
+        (n.image ? '<img src="' + esc(n.image) + '" alt="' + esc(n.title) + '" loading="lazy">' : "") +
+        (n.link ? ext(n.link.href, esc(n.link.text)) : "") + "</li>";
+    }).join("");
 
     view.innerHTML =
-      '<section class="hero">' +
-        '<div class="hero-intro">' +
-          '<span class="eyebrow">ACBL Unit 108 &middot; District 25</span>' +
-          "<h1>Bridge is played somewhere in Eastern Massachusetts <span class=\"suit-red\">every day</span>.</h1>" +
-          "<p>" + data.clubs.length + " clubs from Cambridge to Nantucket run duplicate games every week. Find one near you, come to a sectional, or learn the game from scratch.</p>" +
-          '<div class="btn-row"><a class="btn" href="#play">Find a game</a><a class="btn ghost" href="#learn">New to bridge?</a></div>' +
-        "</div>" +
-        '<section class="today" aria-labelledby="today-h"><div class="today-head"><h2 id="today-h">Games today</h2><span class="eyebrow">' +
-          DAY_NAMES[tk] + "</span></div><ol>" + todayList + '</ol><div class="today-foot"><a href="#play">See the full weekly schedule &rarr;</a></div></section>' +
+      '<section class="welcome">' +
+        '<span class="eyebrow">ACBL Unit 108 &middot; District 25</span>' +
+        "<h1>Welcome to the Eastern Massachusetts Bridge Association</h1>" +
+        "<p>We're the volunteer-run home of duplicate bridge in Eastern Massachusetts. We run sectional tournaments, support " + data.clubs.length +
+          " local clubs from Cambridge to Nantucket, and help new players learn the game.</p>" +
+        '<div class="btn-row"><a class="btn" href="#play">Find a game</a><a class="btn ghost" href="#learn">Learn to play</a><a class="btn ghost" href="#about">About EMBA</a></div>' +
       "</section>" +
-      nextHtml +
-      '<nav class="quick" aria-label="Sections">' +
-        '<a href="#play"><span class="s" aria-hidden="true">&#9827;</span><strong>Play</strong><span>Club games by day, town and time</span></a>' +
-        '<a href="#tournaments"><span class="s r" aria-hidden="true">&#9830;</span><strong>Tournaments</strong><span>EMBA sectionals and District 25 regionals</span></a>' +
-        '<a href="#learn"><span class="s r" aria-hidden="true">&#9829;</span><strong>Learn</strong><span>Lessons, teachers and newcomer games</span></a>' +
-        '<a href="#members"><span class="s" aria-hidden="true">&#9824;</span><strong>Members</strong><span>New ranks, masterpoint races, In Memoriam</span></a>' +
-      "</nav>" +
-      '<section class="section"><div class="section-head"><h2>News</h2></div><div class="news">' +
-        news.map(newsCard).join("") + "</div></section>";
+      '<div class="pillars">' +
+        '<section class="pillar play" aria-labelledby="p-play"><div class="pillar-head"><span class="s" aria-hidden="true">&#9827;</span><h2 id="p-play">Play</h2></div>' +
+          '<p class="muted">Games today, ' + DAY_NAMES[tk] + "</p><ol class=\"mini\">" + todayList + "</ol>" +
+          '<a class="btn sm" href="#play">Full weekly schedule</a></section>' +
+        '<section class="pillar learn" aria-labelledby="p-learn"><div class="pillar-head"><span class="s" aria-hidden="true">&#9829;</span><h2 id="p-learn">Learn</h2></div>' +
+          "<p>New to bridge, or coming back to it? Start here.</p>" +
+          '<ol class="steps-mini"><li><strong>Take a beginner course.</strong> Six to eight weeks, no experience needed.</li>' +
+          "<li><strong>Play a newcomer game.</strong> " + nc.length + " games each week are for newer players.</li>" +
+          "<li><strong>Try a sectional.</strong> There are events for every level.</li></ol>" +
+          '<a class="btn sm" href="#learn">How to get started</a></section>' +
+        '<section class="pillar updates" aria-labelledby="p-news"><div class="pillar-head"><span class="s" aria-hidden="true">&#9830;</span><h2 id="p-news">News</h2></div>' +
+          nextHtml + (newsList ? '<ul class="news-mini">' + newsList + "</ul>" : "") +
+          '<a class="btn sm" href="#tournaments">Tournaments and results</a></section>' +
+      "</div>";
   }
-  function newsCard(n) {
-    return "<article><div class=\"when\"><span class=\"eyebrow\">" + fmtMonth(n.date) + "</span>" + (n.tag ? '<span class="badge">' + esc(n.tag) + "</span>" : "") +
-      "</div><h3>" + esc(n.title) + "</h3><p>" + esc(n.body) + "</p>" +
-      (n.image ? '<img src="' + esc(n.image) + '" alt="' + esc(n.title) + '" loading="lazy">' : "") +
-      (n.link ? "<p>" + ext(n.link.href, esc(n.link.text)) + "</p>" : "") + "</article>";
-  }
-
   /* ---------- play ---------- */
   function renderPlay() {
     var tk = todayKey();
