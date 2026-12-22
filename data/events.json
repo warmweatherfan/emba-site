@@ -1,14 +1,14 @@
 [
  {
-  "id": "2027-02-district-25-regional",
-  "title": "District 25 Regional",
+  "id": "2027-02-silver-gold-point-palooza",
+  "title": "Silver & Gold Point Palooza",
   "kind": "Regional",
   "start": "2027-02-17",
   "end": "2027-02-21",
-  "venue": "Westport, MA",
-  "address": "Westport, MA",
+  "venue": "White's of Westport",
+  "address": "66 State Road, Westport, MA 02790",
   "sessions": [],
-  "link": "https://nebridge.org/",
+  "link": "https://nebridge.org/event/silver-gold-point-palooza/",
   "image": "img/westportma_feb2027_banner.jpg"
  },
  {
@@ -29,6 +29,17 @@
     "name": "Silver Point Teams"
    }
   ]
+ },
+ {
+  "id": "2027-04-spectacle-regional",
+  "title": "Spectacle Regional",
+  "kind": "Regional",
+  "start": "2027-04-13",
+  "end": "2027-04-18",
+  "venue": "Wellsworth Hotel",
+  "address": "14 Mechanic Street, Southbridge, MA",
+  "sessions": [],
+  "link": "https://nebridge.org/event/spectacle-regional/"
  },
  {
   "id": "2027-05-may-sectional",
@@ -52,6 +63,17 @@
     "name": "Silver Point Teams"
    }
   ]
+ },
+ {
+  "id": "2027-06-summer-regional",
+  "title": "Summer Regional",
+  "kind": "Regional",
+  "start": "2027-06-01",
+  "end": "2027-06-06",
+  "venue": "Sturbridge, MA",
+  "address": "Sturbridge, MA",
+  "sessions": [],
+  "link": "https://nebridge.org/event/summer-regional-stamford-ct/"
  },
  {
   "id": "2027-06-june-sectional",
@@ -92,6 +114,17 @@
   ]
  },
  {
+  "id": "2027-09-ocean-state-regional",
+  "title": "Ocean State Regional",
+  "kind": "Regional",
+  "start": "2027-09-07",
+  "end": "2027-09-12",
+  "venue": "Warwick, RI",
+  "address": "Warwick, RI",
+  "sessions": [],
+  "link": "https://nebridge.org/event/d25-ocean-state-regional-warwick-ri-2/"
+ },
+ {
   "id": "2027-10-october-sectional",
   "title": "October Sectional",
   "kind": "EMBA Sectional",
@@ -109,6 +142,17 @@
     "name": "Silver Point Teams"
    }
   ]
+ },
+ {
+  "id": "2027-11-fall-regional",
+  "title": "Fall Regional",
+  "kind": "Regional",
+  "start": "2027-11-02",
+  "end": "2027-11-07",
+  "venue": "Woburn, MA",
+  "address": "Woburn, MA",
+  "sessions": [],
+  "link": "https://nebridge.org/event/d25-fall-regional-woburn-ma/"
  },
  {
   "id": "2027-12-december-sectional",
