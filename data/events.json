@@ -31,6 +31,17 @@
   ]
  },
  {
+  "id": "2027-03-spring-nabc",
+  "title": "Spring NABC",
+  "kind": "NABC",
+  "start": "2027-03-11",
+  "end": "2027-03-21",
+  "venue": "Hyatt Regency Dallas",
+  "address": "Dallas, TX",
+  "sessions": [],
+  "link": "https://www.acbl.org/portfolio/nabccalendar/"
+ },
+ {
   "id": "2027-04-spectacle-regional",
   "title": "Spectacle Regional",
   "kind": "Regional",
@@ -95,6 +106,17 @@
   ]
  },
  {
+  "id": "2027-07-summer-nabc",
+  "title": "Summer NABC",
+  "kind": "NABC",
+  "start": "2027-07-15",
+  "end": "2027-07-25",
+  "venue": "Rio Hotel & Casino",
+  "address": "Las Vegas, NV",
+  "sessions": [],
+  "link": "https://www.acbl.org/portfolio/nabccalendar/"
+ },
+ {
   "id": "2027-07-summer-sectional",
   "title": "Summer Sectional",
   "kind": "EMBA Sectional",
@@ -153,6 +175,17 @@
   "address": "Woburn, MA",
   "sessions": [],
   "link": "https://nebridge.org/event/d25-fall-regional-woburn-ma/"
+ },
+ {
+  "id": "2027-11-fall-nabc",
+  "title": "Fall NABC",
+  "kind": "NABC",
+  "start": "2027-11-25",
+  "end": "2027-12-05",
+  "venue": "Hyatt Regency Seattle",
+  "address": "Seattle, WA",
+  "sessions": [],
+  "link": "https://www.acbl.org/portfolio/nabccalendar/"
  },
  {
   "id": "2027-12-december-sectional",
