@@ -13,7 +13,7 @@ Cloudflare Pages.
 | `css/site.css` | All styling, including dark mode and the "Larger text" setting |
 | `js/app.js` | Renders the pages from the data files |
 | `data/clubs.json` | Every club and its weekly games |
-| `data/events.json` | Sectionals and regionals |
+| `data/events.json` | EMBA sectionals, District 25 regionals and NABCs |
 | `data/rankings.json` | New member rankings by month |
 | `data/site.json` | News, officers, board, committees, contacts, links, In Memoriam PDFs, masterpoint race links |
 | `data/results.json` | Past sectional results (links to ACBL Live), newest first. Not from the sheet |

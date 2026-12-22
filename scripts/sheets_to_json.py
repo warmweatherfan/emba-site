@@ -20,7 +20,7 @@ DAY_ALIASES.update({n.lower(): d for n, d in zip(
     ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], DAYS)})
 DAY_ALIASES.update({"tues": "Tue", "weds": "Wed", "thur": "Thu", "thurs": "Thu"})
 REGIONS = ["Greater Boston", "MetroWest", "North Shore", "South Shore", "Cape & Islands"]
-EVENT_KINDS = ["EMBA Sectional", "Regional", "Other"]
+EVENT_KINDS = ["EMBA Sectional", "Regional", "NABC", "Other"]
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august",
           "september", "october", "november", "december"]
 

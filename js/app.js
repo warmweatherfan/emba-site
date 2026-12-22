@@ -240,14 +240,15 @@
       var silver = ev.sessions.some(function (s) { return /Silver/.test(s.name); });
       var sessions = ev.sessions.length ? '<ul class="sessions">' + ev.sessions.map(function (s) {
         return '<li><span class="dt">' + fmtShort(s.date) + "</span><span>" + esc(s.name) + "</span></li>";
-      }).join("") + "</ul>" : "<p>Five days of pairs and team events. See the District 25 site for the schedule.</p>";
+      }).join("") + "</ul>" : "<p>" + (ev.kind === "NABC" ? "North American Bridge Championships: national events plus side games for every level. See the ACBL site for the schedule." :
+        ev.kind === "Regional" ? "Pairs and team events all week. See the District 25 site for the schedule." : "See the event website for the schedule.") + "</p>";
       return '<article class="event' + (i === 0 ? " featured" : "") + '"><div class="datebox"><span class="m">' + MONTHS[d.getMonth()].slice(0, 3) +
         '</span><span class="d">' + d.getDate() + (ev.end !== ev.start ? "–" + parseDate(ev.end).getDate() : "") + '</span><span class="y">' + d.getFullYear() + "</span></div>" +
         '<div class="body"><div class="title-row"><h3>' + esc(ev.title) + '</h3><span class="badge">' + esc(ev.kind) + "</span>" +
-        (silver ? '<span class="badge silver">Silver points</span>' : "") + (ev.kind === "Regional" ? '<span class="badge gold">Gold points</span>' : "") + "</div>" +
+        (silver ? '<span class="badge silver">Silver points</span>' : "") + (ev.kind === "Regional" ? '<span class="badge gold">Gold points</span>' : "") + (ev.kind === "NABC" ? '<span class="badge gold">Platinum and gold points</span>' : "") + "</div>" +
         '<div class="muted">' + fmtRange(ev) + " &middot; " + esc(ev.venue) + (ev.venue !== ev.address ? ", " + esc(ev.address) : "") + "</div>" + sessions +
         '<div class="btn-row">' + ext(gcalUrl(ev), "Add to Google Calendar", "btn sm") + ext(mapsUrl(ev.address), "Directions", "btn ghost sm") +
-        (ev.flyer ? ext(ev.flyer, "Flyer and session times (PDF)", "btn ghost sm") : "") + (ev.link ? ext(ev.link, "District 25 website", "btn ghost sm") : "") +
+        (ev.flyer ? ext(ev.flyer, "Flyer and session times (PDF)", "btn ghost sm") : "") + (ev.link ? ext(ev.link, ev.kind === "NABC" ? "ACBL website" : ev.kind === "Regional" ? "District 25 website" : "Event website", "btn ghost sm") : "") +
         "</div></div></article>";
     }).join("");
     var media = list.filter(function (e) { return e.image; }).slice(0, 2).map(function (e) {
