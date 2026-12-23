@@ -11,12 +11,9 @@
   var RANK_ORDER = ["Grand Life Master", "Platinum Life Master", "Emerald Life Master", "Diamond Life Master", "Sapphire Life Master",
     "Gold Life Master", "Ruby Life Master", "Silver Life Master", "Bronze Life Master", "Life Master", "Advanced NABC Master",
     "NABC Master", "Regional Master", "Sectional Master", "Club Master", "Junior Master"];
-  /* Colour tier for a new rank (Members table): the gemstone or metal in the name, else plain. */
-  function rankTier(r) {
-    var m = /(Grand|Platinum|Emerald|Sapphire|Ruby|Diamond|Gold|Silver|Bronze)/.exec(r);
-    if (m) return "r-" + m[1].toLowerCase();
-    return /Life Master/.test(r) ? "r-lm" : "";
-  }
+  /* Badge style for a rank: brass for Gold Life Master and above, a neutral chip for every other rank. */
+  function rankOrder(r) { var i = RANK_ORDER.indexOf(r); return i === -1 ? RANK_ORDER.length : i; }
+  function rankTier(r) { return rankOrder(r) <= RANK_ORDER.indexOf("Gold Life Master") ? "r-top" : "r-std"; }
 
   var data = null;
   var view = document.getElementById("view");
@@ -83,75 +80,98 @@
   }
 
   /* ---------- home ---------- */
+  var NUM_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+  function numWord(n) { return NUM_WORDS[n] || String(n); }
+  // Short type for a game's pill on the home page; the full description is on the Play page.
+  function gameType(g) {
+    if (/lesson|novice/i.test(g.label)) return "Lesson";
+    if (/supervised/i.test(g.label)) return "Supervised";
+    if (g.newcomer) return "Newcomer";
+    return "Open";
+  }
+  var EVENT_LABEL = { "Regional": "Next regional &middot; Gold points", "EMBA Sectional": "Next sectional &middot; Silver points",
+    "NABC": "Next NABC &middot; Platinum points", "Other": "Coming up" };
+
   function renderHome() {
-    var tk = todayKey();
+    var tk = todayKey(), now = new Date();
     var today = allGames().filter(function (x) { return x.game.day === tk && !x.club.stale; });
-    var ahead = upcoming();
-    var coming = ["EMBA Sectional", "Regional"].map(function (k) { return ahead.filter(function (e) { return e.kind === k; })[0]; })
-      .filter(Boolean).sort(function (a, b) { return a.start.localeCompare(b.start); });
-    var news = data.site.news.slice(0, 5);
     var nc = allGames().filter(function (x) { return x.game.newcomer && !x.club.stale; });
     var SHOW = 5;
 
+    // Coming up: the next regional and next sectional, then the next event of any kind not already shown.
+    var ahead = upcoming();
+    var coming = ["Regional", "EMBA Sectional"].map(function (k) { return ahead.filter(function (e) { return e.kind === k; })[0]; }).filter(Boolean);
+    var third = ahead.filter(function (e) { return coming.indexOf(e) === -1; })[0];
+    if (third) coming.push(third);
+
     var todayList = today.length ? today.slice(0, SHOW).map(function (x) {
-      return '<li><span class="t">' + fmtTime(x.game.time) + '</span><span class="c"><strong>' + esc(x.club.name) +
-        "</strong>" + esc(x.club.town) + " &middot; " + esc(x.game.label) + "</span></li>";
-    }).join("") + (today.length > SHOW ? '<li class="more"><a href="#play">' + (today.length - SHOW) + " more today &rarr;</a></li>" : "")
-      : '<li><span class="c">No club games are listed for today. Try tomorrow, or play online on Bridge Base Online.</span></li>';
+      var type = gameType(x.game);
+      return '<li><span class="t">' + fmtTime(x.game.time) + '</span><span class="c"><strong>' + esc(x.club.name) + "</strong>" +
+        '<span class="muted">' + esc(x.club.town) + '</span></span><span class="pill' + (type === "Lesson" ? " lesson" : "") + '">' + type + "</span></li>";
+    }).join("") : '<li class="none">No club games are listed for today. Try tomorrow, or play online on Bridge Base Online.</li>';
+    var more = today.length - SHOW;
 
-    var nextHtml = coming.map(function (e) {
-      return '<a class="coming" href="#tournaments"><span class="eyebrow">Next ' + (e.kind === "Regional" ? "regional" : "sectional") + "</span><strong>" +
-        esc(e.title) + "</strong><span>" + fmtRange(e) + " &middot; " + esc(e.venue) + "</span></a>";
+    var comingHtml = coming.map(function (e) {
+      return '<a class="ev" href="#tournaments"><span class="eyebrow">' + EVENT_LABEL[e.kind] + "</span><strong>" + esc(e.title) + "</strong>" +
+        '<span class="muted">' + fmtRange(e) + " &middot; " + esc(e.venue) + "</span></a>";
     }).join("");
 
-    var newsList = news.map(function (n) {
-      return '<li><span class="eyebrow">' + fmtMonth(n.date) + "</span><strong>" + esc(n.title) + "</strong><span>" + esc(n.body) + "</span>" +
-        (n.image ? '<img src="' + esc(n.image) + '" alt="' + esc(n.title) + '" loading="lazy">' : "") +
-        (n.link ? ext(n.link.href, esc(n.link.text)) : "") + "</li>";
-    }).join("");
+    var news = data.site.news.slice(0, 5);
+    var newsHtml = news.length ? '<section class="hcard news-card" aria-labelledby="h-news"><div class="hcard-head"><h2 id="h-news">News</h2></div><ul class="news-rows">' +
+      news.map(function (n) {
+        return '<li><span class="eyebrow">' + fmtMonth(n.date) + "</span><strong>" + esc(n.title) + "</strong><span>" + esc(n.body) + "</span>" +
+          (n.image ? '<img src="' + esc(n.image) + '" alt="' + esc(n.title) + '" loading="lazy">' : "") +
+          (n.link ? ext(n.link.href, esc(n.link.text)) : "") + "</li>";
+      }).join("") + "</ul></section>" : "";
 
     view.innerHTML =
-      '<section class="welcome">' +
-        '<span class="eyebrow">ACBL Unit 108 &middot; District 25</span>' +
-        "<h1>Welcome to the Eastern Massachusetts Bridge Association</h1>" +
-        "<p>We're the volunteer-run home of duplicate bridge in Eastern Massachusetts. We run sectional tournaments, support " + data.clubs.length +
-          " local clubs from Cambridge to Nantucket, and help new players learn the game.</p>" +
-        '<div class="btn-row"><a class="btn" href="#play">Find a game</a><a class="btn ghost" href="#learn">Learn to play</a><a class="btn ghost" href="#whos-who">Who&rsquo;s Who</a></div>' +
+      '<section class="hero2">' +
+        '<span class="eyebrow">EMBA &middot; ACBL Unit 108 &middot; District 25</span>' +
+        "<h1>Duplicate bridge in Eastern Massachusetts</h1>" +
+        "<p>A volunteer-run association supporting " + data.clubs.length + " clubs from Cambridge to Nantucket, running sectional tournaments, and helping new players learn the game.</p>" +
+        '<div class="btn-row"><a class="btn primary" href="#learn">Learn to play</a><a class="btn ghost" href="#play">Find a game today</a></div>' +
       "</section>" +
-      '<div class="pillars">' +
-        '<section class="pillar play" aria-labelledby="p-play"><div class="pillar-head"><span class="s" aria-hidden="true">&#9827;</span><h2 id="p-play">Play</h2></div>' +
-          '<p class="muted">Games today, ' + DAY_NAMES[tk] + "</p><ol class=\"mini\">" + todayList + "</ol>" +
-          '<a class="btn sm" href="#play">Full weekly schedule</a></section>' +
-        '<section class="pillar learn" aria-labelledby="p-learn"><div class="pillar-head"><span class="s" aria-hidden="true">&#9829;</span><h2 id="p-learn">Learn</h2></div>' +
-          "<p>New to bridge, or coming back to it? Start here.</p>" +
-          '<ol class="steps-mini"><li><strong>Take a beginner course.</strong> Six to eight weeks, no experience needed.</li>' +
-          "<li><strong>Play a newcomer game.</strong> " + nc.length + " games each week are for newer players.</li>" +
-          "<li><strong>Try a sectional.</strong> There are events for every level.</li></ol>" +
-          '<a class="btn sm" href="#learn">How to get started</a></section>' +
-        '<section class="pillar updates" aria-labelledby="p-news"><div class="pillar-head"><span class="s" aria-hidden="true">&#9830;</span><h2 id="p-news">News</h2></div>' +
-          nextHtml + (newsList ? '<ul class="news-mini">' + newsList + "</ul>" : "") + newRanksHtml() +
-          '<a class="btn sm" href="#tournaments">Tournaments and results</a></section>' +
-      "</div>";
+      '<div class="home-row">' +
+        '<section class="hcard learn-card" aria-labelledby="h-learn">' +
+          '<h2 id="h-learn"><span class="s" aria-hidden="true">&#9829;</span>Learn bridge</h2>' +
+          "<p>New to bridge, or coming back to it? Here&rsquo;s the path most players take.</p>" +
+          '<ol class="lsteps">' +
+            '<li><span class="num" aria-hidden="true">1</span><span><strong>Take a beginner course</strong>Six to eight weeks, no experience needed.</span></li>' +
+            '<li><span class="num" aria-hidden="true">2</span><span><strong>Play a newcomer game</strong>' + numWord(nc.length) + " newcomer-friendly game" + (nc.length === 1 ? "" : "s") + " every week.</span></li>" +
+            '<li><span class="num" aria-hidden="true">3</span><span><strong>Try a sectional</strong>There are events for every level.</span></li>' +
+          "</ol>" +
+          '<a class="btn heart" href="#learn">How to get started</a>' +
+        "</section>" +
+        '<section class="hcard games-card" aria-labelledby="h-games">' +
+          '<div class="hcard-head"><h2 id="h-games"><span class="s" aria-hidden="true">&#9827;</span>Games today</h2>' +
+            '<span class="muted">' + DAY_NAMES[tk] + ", " + MONTHS[now.getMonth()] + " " + now.getDate() + "</span></div>" +
+          '<ol class="game-rows">' + todayList + "</ol>" +
+          '<div class="hcard-foot">' + (more > 0 ? '<a href="#play">' + more + " more game" + (more === 1 ? "" : "s") + " today &rarr;</a>" : "<span></span>") +
+            '<a class="btn ghost sm" href="#play">Full weekly schedule</a></div>' +
+        "</section>" +
+      "</div>" +
+      (coming.length ? '<section class="hcard coming-card" aria-labelledby="h-coming"><div class="hcard-head"><h2 id="h-coming"><span class="s" aria-hidden="true">&#9830;</span>Coming up</h2>' +
+        '<a class="btn ghost sm" href="#tournaments">Tournaments &amp; results</a></div><div class="ev-row" style="--n:' + coming.length + '">' + comingHtml + "</div></section>" : "") +
+      newsHtml + ranksBandHtml();
   }
-  // The latest month of new member ranks for the home page: higher ranks by name, Club and Junior Masters folded away.
-  function newRanksHtml() {
+
+  // New ranks band: the latest month, Advanced NABC Master and above; the rest are on the Members page.
+  function ranksBandHtml() {
     var latest = data.rankings.slice().sort(function (a, b) { return b.month.localeCompare(a.month); })[0];
     if (!latest || !latest.people.length) return "";
-    var order = function (r) { var i = RANK_ORDER.indexOf(r); return i === -1 ? RANK_ORDER.length : i; };
     var groups = {};
     latest.people.forEach(function (p) { (groups[p.rank] = groups[p.rank] || []).push(p.name); });
-    var ranks = Object.keys(groups).sort(function (a, b) { return order(a) - order(b); });
-    var line = function (r) {
-      return '<li><span class="rank ' + rankTier(r) + '">' + esc(r) + "</span> " + esc(groups[r].join(", ")) + "</li>";
-    };
-    var cut = order("Club Master");
-    var top = ranks.filter(function (r) { return order(r) < cut; }), rest = ranks.filter(function (r) { return order(r) >= cut; });
-    var restCount = rest.reduce(function (n, r) { return n + groups[r].length; }, 0);
-    return '<div class="new-ranks"><span class="eyebrow">New member ranks &middot; ' + fmtMonth(latest.month) + "</span>" +
-      "<strong>Congratulations to " + latest.people.length + " players</strong>" +
-      (top.length ? '<ul class="rank-lines">' + top.map(line).join("") + "</ul>" : "") +
-      (rest.length ? "<details><summary>" + esc(rest.map(function (r) { return r + "s"; }).join(" and ")) + " (" + restCount + ")</summary><ul class=\"rank-lines\">" + rest.map(line).join("") + "</ul></details>" : "") +
-      '<a href="#members">Find a name or see earlier months &rarr;</a></div>';
+    var cut = rankOrder("Advanced NABC Master");
+    var ranks = Object.keys(groups).filter(function (r) { return rankOrder(r) <= cut; }).sort(function (a, b) { return rankOrder(a) - rankOrder(b); });
+    var n = latest.people.length;
+    return '<section class="ranks-band" aria-labelledby="h-ranks"><div class="ranks-inner">' +
+      '<div class="ranks-intro"><span class="eyebrow">New ranks &middot; ' + fmtMonth(latest.month) + "</span>" +
+        '<h2 id="h-ranks"><span class="s" aria-hidden="true">&#9824;</span>Congratulations to ' + n + " player" + (n === 1 ? "" : "s") + "</h2>" +
+        "<p>Players in our unit who reached a new rank last month.</p>" +
+        '<a href="#members">See all ' + n + " &rarr;</a></div>" +
+      '<ul class="ranks-grid">' + ranks.map(function (r) {
+        return '<li><span class="rank ' + rankTier(r) + '">' + esc(r) + "</span><span>" + esc(groups[r].join(", ")) + "</span></li>";
+      }).join("") + "</ul></div></section>";
   }
 
   /* ---------- play ---------- */
@@ -538,6 +558,13 @@
     document.title = (TITLES[name] ? TITLES[name] + " · " : "") + "Eastern Massachusetts Bridge Association";
   }
   window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
+
+  /* ---------- phone menu ---------- */
+  var menuBtn = document.getElementById("menu-btn");
+  function setMenu(open) { document.body.classList.toggle("menu-open", open); menuBtn.setAttribute("aria-expanded", String(open)); }
+  menuBtn.addEventListener("click", function () { setMenu(!document.body.classList.contains("menu-open")); });
+  document.getElementById("site-nav").addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); } });
 
   /* ---------- text size ---------- */
   var ts = document.getElementById("text-size");
