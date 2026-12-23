@@ -348,7 +348,7 @@
       "<p>ACBL-accredited teachers in and around eastern Massachusetts, by town. Tap a name to see that teacher&rsquo;s contact details and classes in ACBL&rsquo;s teacher directory. " +
       ext("https://my.acbl.org/teachers/directory", "Search the full directory") + " for teachers further afield.</p>" +
       '<ul class="teacher-list">' + data.teachers.map(function (t) {
-        var name = ext("https://my.acbl.org/teachers/directory?&radius=-1&name=" + encodeURIComponent(t.name), "<strong>" + esc(t.name) + "</strong>") +
+        var name = ext(t.profile || "https://my.acbl.org/teachers/directory?&radius=-1&name=" + encodeURIComponent(t.name), "<strong>" + esc(t.name) + "</strong>") +
           (t.website ? ' &middot; ' + ext(t.website, "Website") : "");
         return "<li><span class=\"t-town\">" + esc(t.town) + "</span><span class=\"t-name\">" + name +
           (t.bestPractices ? ' <span class="tag bp" title="ACBL Best Practices teacher">Best Practices</span>' : "") +

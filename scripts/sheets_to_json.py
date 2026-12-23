@@ -326,6 +326,12 @@ def convert(wb):
                 t["teachesAt"] = text(r["Teaches at"])
             if text(r["Website"]):
                 t["website"] = link("Teachers", n, r["Website"], "Website")
+            profile = text(r.get("ACBL profile"))  # optional column
+            if profile:
+                if re.match(r"^https://my\.acbl\.org/teachers/profile/\d+/?$", profile):
+                    t["profile"] = profile
+                else:
+                    err("Teachers", n, f'ACBL profile "{profile}" should look like https://my.acbl.org/teachers/profile/7364458')
             teachers.append(t)
         teachers.sort(key=lambda t: (t["town"].lower(), t["name"].lower()))
     return clubs, events, news, rankings, officers, board, list(committees.values()), teachers
