@@ -485,3 +485,10 @@ body[data-section="home"] .hero .today { color: var(--text); }
 .news-mini li:last-child { border-bottom: 0; padding-bottom: 0; }
 .news-mini strong { color: var(--ink); }
 .news-mini img { border-radius: 6px; max-height: 180px; width: auto; max-width: 100%; object-fit: contain; justify-self: start; margin-top: 4px; }
+.new-ranks { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.new-ranks strong { color: var(--ink); }
+.rank-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.95rem; }
+.rank-lines .rank { margin-right: 4px; font-size: 0.8rem; padding: 1px 8px; }
+.new-ranks details { font-size: 0.95rem; }
+.new-ranks summary { cursor: pointer; color: var(--ink); font-weight: 600; padding: 2px 0; }
+.new-ranks details .rank-lines { margin-top: 6px; }

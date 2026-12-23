@@ -7,6 +7,10 @@
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var REGIONS = ["Greater Boston", "MetroWest", "North Shore", "South Shore", "Cape & Islands"];
   var LM_RANKS = /Life Master|Grand Life Master/;
+  // ACBL ranks, highest first (Gold Life Master, 2500 points, is above Ruby, 1500).
+  var RANK_ORDER = ["Grand Life Master", "Platinum Life Master", "Emerald Life Master", "Diamond Life Master", "Sapphire Life Master",
+    "Gold Life Master", "Ruby Life Master", "Silver Life Master", "Bronze Life Master", "Life Master", "Advanced NABC Master",
+    "NABC Master", "Regional Master", "Sectional Master", "Club Master", "Junior Master"];
   /* Colour tier for a new rank (Members table): the gemstone or metal in the name, else plain. */
   function rankTier(r) {
     var m = /(Grand|Platinum|Emerald|Sapphire|Ruby|Diamond|Gold|Silver|Bronze)/.exec(r);
@@ -73,8 +77,10 @@
   function renderHome() {
     var tk = todayKey();
     var today = allGames().filter(function (x) { return x.game.day === tk && !x.club.stale; });
-    var next = upcoming()[0];
-    var news = data.site.news.slice(0, 3);
+    var ahead = upcoming();
+    var coming = ["EMBA Sectional", "Regional"].map(function (k) { return ahead.filter(function (e) { return e.kind === k; })[0]; })
+      .filter(Boolean).sort(function (a, b) { return a.start.localeCompare(b.start); });
+    var news = data.site.news.slice(0, 5);
     var nc = allGames().filter(function (x) { return x.game.newcomer && !x.club.stale; });
     var SHOW = 5;
 
@@ -84,8 +90,10 @@
     }).join("") + (today.length > SHOW ? '<li class="more"><a href="#play">' + (today.length - SHOW) + " more today &rarr;</a></li>" : "")
       : '<li><span class="c">No club games are listed for today. Try tomorrow, or play online on Bridge Base Online.</span></li>';
 
-    var nextHtml = next ? '<a class="coming" href="#tournaments"><span class="eyebrow">Next tournament &middot; ' + esc(next.kind) + "</span><strong>" +
-      esc(next.title) + "</strong><span>" + fmtRange(next) + " &middot; " + esc(next.venue) + "</span></a>" : "";
+    var nextHtml = coming.map(function (e) {
+      return '<a class="coming" href="#tournaments"><span class="eyebrow">Next ' + (e.kind === "Regional" ? "regional" : "sectional") + "</span><strong>" +
+        esc(e.title) + "</strong><span>" + fmtRange(e) + " &middot; " + esc(e.venue) + "</span></a>";
+    }).join("");
 
     var newsList = news.map(function (n) {
       return '<li><span class="eyebrow">' + fmtMonth(n.date) + "</span><strong>" + esc(n.title) + "</strong><span>" + esc(n.body) + "</span>" +
@@ -112,10 +120,31 @@
           "<li><strong>Try a sectional.</strong> There are events for every level.</li></ol>" +
           '<a class="btn sm" href="#learn">How to get started</a></section>' +
         '<section class="pillar updates" aria-labelledby="p-news"><div class="pillar-head"><span class="s" aria-hidden="true">&#9830;</span><h2 id="p-news">News</h2></div>' +
-          nextHtml + (newsList ? '<ul class="news-mini">' + newsList + "</ul>" : "") +
+          nextHtml + (newsList ? '<ul class="news-mini">' + newsList + "</ul>" : "") + newRanksHtml() +
           '<a class="btn sm" href="#tournaments">Tournaments and results</a></section>' +
       "</div>";
   }
+  // The latest month of new member ranks for the home page: higher ranks by name, Club and Junior Masters folded away.
+  function newRanksHtml() {
+    var latest = data.rankings.slice().sort(function (a, b) { return b.month.localeCompare(a.month); })[0];
+    if (!latest || !latest.people.length) return "";
+    var order = function (r) { var i = RANK_ORDER.indexOf(r); return i === -1 ? RANK_ORDER.length : i; };
+    var groups = {};
+    latest.people.forEach(function (p) { (groups[p.rank] = groups[p.rank] || []).push(p.name); });
+    var ranks = Object.keys(groups).sort(function (a, b) { return order(a) - order(b); });
+    var line = function (r) {
+      return '<li><span class="rank ' + rankTier(r) + '">' + esc(r) + "</span> " + esc(groups[r].join(", ")) + "</li>";
+    };
+    var cut = order("Club Master");
+    var top = ranks.filter(function (r) { return order(r) < cut; }), rest = ranks.filter(function (r) { return order(r) >= cut; });
+    var restCount = rest.reduce(function (n, r) { return n + groups[r].length; }, 0);
+    return '<div class="new-ranks"><span class="eyebrow">New member ranks &middot; ' + fmtMonth(latest.month) + "</span>" +
+      "<strong>Congratulations to " + latest.people.length + " players</strong>" +
+      (top.length ? '<ul class="rank-lines">' + top.map(line).join("") + "</ul>" : "") +
+      (rest.length ? "<details><summary>" + esc(rest.map(function (r) { return r + "s"; }).join(" and ")) + " (" + restCount + ")</summary><ul class=\"rank-lines\">" + rest.map(line).join("") + "</ul></details>" : "") +
+      '<a href="#members">Find a name or see earlier months &rarr;</a></div>';
+  }
+
   /* ---------- play ---------- */
   function renderPlay() {
     var tk = todayKey();
