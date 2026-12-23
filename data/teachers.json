@@ -1,12 +1,14 @@
 [
  {
   "name": "Norman R Guivens Jr",
-  "town": "Braintree"
+  "town": "Braintree",
+  "profile": "https://my.acbl.org/teachers/profile/2141418"
  },
  {
   "name": "Nathalie Tabor",
   "town": "Brookline",
-  "bestPractices": true
+  "bestPractices": true,
+  "profile": "https://my.acbl.org/teachers/profile/9221158"
  },
  {
   "name": "Kimberly A Gilman",
@@ -15,16 +17,19 @@
  },
  {
   "name": "Alan R Berg",
-  "town": "Holden"
+  "town": "Holden",
+  "profile": "https://my.acbl.org/teachers/profile/3760391"
  },
  {
   "name": "Jane C Adams",
-  "town": "Lexington"
+  "town": "Lexington",
+  "profile": "https://my.acbl.org/teachers/profile/1287753"
  },
  {
   "name": "Nancy J Rosenfield",
   "town": "Lexington",
-  "bestPractices": true
+  "bestPractices": true,
+  "profile": "https://my.acbl.org/teachers/profile/1845799"
  },
  {
   "name": "Mine Usluel",
@@ -34,54 +39,67 @@
  },
  {
   "name": "Dean N Panagopoulos",
-  "town": "Lynn"
+  "town": "Lynn",
+  "profile": "https://my.acbl.org/teachers/profile/4239040"
  },
  {
   "name": "Michael J McDonald",
-  "town": "North Dartmouth"
+  "town": "North Dartmouth",
+  "profile": "https://my.acbl.org/teachers/profile/9756531"
  },
  {
   "name": "Elaine C Sheeran",
-  "town": "Plymouth"
+  "town": "Plymouth",
+  "profile": "https://my.acbl.org/teachers/profile/9354794"
  },
  {
   "name": "Marguerite L Levin",
-  "town": "Plymouth"
+  "town": "Plymouth",
+  "profile": "https://my.acbl.org/teachers/profile/7126549"
  },
  {
   "name": "Thomas J Greehan III",
-  "town": "Southborough"
+  "town": "Southborough",
+  "profile": "https://my.acbl.org/teachers/profile/3211312"
  },
  {
   "name": "Brenda S Montague",
-  "town": "Swampscott"
+  "town": "Swampscott",
+  "profile": "https://my.acbl.org/teachers/profile/9995145"
  },
  {
   "name": "Roseanne Levinson",
-  "town": "Swampscott"
+  "town": "Swampscott",
+  "profile": "https://my.acbl.org/teachers/profile/3857492"
  },
  {
   "name": "Jori C Grossack",
-  "town": "Waban"
+  "town": "Waban",
+  "profile": "https://my.acbl.org/teachers/profile/5361060"
  },
  {
   "name": "Donald Caplin",
-  "town": "Waltham"
+  "town": "Waltham",
+  "profile": "https://my.acbl.org/teachers/profile/7965249"
  },
  {
   "name": "Stuart Whittle",
-  "town": "Waltham"
+  "town": "Waltham",
+  "profile": "https://my.acbl.org/teachers/profile/8521840"
  },
  {
   "name": "Parul Jain",
-  "town": "Wellesley"
+  "town": "Wellesley",
+  "profile": "https://my.acbl.org/teachers/profile/3273563"
  },
  {
   "name": "Selen Hotamisligil",
-  "town": "Weston"
+  "town": "Weston",
+  "profile": "https://my.acbl.org/teachers/profile/3552543"
  },
  {
   "name": "Carolyn I Weiser",
-  "town": "Woburn"
+  "town": "Woburn",
+  "profile": "https://my.acbl.org/teachers/profile/8196680"
  }
 ]
