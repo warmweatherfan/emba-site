@@ -99,7 +99,7 @@
         "<h1>Welcome to the Eastern Massachusetts Bridge Association</h1>" +
         "<p>We're the volunteer-run home of duplicate bridge in Eastern Massachusetts. We run sectional tournaments, support " + data.clubs.length +
           " local clubs from Cambridge to Nantucket, and help new players learn the game.</p>" +
-        '<div class="btn-row"><a class="btn" href="#play">Find a game</a><a class="btn ghost" href="#learn">Learn to play</a><a class="btn ghost" href="#about">About EMBA</a></div>' +
+        '<div class="btn-row"><a class="btn" href="#play">Find a game</a><a class="btn ghost" href="#learn">Learn to play</a><a class="btn ghost" href="#whos-who">Who&rsquo;s Who</a></div>' +
       "</section>" +
       '<div class="pillars">' +
         '<section class="pillar play" aria-labelledby="p-play"><div class="pillar-head"><span class="s" aria-hidden="true">&#9827;</span><h2 id="p-play">Play</h2></div>' +
