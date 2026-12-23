@@ -340,6 +340,22 @@
       }).join("") + "</div></section>";
   }
 
+  /* Local teachers (data/teachers.json, from the sheet's Teachers tab), sorted by town. */
+  function teachersHtml() {
+    if (!data.teachers.length) return "";
+    var hasBp = data.teachers.some(function (t) { return t.bestPractices; });
+    return '<section class="section" id="local-teachers"><h2>Teachers near you</h2>' +
+      "<p>ACBL-accredited teachers in and around eastern Massachusetts, by town. For contact details and class schedules, search their name in " +
+      ext("https://my.acbl.org/teachers/directory", "ACBL&rsquo;s teacher directory") + ", which also lists teachers further afield.</p>" +
+      '<ul class="teacher-list">' + data.teachers.map(function (t) {
+        var name = t.website ? ext(t.website, esc(t.name)) : "<strong>" + esc(t.name) + "</strong>";
+        return "<li><span class=\"t-town\">" + esc(t.town) + "</span><span class=\"t-name\">" + name +
+          (t.bestPractices ? ' <span class="tag bp" title="ACBL Best Practices teacher">Best Practices</span>' : "") +
+          (t.teachesAt ? '<br><span class="muted">' + esc(t.teachesAt) + "</span>" : "") + "</span></li>";
+      }).join("") + "</ul>" +
+      (hasBp ? '<p class="muted" style="font-size:0.9rem">Best Practices teachers have completed ACBL&rsquo;s Best Practices teacher training.</p>' : "") + "</section>";
+  }
+
   /* ---------- learn ---------- */
   function renderLearn() {
     var nc = allGames().filter(function (x) { return x.game.newcomer && !x.club.stale; });
@@ -355,18 +371,18 @@
       "<p>You need three other people, a deck of cards and a few lessons. Our clubs and teachers will supply the first two.</p></header>" +
       '<section class="steps">' +
         '<div class="step"><span class="n">STEP 1</span><h3>Take a beginner course</h3><p>Most courses run six to eight weeks and assume no experience. ACBL-accredited teachers across the unit teach at clubs, libraries and senior centers.</p>' +
-          '<p class="btn-row">' + ext("https://my.acbl.org/teachers/directory", "Find a teacher near you", "btn sm") + " " +
-          ext("https://www.acbl.org/learn/", "More on learning from ACBL", "btn sm ghost") + "</p>" +
-          '<p class="muted" style="font-size:0.9rem">In ACBL&rsquo;s teacher directory, search by your town or ZIP code to see teachers in eastern Massachusetts.</p></div>' +
+          '<p class="btn-row">' + (data.teachers.length ? '<a class="btn sm" href="#local-teachers" data-scroll="local-teachers">Find a local teacher</a> ' : "") +
+          ext("https://my.acbl.org/teachers/directory", "Search ACBL&rsquo;s teacher directory", "btn sm ghost") + "</p></div>" +
         '<div class="step"><span class="n">STEP 2</span><h3>Play a newcomer game</h3><p>499er, novice and supervised games are limited to newer players. Some include a short lesson before play.</p><a class="btn sm" href="#play" data-newcomer="1">Show newcomer games</a></div>' +
         '<div class="step"><span class="n">STEP 3</span><h3>Try a sectional</h3><p>Sectionals have events for every level. Pairs is the usual starting point; Swiss Teams puts you at a table with three partners.</p><a class="btn sm" href="#tournaments">Upcoming sectionals</a></div>' +
-      "</section>" +
+      "</section>" + teachersHtml() +
       '<section class="two-col"><div class="section"><h2>Newcomer-friendly games</h2><ul class="link-list">' + ncList + "</ul></div>" +
       '<div class="section"><h2>Lessons for your group</h2><p>Want bridge lessons at your community center, senior center or school? Our education liaisons can connect you with a teacher.</p>' +
         '<div class="callout"><h3>Education liaisons</h3><p>' + esc(liaisons.members.join(", ")) + "</p>" +
         (newcomers ? "<p class=\"muted\">Newcomers chair: " + esc(newcomers.chair) + "</p>" : "") + "</div>" +
         '<h3>Practice online</h3><p>Bridge Base Online has free robot games and casual tables at any hour.</p><p>' + ext("https://www.bridgebase.com/", "Play on Bridge Base Online") + "</p></div></section>";
 
+    view.querySelectorAll("[data-scroll]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); document.getElementById(a.dataset.scroll).scrollIntoView({ behavior: "smooth" }); }); });
     view.querySelectorAll("[data-goto]").forEach(function (a) { a.addEventListener("click", function () { play.day = a.dataset.goto; play.newcomer = true; play.when = "any"; }); });
     view.querySelectorAll("[data-newcomer]").forEach(function (a) { a.addEventListener("click", function () { play.day = "All"; play.newcomer = true; play.when = "any"; }); });
   }
@@ -534,8 +550,9 @@
   function load(name) { return fetch("data/" + name + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(name); return r.json(); }); }
   // Past results are optional: if that file fails, the rest of the site still loads.
   var results = load("results").catch(function () { return []; });
-  Promise.all([load("clubs"), load("events"), load("rankings"), load("site"), results]).then(function (res) {
-    data = { clubs: res[0], events: res[1].sort(function (a, b) { return a.start.localeCompare(b.start); }), rankings: res[2], site: res[3], results: res[4] };
+  var teachers = load("teachers").catch(function () { return []; });
+  Promise.all([load("clubs"), load("events"), load("rankings"), load("site"), results, teachers]).then(function (res) {
+    data = { clubs: res[0], events: res[1].sort(function (a, b) { return a.start.localeCompare(b.start); }), rankings: res[2], site: res[3], results: res[4], teachers: res[5] };
     document.getElementById("footer-contact").innerHTML = "Corrections: " + esc(data.site.contacts.webmaster.email);
     route();
   }).catch(function () {
