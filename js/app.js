@@ -345,10 +345,11 @@
     if (!data.teachers.length) return "";
     var hasBp = data.teachers.some(function (t) { return t.bestPractices; });
     return '<section class="section" id="local-teachers"><h2>Teachers near you</h2>' +
-      "<p>ACBL-accredited teachers in and around eastern Massachusetts, by town. For contact details and class schedules, search their name in " +
-      ext("https://my.acbl.org/teachers/directory", "ACBL&rsquo;s teacher directory") + ", which also lists teachers further afield.</p>" +
+      "<p>ACBL-accredited teachers in and around eastern Massachusetts, by town. Tap a name to see that teacher&rsquo;s contact details and classes in ACBL&rsquo;s teacher directory. " +
+      ext("https://my.acbl.org/teachers/directory", "Search the full directory") + " for teachers further afield.</p>" +
       '<ul class="teacher-list">' + data.teachers.map(function (t) {
-        var name = t.website ? ext(t.website, esc(t.name)) : "<strong>" + esc(t.name) + "</strong>";
+        var name = ext("https://my.acbl.org/teachers/directory?&radius=-1&name=" + encodeURIComponent(t.name), "<strong>" + esc(t.name) + "</strong>") +
+          (t.website ? ' &middot; ' + ext(t.website, "Website") : "");
         return "<li><span class=\"t-town\">" + esc(t.town) + "</span><span class=\"t-name\">" + name +
           (t.bestPractices ? ' <span class="tag bp" title="ACBL Best Practices teacher">Best Practices</span>' : "") +
           (t.teachesAt ? '<br><span class="muted">' + esc(t.teachesAt) + "</span>" : "") + "</span></li>";
