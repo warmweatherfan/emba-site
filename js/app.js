@@ -127,7 +127,7 @@
     view.innerHTML =
       '<section class="hero2">' +
         '<span class="eyebrow">EMBA &middot; ACBL Unit 108 &middot; District 25</span>' +
-        "<h1>Duplicate bridge in Eastern Massachusetts</h1>" +
+        "<h1>Play Bridge in Eastern Massachusetts</h1>" +
         "<p>A volunteer-run association supporting " + data.clubs.length + " clubs from Cambridge to Nantucket, running sectional tournaments, and helping new players learn the game.</p>" +
         '<div class="btn-row"><a class="btn primary" href="#learn">Learn to play</a><a class="btn ghost" href="#play">Find a game today</a></div>' +
       "</section>" +
