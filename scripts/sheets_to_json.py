@@ -312,7 +312,23 @@ def convert(wb):
 
     if not officers:
         errors.append("People: no Officers rows.")
-    return clubs, events, news, rankings, officers, board, list(committees.values())
+
+    # Teachers (optional tab): local teachers from ACBL's directory, shown on the Learn page.
+    teachers = []
+    if "Teachers" in wb.sheetnames:
+        for n, r in rows(wb, "Teachers", ["Name", "Town", "Best Practices", "Teaches at", "Website"]):
+            if not need("Teachers", n, r, "Name", "Town"):
+                continue
+            t = {"name": text(r["Name"]), "town": text(r["Town"])}
+            if yes(r["Best Practices"]):
+                t["bestPractices"] = True
+            if text(r["Teaches at"]):
+                t["teachesAt"] = text(r["Teaches at"])
+            if text(r["Website"]):
+                t["website"] = link("Teachers", n, r["Website"], "Website")
+            teachers.append(t)
+        teachers.sort(key=lambda t: (t["town"].lower(), t["name"].lower()))
+    return clubs, events, news, rankings, officers, board, list(committees.values()), teachers
 
 
 def main():
@@ -323,7 +339,7 @@ def main():
     except Exception as e:  # noqa: BLE001 - any failure here means the download was not a spreadsheet
         print(f"Could not open the spreadsheet download ({e}). Is the sheet shared as 'Anyone with the link: Viewer'?")
         return 1
-    clubs, events, news, rankings, officers, board, committees = convert(wb)
+    clubs, events, news, rankings, officers, board, committees, teachers = convert(wb)
     if errors:
         print(f"The website was NOT updated. Fix these {len(errors)} problem(s) in the spreadsheet:\n")
         print("\n".join(f"  - {e}" for e in errors))
@@ -332,12 +348,12 @@ def main():
     data = site_dir / "data"
     site = json.loads((data / "site.json").read_text())
     site.update({"news": news, "officers": officers, "board": board, "committees": committees})
-    out = {"clubs.json": clubs, "events.json": events, "rankings.json": rankings, "site.json": site}
+    out = {"clubs.json": clubs, "events.json": events, "rankings.json": rankings, "teachers.json": teachers, "site.json": site}
     for name, obj in out.items():
         (data / name).write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
     print(f"OK: {len(clubs)} clubs, {sum(len(c['games']) for c in clubs)} games, {len(events)} tournaments, "
           f"{len(news)} news items, {sum(len(m['people']) for m in rankings)} rankings, "
-          f"{len(officers) + len(board)} officers and board members, {len(committees)} committees.")
+          f"{len(officers) + len(board)} officers and board members, {len(committees)} committees, {len(teachers)} teachers.")
     return 0
 
 

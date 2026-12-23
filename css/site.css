@@ -492,3 +492,10 @@ body[data-section="home"] .hero .today { color: var(--text); }
 .new-ranks details { font-size: 0.95rem; }
 .new-ranks summary { cursor: pointer; color: var(--ink); font-weight: 600; padding: 2px 0; }
 .new-ranks details .rank-lines { margin-top: 6px; }
+
+/* Local teachers on the Learn page */
+.teacher-list { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 24px; }
+.teacher-list li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.teacher-list .t-town { flex: 0 0 104px; color: var(--muted); font-size: 0.9rem; padding-top: 2px; }
+.teacher-list .t-name { flex: 1; min-width: 0; }
+.tag.bp { font-size: 0.72rem; vertical-align: 1px; }
