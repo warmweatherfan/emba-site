@@ -355,7 +355,9 @@
       "<p>You need three other people, a deck of cards and a few lessons. Our clubs and teachers will supply the first two.</p></header>" +
       '<section class="steps">' +
         '<div class="step"><span class="n">STEP 1</span><h3>Take a beginner course</h3><p>Most courses run six to eight weeks and assume no experience. ACBL-accredited teachers across the unit teach at clubs, libraries and senior centers.</p>' +
-          ext("https://www.acbl.org/learn/", "Find a teacher on ACBL", "btn sm") + "</div>" +
+          '<p class="btn-row">' + ext("https://my.acbl.org/teachers/directory", "Find a teacher near you", "btn sm") + " " +
+          ext("https://www.acbl.org/learn/", "More on learning from ACBL", "btn sm ghost") + "</p>" +
+          '<p class="muted" style="font-size:0.9rem">In ACBL&rsquo;s teacher directory, search by your town or ZIP code to see teachers in eastern Massachusetts.</p></div>' +
         '<div class="step"><span class="n">STEP 2</span><h3>Play a newcomer game</h3><p>499er, novice and supervised games are limited to newer players. Some include a short lesson before play.</p><a class="btn sm" href="#play" data-newcomer="1">Show newcomer games</a></div>' +
         '<div class="step"><span class="n">STEP 3</span><h3>Try a sectional</h3><p>Sectionals have events for every level. Pairs is the usual starting point; Swiss Teams puts you at a table with three partners.</p><a class="btn sm" href="#tournaments">Upcoming sectionals</a></div>' +
       "</section>" +
