@@ -63,6 +63,15 @@
       "&details=" + encodeURIComponent(details);
   }
   function ext(href, text, cls) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener"' + (cls ? ' class="' + cls + '"' : "") + ">" + text + "</a>"; }
+  // Useful links (data/site.json "links"): a group rendered as a list, and one link looked up by its text.
+  function linkGroupHtml(g) {
+    return '<div><h3 style="margin-bottom:4px">' + esc(g.group) + '</h3><ul class="link-list">' + g.items.map(function (l) { return "<li>" + ext(l.href, esc(l.text)) + "</li>"; }).join("") + "</ul></div>";
+  }
+  function siteLink(re) {
+    var hit = null;
+    data.site.links.forEach(function (g) { g.items.forEach(function (l) { if (!hit && re.test(l.text)) hit = l; }); });
+    return hit;
+  }
   function upcoming() { return data.events.filter(function (e) { return daysUntil(e.end) >= 0; }); }
   function allGames() {
     var out = [];
@@ -170,6 +179,8 @@
         '<div class="filter-row"><span>Level</span><label class="check"><input id="f-new" type="checkbox"' + (play.newcomer ? " checked" : "") + "> Newcomer-friendly only (499er, novice, lessons, relaxed)</label></div>" +
       "</section>" +
       '<section class="section" aria-live="polite"><div class="section-head"><h2 id="play-h"></h2><span class="result-count" id="play-count"></span></div><div id="play-results"></div></section>' +
+      (siteLink(/Bridge Base/) ? '<section class="section play-online"><h2>Play online</h2><p>No game nearby, or prefer to play from home? ' +
+        ext(siteLink(/Bridge Base/).href, "Bridge Base Online") + " has ACBL-sanctioned online games and casual tables at any hour.</p></section>" : "") +
       '<p class="muted">Club details change. Something out of date? Email ' + esc(data.site.contacts.webmaster.name) + ", our webmaster, at <strong>" +
         esc(data.site.contacts.webmaster.email) + "</strong>.</p>";
 
@@ -292,7 +303,16 @@
         '<ul class="link-list">' + "<li>" + ext("https://live.acbl.org/", "ACBL Live tournament results") + "</li></ul></div>" +
         '<div class="section"><h2>More tournaments</h2><ul class="link-list"><li>' + ext("https://nebridge.org/calendar/", "District 25 tournament calendar") +
         "</li><li>" + ext("https://tournaments.acbl.org/", "ACBL tournament master schedule") + "</li></ul></div></section>" +
-      pastResults();
+      pastResults() + beyondEmba();
+  }
+
+  /* Other units and districts, for players looking for tournaments outside EMBA (everything in "links" except the
+     Bridge organizations group, whose links appear on the Play and Who's Who pages). */
+  function beyondEmba() {
+    var groups = data.site.links.filter(function (g) { return g.group !== "Bridge organizations"; });
+    if (!groups.length) return "";
+    return '<section class="section"><h2>Tournaments beyond EMBA</h2><p>Neighboring units and districts run their own sectionals and regionals. Their websites list what&rsquo;s coming up.</p>' +
+      '<div class="useful-links">' + groups.map(linkGroupHtml).join("") + "</div></section>";
   }
 
   /* Past sectional results (data/results.json), newest year open. */
@@ -368,10 +388,7 @@
           r.years.map(function (y) { return ext(r.aceOfClubs.replace("{year}", y), String(y), "chip"); }).join("") + "</div></div></div>" +
       '<div class="section"><h2>In Memoriam</h2><p>We remember our EMBA friends who have passed. Each year opens a PDF.</p><div class="years">' +
         data.site.memoriam.map(function (m) { return ext(m.href, String(m.year), "chip"); }).join("") + "</div>" +
-        '<h2 style="margin-top:16px">2025 EMBA winners</h2><figure style="margin:0"><img src="img/emba2025winners.png" alt="2025 EMBA award winners" loading="lazy" style="border-radius:8px;border:1px solid var(--line)"></figure></div></section>' +
-      '<section class="section"><h2>Useful links</h2><div class="useful-links">' + data.site.links.map(function (g) {
-        return '<div><h3 style="margin-bottom:4px">' + esc(g.group) + '</h3><ul class="link-list">' + g.items.map(function (l) { return "<li>" + ext(l.href, esc(l.text)) + "</li>"; }).join("") + "</ul></div>";
-      }).join("") + "</div></section>";
+        '<h2 style="margin-top:16px">2025 EMBA winners</h2><figure style="margin:0"><img src="img/emba2025winners.png" alt="2025 EMBA award winners" loading="lazy" style="border-radius:8px;border:1px solid var(--line)"></figure></div></section>';
 
     document.getElementById("r-q").addEventListener("input", function (e) { rank.q = e.target.value; drawRanks(); });
     document.getElementById("r-m").addEventListener("change", function (e) { rank.month = e.target.value; drawRanks(); });
@@ -427,10 +444,12 @@
         '<h2 style="margin-top:8px">Board of directors</h2><div class="who-list board">' + s.board.map(function (n) { return person(n); }).join("") + "</div></section>" +
       '<section class="section"><h2>Committees</h2><div class="committees">' + committees + "</div></section>" +
       '<section class="section about-emba"><h2>About EMBA</h2>' +
-        "<p>The Eastern Massachusetts Bridge Association is ACBL Unit 108, part of District 25 (New England). Volunteers run our tournaments, support local clubs and promote the game.</p>" +
+        "<p>The Eastern Massachusetts Bridge Association is " + linkOr(/ACBL/, "ACBL") + " Unit 108, part of " + linkOr(/District 25/, "District 25 (New England)") +
+          ". Volunteers run our tournaments, support local clubs and promote the game.</p>" +
         "<p>Website corrections, suggestions and club listing updates: " + person(s.contacts.webmaster.name, "inline") + ", webmaster, or email <strong>" + esc(s.contacts.webmaster.email) + "</strong>.</p></section>";
     view.querySelectorAll("[data-person]").forEach(function (b) { b.addEventListener("click", function () { openContact(b.dataset.person); }); });
   }
+  function linkOr(re, text) { var l = siteLink(re); return l ? ext(l.href, esc(text)) : esc(text); }
   function presidentName() { var p = data.site.officers.filter(function (o) { return o.role === "President"; })[0]; return p && p.name; }
 
   function openContact(name) {

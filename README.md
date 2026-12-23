@@ -25,9 +25,9 @@ Cloudflare Pages.
 
 - **Home**: today's games (by weekday), a countdown to the next tournament, news.
 - **Play**: filter games by day, time of day, region, town/club name, and newcomer-friendly. Each club opens a detail panel with its schedule, contact, directions and ACBL results link.
-- **Tournaments**: upcoming events with sessions, "Add to Google Calendar", directions and flyer links; links to results.
+- **Tournaments**: upcoming events with sessions, "Add to Google Calendar", directions and flyer links; links to results. Ends with "Tournaments beyond EMBA": the other New England units and neighboring districts from `links` in `data/site.json`.
 - **Learn**: a three-step path for new players and a list of newcomer-friendly games.
-- **Members**: searchable new-rank table, Nifty 150 and Ace of Clubs links, In Memoriam, 2025 winners, useful links.
+- **Members**: searchable new-rank table, Nifty 150 and Ace of Clubs links, In Memoriam, 2025 winners.
 - **Who's Who**: officers, board and committees. Every name opens a contact form; the message is emailed to that person without showing their address. Ends with a short About EMBA and the webmaster contact. Old `#about` links still land here.
 
 ## Updating content
@@ -64,7 +64,7 @@ the tab and row to fix.
 | News, People | `news`, `officers`, `board`, `committees` in `data/site.json` |
 
 **Don't hand-edit those files or keys:** the next nightly run overwrites them from the sheet. The rest
-of `data/site.json` (contacts, useful links, In Memoriam PDFs, masterpoint race links) changes rarely
+of `data/site.json` (contacts, useful links (split across Play, Tournaments and Who's Who), In Memoriam PDFs, masterpoint race links) changes rarely
 and is still edited in the file.
 
 ## Contact form
