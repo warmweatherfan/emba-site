@@ -3,7 +3,8 @@
   "webmaster": {
    "name": "Tom Shea",
    "email": "emassbridge.website@gmail.com"
-  }
+  },
+  "form": "https://script.google.com/macros/s/AKfycbxSn0UhSyPZsqn-_WV5LyJbGPDV1b6HebTbqsZWLrWRbqwUNCy1mwt5YXan6zK9cGdU/exec"
  },
  "news": [
   {
@@ -114,7 +115,6 @@
    ],
    "alternates": [
     "Neil Montague",
-    "Linda Robinson",
     "Saul Agranoff",
     "Stuart Whittle",
     "Hardin Matthews"
@@ -150,8 +150,7 @@
     "Walt Fey",
     "Abhijit Dutta",
     "David Aronson",
-    "Peter Clay",
-    "Linda Robinson"
+    "Peter Clay"
    ]
   },
   {

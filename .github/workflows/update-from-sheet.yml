@@ -20,7 +20,8 @@ concurrency:
 
 env:
   # The ID from the spreadsheet's address: docs.google.com/spreadsheets/d/<THIS PART>/edit
-  # The sheet must be shared as "Anyone with the link: Viewer".
+  # The sheet is private: it is downloaded with the service account key in the repository secret
+  # GOOGLE_SERVICE_ACCOUNT, and the sheet is shared with that account as a Viewer (see README).
   SHEET_ID: "1ZxKU-Y70VXfnVpfQkFEnFAYRhGoziFY72Y1WLsOfPtk"
 
 jobs:
@@ -33,12 +34,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install openpyxl==3.1.5
+      - run: pip install openpyxl==3.1.5 google-auth==2.63.7 requests==2.34.2
 
       - name: Download the spreadsheet
         if: env.SHEET_ID != ''
-        run: |
-          curl -sSfL "https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx" -o content.xlsx
+        env:
+          GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
+        run: python3 scripts/download_sheet.py "$SHEET_ID" content.xlsx
 
       - name: Convert and check
         if: env.SHEET_ID != ''
