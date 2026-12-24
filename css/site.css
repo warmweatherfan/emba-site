@@ -492,7 +492,7 @@ body[data-section="home"] .btn.heart { background: var(--heart); color: #ffffff;
 .hcard-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
 .hcard .btn { align-self: flex-start; }
 .home-row { display: grid; grid-template-columns: 1fr; gap: 20px; }
-@media (min-width: 900px) { .home-row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch; } }
+@media (min-width: 960px) { .home-row { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; } }
 
 .learn-card { --hc: var(--heart); background: var(--heart-soft); }
 .learn-card h2 { font-size: 1.65rem; }
@@ -513,38 +513,37 @@ body[data-section="home"] .btn.heart { background: var(--heart); color: #ffffff;
 .game-rows .c .muted { font-size: 0.95rem; }
 .pill { justify-self: end; font-size: 0.8rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--chip); color: var(--text); white-space: nowrap; }
 .pill.lesson { background: var(--heart-soft); color: var(--heart); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--heart) 25%, transparent); }
-@media (max-width: 520px) {
+@media (max-width: 520px), (min-width: 960px) and (max-width: 1199px) {
   .game-rows li { grid-template-columns: 5.4rem minmax(0, 1fr); }
   .game-rows .pill { grid-column: 2; justify-self: start; }
 }
 
-.coming-card { --hc: var(--diamond); }
 .ev-row { display: grid; grid-template-columns: 1fr; }
 .ev { display: grid; gap: 2px; padding: 12px 0; text-decoration: none; color: var(--text); border-top: 1px solid var(--line); }
 .ev:first-child { border-top: 0; padding-top: 0; }
 .ev strong { font-family: var(--font-display); font-size: var(--step-1); color: var(--ink); }
 .ev:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-@media (min-width: 900px) {
+@media (min-width: 700px) and (max-width: 959px) {
   .ev-row { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
   .ev { padding: 0 20px; border-top: 0; border-left: 1px solid var(--line); }
   .ev:first-child { padding-left: 0; border-left: 0; }
 }
 
-.news-card { --hc: var(--ink); }
 .news-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .news-rows li { display: grid; gap: 2px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .news-rows li:last-child { border-bottom: 0; padding-bottom: 0; }
 .news-rows strong { color: var(--ink); }
 .news-rows img { border-radius: 6px; max-height: 200px; width: auto; max-width: 100%; object-fit: contain; justify-self: start; margin-top: 4px; }
 
-.ranks-band { margin-inline: calc(50% - 50vw); padding: 32px calc(50vw - 50%); background: var(--surface); border-top: 4px solid var(--spade); border-bottom: 1px solid var(--line); margin-top: 12px; margin-bottom: -64px; }
-.ranks-inner { display: grid; gap: 20px 32px; }
-@media (min-width: 900px) { .ranks-inner { grid-template-columns: 260px minmax(0, 1fr); } }
-.ranks-intro { display: grid; gap: 8px; align-content: start; }
-.ranks-intro h2 { font-size: 1.4rem; display: flex; gap: 8px; align-items: baseline; }
-.ranks-intro h2 .s { color: var(--spade); font-weight: 400; }
-.ranks-intro .eyebrow { color: var(--spade); font-weight: 600; }
-.ranks-intro a { font-weight: 600; color: var(--spade); }
-.ranks-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 24px; }
-.ranks-grid li { display: grid; gap: 6px; align-content: start; padding: 12px 0; border-top: 1px solid var(--line); }
-.ranks-grid .rank { justify-self: start; font-size: 0.85rem; }
+.news-col { --hc: var(--diamond); }
+.news-col > .news-rows, .news-col > .new-ranks { padding-top: 14px; border-top: 1px solid var(--line); }
+.new-ranks { display: grid; gap: 8px; }
+.new-ranks .eyebrow { color: var(--spade); font-weight: 600; }
+.new-ranks strong { color: var(--ink); }
+.new-ranks a { font-weight: 600; color: var(--spade); }
+.rank-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rank-lines .rank { font-size: 0.85rem; margin-right: 4px; }
+.news-col.collapsed .extra { display: none; }
+.news-col .news-rows li { border-bottom: 0; padding-bottom: 0; }
+.news-col .news-rows li + li { border-top: 1px solid var(--line); padding-top: 12px; }
+.news-col .hcard-foot { justify-content: flex-start; }
