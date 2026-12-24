@@ -23,7 +23,7 @@ Cloudflare Pages.
 
 ## Pages
 
-- **Home**: hero with "Learn to play" and "Find a game today"; then three columns on computers and landscape tablets (one column on phones): Learn, Games today, and Coming up (the next regional, the next sectional and the next other event) with News below it (only when the News tab has items). A New ranks band for the latest month, Advanced NABC Master and above, runs across the bottom. Counts come from the data. On phones the menu sits behind a Menu button.
+- **Home**: hero with "Learn to play" and "Find a game today"; then three columns on computers and landscape tablets (one column on phones): Learn, Games today, and News. The News column has the next regional, the next sectional and the next other event; News tab items (when there are any); and the latest month of new ranks, Advanced NABC Master and above, with a link to the rest on Members. Counts come from the data. On phones the menu sits behind a Menu button.
 - **Play**: filter games by day, time of day, region, town/club name, and newcomer-friendly. Each club opens a detail panel with its schedule, contact, directions and ACBL results link.
 - **Tournaments**: upcoming events with sessions, "Add to Google Calendar", directions and flyer links; links to results. Ends with "Tournaments beyond EMBA": the other New England units and neighboring districts from `links` in `data/site.json`.
 - **Learn**: a three-step path for new players and a list of newcomer-friendly games.

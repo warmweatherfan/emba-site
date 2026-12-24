@@ -117,12 +117,12 @@
     }).join("");
 
     var news = data.site.news.slice(0, 5);
-    var newsHtml = news.length ? '<section class="hcard news-card" aria-labelledby="h-news"><div class="hcard-head"><h2 id="h-news">News</h2></div><ul class="news-rows">' +
+    var newsHtml = news.length ? '<ul class="news-rows">' +
       news.map(function (n) {
         return '<li><span class="eyebrow">' + fmtMonth(n.date) + "</span><strong>" + esc(n.title) + "</strong><span>" + esc(n.body) + "</span>" +
           (n.image ? '<img src="' + esc(n.image) + '" alt="' + esc(n.title) + '" loading="lazy">' : "") +
           (n.link ? ext(n.link.href, esc(n.link.text)) : "") + "</li>";
-      }).join("") + "</ul></section>" : "";
+      }).join("") + "</ul>" : "";
 
     view.innerHTML =
       '<section class="hero2">' +
@@ -149,15 +149,17 @@
           '<div class="hcard-foot">' + (more > 0 ? '<a href="#play">' + more + " more game" + (more === 1 ? "" : "s") + " today &rarr;</a>" : "<span></span>") +
             '<a class="btn ghost sm" href="#play">Full weekly schedule</a></div>' +
         "</section>" +
-      '<div class="home-side">' +
-      (coming.length ? '<section class="hcard coming-card" aria-labelledby="h-coming"><div class="hcard-head"><h2 id="h-coming"><span class="s" aria-hidden="true">&#9830;</span>Coming up</h2></div>' +
-        '<div class="ev-row" style="--n:' + coming.length + '">' + comingHtml + '</div><a class="btn ghost sm" href="#tournaments">Tournaments &amp; results</a></section>' : "") +
-      newsHtml + "</div>" +
-      "</div>" + ranksBandHtml();
+      '<section class="hcard news-col" aria-labelledby="h-news">' +
+        '<h2 id="h-news"><span class="s" aria-hidden="true">&#9830;</span>News</h2>' +
+        (coming.length ? '<div class="ev-row" style="--n:' + coming.length + '">' + comingHtml + "</div>" : "") +
+        newsHtml + newRanksHtml() +
+        '<a class="btn ghost sm" href="#tournaments">Tournaments &amp; results</a>' +
+      "</section>" +
+      "</div>";
   }
 
-  // New ranks band: the latest month, Advanced NABC Master and above; the rest are on the Members page.
-  function ranksBandHtml() {
+  // New ranks for the News column: the latest month, Advanced NABC Master and above; the rest are on the Members page.
+  function newRanksHtml() {
     var latest = data.rankings.slice().sort(function (a, b) { return b.month.localeCompare(a.month); })[0];
     if (!latest || !latest.people.length) return "";
     var groups = {};
@@ -165,14 +167,12 @@
     var cut = rankOrder("Advanced NABC Master");
     var ranks = Object.keys(groups).filter(function (r) { return rankOrder(r) <= cut; }).sort(function (a, b) { return rankOrder(a) - rankOrder(b); });
     var n = latest.people.length;
-    return '<section class="ranks-band" aria-labelledby="h-ranks"><div class="ranks-inner">' +
-      '<div class="ranks-intro"><span class="eyebrow">New ranks &middot; ' + fmtMonth(latest.month) + "</span>" +
-        '<h2 id="h-ranks"><span class="s" aria-hidden="true">&#9824;</span>Congratulations to ' + n + " player" + (n === 1 ? "" : "s") + "</h2>" +
-        "<p>Players in our unit who reached a new rank last month.</p>" +
-        '<a href="#members">See all ' + n + " &rarr;</a></div>" +
-      '<ul class="ranks-grid">' + ranks.map(function (r) {
-        return '<li><span class="rank ' + rankTier(r) + '">' + esc(r) + "</span><span>" + esc(groups[r].join(", ")) + "</span></li>";
-      }).join("") + "</ul></div></section>";
+    return '<div class="new-ranks"><span class="eyebrow">New ranks &middot; ' + fmtMonth(latest.month) + "</span>" +
+      "<strong>Congratulations to " + n + " player" + (n === 1 ? "" : "s") + "</strong>" +
+      (ranks.length ? '<ul class="rank-lines">' + ranks.map(function (r) {
+        return '<li><span class="rank ' + rankTier(r) + '">' + esc(r) + "</span> " + esc(groups[r].join(", ")) + "</li>";
+      }).join("") + "</ul>" : "") +
+      '<a href="#members">See all ' + n + " &rarr;</a></div>";
   }
 
   /* ---------- play ---------- */
