@@ -543,3 +543,7 @@ body[data-section="home"] .btn.heart { background: var(--heart); color: #ffffff;
 .new-ranks a { font-weight: 600; color: var(--spade); }
 .rank-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .rank-lines .rank { font-size: 0.85rem; margin-right: 4px; }
+.news-col.collapsed .extra { display: none; }
+.news-col .news-rows li { border-bottom: 0; padding-bottom: 0; }
+.news-col .news-rows li + li { border-top: 1px solid var(--line); padding-top: 12px; }
+.news-col .hcard-foot { justify-content: flex-start; }
