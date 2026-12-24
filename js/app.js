@@ -149,10 +149,11 @@
           '<div class="hcard-foot">' + (more > 0 ? '<a href="#play">' + more + " more game" + (more === 1 ? "" : "s") + " today &rarr;</a>" : "<span></span>") +
             '<a class="btn ghost sm" href="#play">Full weekly schedule</a></div>' +
         "</section>" +
-      "</div>" +
-      (coming.length ? '<section class="hcard coming-card" aria-labelledby="h-coming"><div class="hcard-head"><h2 id="h-coming"><span class="s" aria-hidden="true">&#9830;</span>Coming up</h2>' +
-        '<a class="btn ghost sm" href="#tournaments">Tournaments &amp; results</a></div><div class="ev-row" style="--n:' + coming.length + '">' + comingHtml + "</div></section>" : "") +
-      newsHtml + ranksBandHtml();
+      '<div class="home-side">' +
+      (coming.length ? '<section class="hcard coming-card" aria-labelledby="h-coming"><div class="hcard-head"><h2 id="h-coming"><span class="s" aria-hidden="true">&#9830;</span>Coming up</h2></div>' +
+        '<div class="ev-row" style="--n:' + coming.length + '">' + comingHtml + '</div><a class="btn ghost sm" href="#tournaments">Tournaments &amp; results</a></section>' : "") +
+      newsHtml + "</div>" +
+      "</div>" + ranksBandHtml();
   }
 
   // New ranks band: the latest month, Advanced NABC Master and above; the rest are on the Members page.
