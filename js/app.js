@@ -415,7 +415,7 @@
           ext("https://my.acbl.org/teachers/directory", "Search ACBL&rsquo;s teacher directory", "btn sm ghost") + "</p></div>" +
         '<div class="step"><span class="n">STEP 2</span><h3>Play a newcomer game</h3><p>499er, novice and supervised games are limited to newer players. Some include a short lesson before play.</p><a class="btn sm" href="#play" data-newcomer="1">Show newcomer games</a></div>' +
         '<div class="step"><span class="n">STEP 3</span><h3>Try a sectional</h3><p>Sectionals have events for every level. Pairs is the usual starting point; Swiss Teams puts you at a table with three partners.</p><a class="btn sm" href="#tournaments">Upcoming sectionals</a></div>' +
-      "</section>" + teachersHtml() +
+      "</section>" + teachersHtml() + kindsHtml() +
       '<section class="two-col"><div class="section"><h2>Newcomer-friendly games</h2><ul class="link-list">' + ncList + "</ul></div>" +
       '<div class="section"><h2>Lessons for your group</h2><p>Want bridge lessons at your community center, senior center or school? Our education liaisons can connect you with a teacher.</p>' +
         '<div class="callout"><h3>Education liaisons</h3><p>' + esc(liaisons.members.join(", ")) + "</p>" +
@@ -429,6 +429,23 @@
     }
     view.querySelectorAll("[data-goto]").forEach(function (a) { a.addEventListener("click", function () { play.day = a.dataset.goto; play.newcomer = true; play.when = "any"; }); });
     view.querySelectorAll("[data-newcomer]").forEach(function (a) { a.addEventListener("click", function () { play.day = "All"; play.newcomer = true; play.when = "any"; }); });
+  }
+
+  // "Kinds of games" on the Learn page: plain-language answers to the questions newer players ask about club and tournament bridge.
+  var KINDS = [
+    ["Duplicate bridge", "Almost every club game and tournament is duplicate. Each deal is played at several tables, and your result is compared with the other players who held the same cards, so a bad hand doesn&rsquo;t mean a bad score. Doing well earns masterpoints."],
+    ["Open games", "Anyone can play, whatever their experience. Most club games are open, and many are stratified, so you&rsquo;re also ranked against players with a similar number of masterpoints."],
+    ["Newcomer and limited games", "Limited to players with fewer masterpoints, such as 0&ndash;20, 0&ndash;99 or 499er (under 500). Supervised games and games with a lesson add a teacher or director who helps at the table. These are the friendliest place to start."],
+    ["Pairs", "You play every deal with the same partner, and your scores are compared with the other pairs who played the same cards. Most club games are pairs games."],
+    ["Swiss teams", "Two pairs make a team of four. You play short matches against one other team at a time and are then matched with teams that have a similar record. Popular at tournaments, and a good way to play with friends."],
+    ["Sectionals, regionals and NABCs", "Sectionals are run by a local unit like EMBA, usually over a weekend, and award silver points. Regionals draw players from across New England over several days and award gold and red points. NABCs are the national championships, held three times a year. All of them have events for newer players."],
+    ["Masterpoints and ranks", "Masterpoints are awarded for doing well in sanctioned games and add up over the years to ranks, from Junior Master to Life Master and beyond. Each month we congratulate players in our unit who reach a new rank."],
+    ["Finding a partner", "No partner? Call the club ahead of time: many will find you one. Tournaments have a partnership desk for the same purpose."]
+  ];
+  function kindsHtml() {
+    return '<section class="section kinds" id="kinds-of-games"><h2>Kinds of games</h2>' +
+      "<p>Clubs and tournaments offer many kinds of bridge games. Here&rsquo;s what the names mean.</p><dl class=\"kinds-list\">" +
+      KINDS.map(function (k) { return "<div><dt>" + k[0] + "</dt><dd>" + k[1] + "</dd></div>"; }).join("") + "</dl></section>";
   }
 
   /* ---------- members ---------- */
