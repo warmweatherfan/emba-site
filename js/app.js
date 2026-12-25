@@ -92,7 +92,35 @@
   var EVENT_LABEL = { "Regional": "Next regional &middot; Gold points", "EMBA Sectional": "Next sectional &middot; Silver points",
     "NABC": "Next NABC &middot; Platinum points", "Other": "Coming up" };
 
-  var scrollAfterRoute = null; // set by a home-page link that should open a page at a particular section
+  var scrollAfterRoute = null; // set by a link that should open a page at a particular section (data-then)
+
+  // The three first steps for new players, shown on the home page's Learn card and on the Learn page.
+  // Written once here so the two can't drift apart. "home" is the short line for the card, "page" the fuller text.
+  function learnSteps() {
+    var nc = allGames().filter(function (x) { return x.game.newcomer && !x.club.stale; }).length;
+    return [
+      { title: "Try bridge free online", home: "Free ACBL classes and videos teach the basics at home.",
+        page: "ACBL, the American Contract Bridge League, offers a free introductory class on Zoom, online beginner classes and a library of short videos, so you can learn the basics at home at your own pace.",
+        titleLink: { href: "#learn" },
+        links: [{ text: "Free ACBL lessons", href: "https://www.acbl.org/learn/", ext: true },
+                { text: "ACBL video library", href: "https://www.acbl.org/video-library/", ext: true },
+                { text: "New to bridge? ACBL&rsquo;s starter guide", href: "https://www.acbl.org/bff/", ext: true }] },
+      { title: "Take a beginner course", home: "Six to eight weeks with a local teacher, no experience needed.",
+        page: "Most courses run six to eight weeks and assume no experience. ACBL-accredited teachers across the unit teach at clubs, libraries and senior centers.",
+        titleLink: data.teachers.length ? { href: "#learn", then: "local-teachers" } : { href: "#learn" },
+        links: (data.teachers.length ? [{ text: "Find a teacher near you", href: "#learn", then: "local-teachers" }] : [])
+          .concat([{ text: "Search ACBL&rsquo;s teacher directory", href: "https://my.acbl.org/teachers/directory", ext: true }]) },
+      { title: "Play a newcomer game", home: numWord(nc) + " newcomer-friendly game" + (nc === 1 ? "" : "s") + " every week, some with a short lesson first.",
+        page: "499er, novice and supervised games are limited to newer players, and a director or teacher is on hand to help. Some include a short lesson before play.",
+        titleLink: { href: "#play", newcomer: true },
+        links: [{ text: "See newcomer games", href: "#play", newcomer: true }] }
+    ];
+  }
+  function stepLink(l, cls, inner) {
+    if (l.ext) return ext(l.href, inner || l.text, cls);
+    return '<a' + (cls ? ' class="' + cls + '"' : "") + ' href="' + l.href + '"' + (l.then ? ' data-then="' + l.then + '"' : "") +
+      (l.newcomer ? ' data-newcomer="1"' : "") + ">" + (inner || l.text) + "</a>";
+  }
   function renderHome() {
     var tk = todayKey(), now = new Date();
     var today = allGames().filter(function (x) { return x.game.day === tk && !x.club.stale; });
@@ -132,22 +160,17 @@
 
     view.innerHTML =
       '<section class="hero2">' +
-        '<span class="eyebrow">EMBA &middot; ACBL Unit 108 &middot; District 25</span>' +
+        '<span class="eyebrow">EMBA &middot; ACBL Unit 108 &middot; ' + ext("https://nebridge.org/", "District 25/NEBridge") + "</span>" +
         "<h1>Play Bridge in Eastern Massachusetts</h1>" +
-        "<p>A volunteer-run association supporting " + data.clubs.length + " clubs from Cambridge to Nantucket, running sectional tournaments, and helping new players learn the game.</p>" +
-        '<div class="btn-row"><a class="btn primary" href="#learn">Learn to play</a><a class="btn ghost" href="#play">Find a game today</a></div>' +
       "</section>" +
       '<div class="home-row">' +
         '<section class="hcard learn-card" aria-labelledby="h-learn">' +
           '<h2 id="h-learn"><span class="s" aria-hidden="true">&#9829;</span>Learn bridge</h2>' +
-          "<p>New to bridge, or coming back to it? Here&rsquo;s the path most players take.</p>" +
-          '<ol class="lsteps">' +
-            '<li><span class="num" aria-hidden="true">1</span><span><a href="#learn" data-then="local-teachers"><strong>Take a beginner course</strong></a>Six to eight weeks, no experience needed. ' +
-              (data.teachers.length ? '<a href="#learn" data-then="local-teachers">Find a teacher near you &rarr;</a>' : '<a href="#learn">How to find a course &rarr;</a>') + "</span></li>" +
-            '<li><span class="num" aria-hidden="true">2</span><span><a href="#play" data-newcomer="1"><strong>Play a newcomer game</strong></a>' + numWord(nc.length) + " newcomer-friendly game" + (nc.length === 1 ? "" : "s") + " every week. " +
-              '<a href="#play" data-newcomer="1">See newcomer games &rarr;</a></span></li>' +
-            '<li><span class="num" aria-hidden="true">3</span><span><a href="#tournaments"><strong>Try a sectional</strong></a>There are events for every level. ' +
-              '<a href="#tournaments">See upcoming tournaments &rarr;</a></span></li>' +
+          "<p>New to bridge, or coming back to it? Start with these three steps.</p>" +
+          '<ol class="lsteps">' + learnSteps().map(function (st, i) {
+            return '<li><span class="num" aria-hidden="true">' + (i + 1) + "</span><span>" + stepLink(st.titleLink, "", "<strong>" + st.title + "</strong>") +
+              st.home + " " + stepLink(st.links[0], "", st.links[0].text + " &rarr;") + "</span></li>";
+          }).join("") +
           "</ol>" +
           '<a class="btn heart" href="#learn">How to get started</a>' +
         "</section>" +
@@ -166,8 +189,6 @@
           '<a class="btn ghost sm" href="#tournaments">Tournaments &amp; results</a></div>' +
       "</section>" +
       "</div>";
-    view.querySelectorAll("[data-then]").forEach(function (a) { a.addEventListener("click", function () { scrollAfterRoute = a.dataset.then; }); });
-    view.querySelectorAll("[data-newcomer]").forEach(function (a) { a.addEventListener("click", function () { play.day = "All"; play.newcomer = true; play.when = "any"; }); });
     var moreBtn = document.getElementById("more-news");
     if (moreBtn) moreBtn.addEventListener("click", function () {
       var col = document.getElementById("news-col"), open = col.classList.toggle("collapsed") === false;
@@ -350,7 +371,7 @@
   function beyondEmba() {
     var groups = data.site.links.filter(function (g) { return g.group !== "Bridge organizations"; });
     if (!groups.length) return "";
-    return '<section class="section"><h2>Tournaments beyond EMBA</h2><p>Neighboring units and districts run their own sectionals and regionals. Their websites list what&rsquo;s coming up.</p>' +
+    return '<section class="section" id="beyond-emba"><h2>Tournaments beyond EMBA</h2><p>Neighboring units and districts run their own sectionals and regionals. Their websites list what&rsquo;s coming up.</p>' +
       '<div class="useful-links">' + groups.map(linkGroupHtml).join("") + "</div></section>";
   }
 
@@ -410,12 +431,10 @@
       '<header class="page-head"><span class="eyebrow"><span class="suit-red">&#9829;</span> Learn</span><h1>Learn to play bridge</h1>' +
       "<p>You need three other people, a deck of cards and a few lessons. Our clubs and teachers will supply the first two.</p>" +
       '<p class="head-link"><a href="#kinds-of-games" data-scroll="kinds-of-games">Kinds of games: what the names mean &darr;</a></p></header>' +
-      '<section class="steps">' +
-        '<div class="step"><span class="n">STEP 1</span><h3>Take a beginner course</h3><p>Most courses run six to eight weeks and assume no experience. ACBL-accredited teachers across the unit teach at clubs, libraries and senior centers.</p>' +
-          '<p class="btn-row">' + (data.teachers.length ? '<a class="btn sm" href="#local-teachers" data-scroll="local-teachers">Find a local teacher</a> ' : "") +
-          ext("https://my.acbl.org/teachers/directory", "Search ACBL&rsquo;s teacher directory", "btn sm ghost") + "</p></div>" +
-        '<div class="step"><span class="n">STEP 2</span><h3>Play a newcomer game</h3><p>499er, novice and supervised games are limited to newer players. Some include a short lesson before play.</p><a class="btn sm" href="#play" data-newcomer="1">Show newcomer games</a></div>' +
-        '<div class="step"><span class="n">STEP 3</span><h3>Try a sectional</h3><p>Sectionals have events for every level. Pairs is the usual starting point; Swiss Teams puts you at a table with three partners.</p><a class="btn sm" href="#tournaments">Upcoming sectionals</a></div>' +
+      '<section class="steps">' + learnSteps().map(function (st, i) {
+        return '<div class="step"><span class="n">STEP ' + (i + 1) + "</span><h3>" + st.title + "</h3><p>" + st.page + "</p>" +
+          '<p class="btn-row">' + st.links.map(function (l, j) { return stepLink(l, "btn sm" + (j ? " ghost" : "")); }).join(" ") + "</p></div>";
+      }).join("") +
       "</section>" + teachersHtml() + kindsHtml() +
       '<section class="two-col"><div class="section"><h2>Newcomer-friendly games</h2><ul class="link-list">' + ncList + "</ul></div>" +
       '<div class="section"><h2>Lessons for your group</h2><p>Want bridge lessons at your community center, senior center or school? Our education liaisons can connect you with a teacher.</p>' +
@@ -424,12 +443,7 @@
         '<h3>Practice online</h3><p>Bridge Base Online has free robot games and casual tables at any hour.</p><p>' + ext("https://www.bridgebase.com/", "Play on Bridge Base Online") + "</p></div></section>";
 
     view.querySelectorAll("[data-scroll]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); document.getElementById(a.dataset.scroll).scrollIntoView({ behavior: "smooth" }); }); });
-    if (scrollAfterRoute) {
-      var target = document.getElementById(scrollAfterRoute); scrollAfterRoute = null;
-      if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
-    }
     view.querySelectorAll("[data-goto]").forEach(function (a) { a.addEventListener("click", function () { play.day = a.dataset.goto; play.newcomer = true; play.when = "any"; }); });
-    view.querySelectorAll("[data-newcomer]").forEach(function (a) { a.addEventListener("click", function () { play.day = "All"; play.newcomer = true; play.when = "any"; }); });
   }
 
   // "Kinds of games" on the Learn page: plain-language answers to the questions newer players ask about club and tournament bridge.
@@ -446,7 +460,8 @@
   function kindsHtml() {
     return '<section class="section kinds" id="kinds-of-games"><h2>Kinds of games</h2>' +
       "<p>Clubs and tournaments offer many kinds of bridge games. Here&rsquo;s what the names mean.</p><dl class=\"kinds-list\">" +
-      KINDS.map(function (k) { return "<div><dt>" + k[0] + "</dt><dd>" + k[1] + "</dd></div>"; }).join("") + "</dl></section>";
+      KINDS.map(function (k) { return "<div><dt>" + k[0] + "</dt><dd>" + k[1] + "</dd></div>"; }).join("") + "</dl>" +
+      '<p class="kinds-more">Ready for a tournament? Pairs is the usual starting point, and Swiss teams puts you at a table with three partners. <a href="#tournaments">See upcoming sectionals and regionals &rarr;</a></p></section>';
   }
 
   /* ---------- members ---------- */
@@ -593,12 +608,29 @@
     if (dialog.open) dialog.close();
     document.body.setAttribute("data-section", name);
     ROUTES[name]();
+    if (scrollAfterRoute) {
+      var target = document.getElementById(scrollAfterRoute); scrollAfterRoute = null;
+      if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
+    }
     document.querySelectorAll(".nav a").forEach(function (a) {
       if (a.getAttribute("href") === "#" + name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     document.title = (TITLES[name] ? TITLES[name] + " · " : "") + "Eastern Massachusetts Bridge Association";
   }
   window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
+  // data-then: open a page at a section. data-newcomer: open Play filtered to newcomer games.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-then], a[data-newcomer]");
+    if (!a) return;
+    if (a.dataset.newcomer) { play.day = "All"; play.newcomer = true; play.when = "any"; }
+    if (a.dataset.then) {
+      if (a.getAttribute("href") === (location.hash || "#home")) {
+        e.preventDefault();
+        var t = document.getElementById(a.dataset.then);
+        if (t) t.scrollIntoView({ behavior: "smooth" });
+      } else scrollAfterRoute = a.dataset.then;
+    }
+  });
 
   /* ---------- phone menu ---------- */
   var menuBtn = document.getElementById("menu-btn");
@@ -622,7 +654,9 @@
   var teachers = load("teachers").catch(function () { return []; });
   Promise.all([load("clubs"), load("events"), load("rankings"), load("site"), results, teachers]).then(function (res) {
     data = { clubs: res[0], events: res[1].sort(function (a, b) { return a.start.localeCompare(b.start); }), rankings: res[2], site: res[3], results: res[4], teachers: res[5] };
-    document.getElementById("footer-contact").innerHTML = "Corrections: " + esc(data.site.contacts.webmaster.email);
+    var wm = data.site.contacts.webmaster.email;
+    document.getElementById("footer-contact").innerHTML = 'Questions or corrections? <a href="mailto:' + esc(wm) + '">' + esc(wm) + "</a> &middot; " +
+      '<a href="#whos-who">Contact our officers</a>';
     route();
   }).catch(function () {
     view.innerHTML = '<div class="empty">The schedule could not load. Refresh the page; if it keeps happening, email the webmaster.</div>';

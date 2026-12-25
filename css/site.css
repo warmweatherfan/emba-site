@@ -479,8 +479,9 @@ body[data-section="home"] .hero .today { color: var(--text); }
 /* ===== Home page ===================================================================== */
 body { overflow-x: clip; }
 body[data-section="home"] .view { gap: 24px; }
-.hero2 { display: grid; gap: 14px; max-width: 52rem; padding-bottom: 8px; }
-.hero2 p { font-size: var(--step-1); color: var(--muted); }
+.hero2 { display: grid; gap: 6px; padding-bottom: 4px; }
+.hero2 h1 { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.4rem); }
+.hero2 .eyebrow a { color: inherit; font-weight: 600; white-space: nowrap; }
 body[data-section="home"] .btn { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 body[data-section="home"] .btn:hover { border-color: var(--ink); }
 body[data-section="home"] .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -560,3 +561,5 @@ body[data-section="home"] .btn.heart { background: var(--heart); color: #ffffff;
 .kinds-list dt { font-family: var(--font-display); font-weight: 600; color: var(--ink); font-size: var(--step-1); }
 .kinds-list dd { margin: 4px 0 0; }
 @media (max-width: 760px) { .kinds-list { grid-template-columns: 1fr; } }
+.kinds-more { margin-top: 16px; }
+.footer-links { flex-basis: 100%; }
