@@ -408,7 +408,8 @@
 
     view.innerHTML =
       '<header class="page-head"><span class="eyebrow"><span class="suit-red">&#9829;</span> Learn</span><h1>Learn to play bridge</h1>' +
-      "<p>You need three other people, a deck of cards and a few lessons. Our clubs and teachers will supply the first two.</p></header>" +
+      "<p>You need three other people, a deck of cards and a few lessons. Our clubs and teachers will supply the first two.</p>" +
+      '<p class="head-link"><a href="#kinds-of-games" data-scroll="kinds-of-games">Kinds of games: what the names mean &darr;</a></p></header>' +
       '<section class="steps">' +
         '<div class="step"><span class="n">STEP 1</span><h3>Take a beginner course</h3><p>Most courses run six to eight weeks and assume no experience. ACBL-accredited teachers across the unit teach at clubs, libraries and senior centers.</p>' +
           '<p class="btn-row">' + (data.teachers.length ? '<a class="btn sm" href="#local-teachers" data-scroll="local-teachers">Find a local teacher</a> ' : "") +
