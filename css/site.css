@@ -551,3 +551,10 @@ body[data-section="home"] .btn.heart { background: var(--heart); color: #ffffff;
 .news-col .news-rows li { border-bottom: 0; padding-bottom: 0; }
 .news-col .news-rows li + li { border-top: 1px solid var(--line); padding-top: 12px; }
 .news-col .hcard-foot { justify-content: flex-start; }
+
+/* Learn: kinds of games */
+.kinds-list { margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.kinds-list > div { padding: 14px 0; border-top: 1px solid var(--line); min-width: 0; }
+.kinds-list dt { font-family: var(--font-display); font-weight: 600; color: var(--ink); font-size: var(--step-1); }
+.kinds-list dd { margin: 4px 0 0; }
+@media (max-width: 760px) { .kinds-list { grid-template-columns: 1fr; } }
