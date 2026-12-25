@@ -79,6 +79,7 @@ p { margin: 0; max-width: 65ch; }
 
 /* Header */
 .site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--header-bg); color: var(--header-fg); }
+section[id] { scroll-margin-top: 96px; }
 .site-header .wrap { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding-block: 12px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
 .brand-mark { display: grid; grid-template-columns: 1fr 1fr; width: 40px; height: 40px; font-size: 17px; line-height: 20px; text-align: center; background: #f3f5f8; color: #142037; border-radius: 8px; font-family: var(--font-body); }
@@ -500,6 +501,9 @@ body[data-section="home"] .btn.heart { background: var(--heart); color: #ffffff;
 .lsteps li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 12px; align-items: start; }
 .lsteps .num { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--surface); color: var(--heart); font-family: var(--font-mono); font-weight: 600; box-shadow: 0 0 0 1px color-mix(in srgb, var(--heart) 30%, transparent); }
 .lsteps strong { display: block; color: var(--ink); }
+.lsteps a { color: var(--heart); font-weight: 600; }
+.lsteps a:has(strong) { text-decoration: none; }
+.lsteps a:has(strong):hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .learn-card .btn { margin-top: auto; }
 
 .games-card { --hc: var(--club); }
