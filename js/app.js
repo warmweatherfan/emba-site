@@ -92,6 +92,7 @@
   var EVENT_LABEL = { "Regional": "Next regional &middot; Gold points", "EMBA Sectional": "Next sectional &middot; Silver points",
     "NABC": "Next NABC &middot; Platinum points", "Other": "Coming up" };
 
+  var scrollAfterRoute = null; // set by a home-page link that should open a page at a particular section
   function renderHome() {
     var tk = todayKey(), now = new Date();
     var today = allGames().filter(function (x) { return x.game.day === tk && !x.club.stale; });
@@ -141,9 +142,12 @@
           '<h2 id="h-learn"><span class="s" aria-hidden="true">&#9829;</span>Learn bridge</h2>' +
           "<p>New to bridge, or coming back to it? Here&rsquo;s the path most players take.</p>" +
           '<ol class="lsteps">' +
-            '<li><span class="num" aria-hidden="true">1</span><span><strong>Take a beginner course</strong>Six to eight weeks, no experience needed.</span></li>' +
-            '<li><span class="num" aria-hidden="true">2</span><span><strong>Play a newcomer game</strong>' + numWord(nc.length) + " newcomer-friendly game" + (nc.length === 1 ? "" : "s") + " every week.</span></li>" +
-            '<li><span class="num" aria-hidden="true">3</span><span><strong>Try a sectional</strong>There are events for every level.</span></li>' +
+            '<li><span class="num" aria-hidden="true">1</span><span><a href="#learn" data-then="local-teachers"><strong>Take a beginner course</strong></a>Six to eight weeks, no experience needed. ' +
+              (data.teachers.length ? '<a href="#learn" data-then="local-teachers">Find a teacher near you &rarr;</a>' : '<a href="#learn">How to find a course &rarr;</a>') + "</span></li>" +
+            '<li><span class="num" aria-hidden="true">2</span><span><a href="#play" data-newcomer="1"><strong>Play a newcomer game</strong></a>' + numWord(nc.length) + " newcomer-friendly game" + (nc.length === 1 ? "" : "s") + " every week. " +
+              '<a href="#play" data-newcomer="1">See newcomer games &rarr;</a></span></li>' +
+            '<li><span class="num" aria-hidden="true">3</span><span><a href="#tournaments"><strong>Try a sectional</strong></a>There are events for every level. ' +
+              '<a href="#tournaments">See upcoming tournaments &rarr;</a></span></li>' +
           "</ol>" +
           '<a class="btn heart" href="#learn">How to get started</a>' +
         "</section>" +
@@ -162,6 +166,8 @@
           '<a class="btn ghost sm" href="#tournaments">Tournaments &amp; results</a></div>' +
       "</section>" +
       "</div>";
+    view.querySelectorAll("[data-then]").forEach(function (a) { a.addEventListener("click", function () { scrollAfterRoute = a.dataset.then; }); });
+    view.querySelectorAll("[data-newcomer]").forEach(function (a) { a.addEventListener("click", function () { play.day = "All"; play.newcomer = true; play.when = "any"; }); });
     var moreBtn = document.getElementById("more-news");
     if (moreBtn) moreBtn.addEventListener("click", function () {
       var col = document.getElementById("news-col"), open = col.classList.toggle("collapsed") === false;
@@ -417,6 +423,10 @@
         '<h3>Practice online</h3><p>Bridge Base Online has free robot games and casual tables at any hour.</p><p>' + ext("https://www.bridgebase.com/", "Play on Bridge Base Online") + "</p></div></section>";
 
     view.querySelectorAll("[data-scroll]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); document.getElementById(a.dataset.scroll).scrollIntoView({ behavior: "smooth" }); }); });
+    if (scrollAfterRoute) {
+      var target = document.getElementById(scrollAfterRoute); scrollAfterRoute = null;
+      if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
+    }
     view.querySelectorAll("[data-goto]").forEach(function (a) { a.addEventListener("click", function () { play.day = a.dataset.goto; play.newcomer = true; play.when = "any"; }); });
     view.querySelectorAll("[data-newcomer]").forEach(function (a) { a.addEventListener("click", function () { play.day = "All"; play.newcomer = true; play.when = "any"; }); });
   }
