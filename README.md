@@ -27,7 +27,7 @@ Cloudflare Pages.
 - **Play**: filter games by day, time of day, region, town/club name, and newcomer-friendly. Each club opens a detail panel with its schedule, contact, directions and ACBL results link.
 - **Tournaments**: upcoming events with sessions, "Add to Google Calendar", directions and flyer links; links to results. Ends with "Tournaments beyond EMBA": the other New England units and neighboring districts from `links` in `data/site.json`.
 - **Learn**: a three-step path for new players and a list of newcomer-friendly games. A "Kinds of games" section explains duplicate, open and newcomer games, pairs, Swiss teams, sectionals/regionals/NABCs, masterpoints and finding a partner.
-- **Learn** also lists local teachers from the sheet's optional **Teachers** tab (`data/teachers.json`), sorted by town. Each name opens the teacher's ACBL profile if the tab's optional ACBL profile column has one, otherwise an ACBL directory search for the name. A "Kinds of games" section explains duplicate, open and newcomer games, pairs, Swiss teams, sectionals/regionals/NABCs, masterpoints and finding a partner.
+- **Learn** also lists local teachers from the sheet's optional **Teachers** tab (`data/teachers.json`), sorted by town. Each name opens the teacher's ACBL profile if the tab's optional ACBL profile column has one, otherwise an ACBL directory search for the name.
 - **Members**: searchable new-rank table, Nifty 150 and Ace of Clubs links, In Memoriam, 2025 winners.
 - **Who's Who**: officers, board and committees. Every name opens a contact form; the message is emailed to that person without showing their address. Ends with a short About EMBA and the webmaster contact. Old `#about` links still land here.
 
