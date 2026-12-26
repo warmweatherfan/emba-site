@@ -136,7 +136,8 @@
     var todayList = today.length ? today.slice(0, SHOW).map(function (x) {
       var type = gameType(x.game);
       return '<li><span class="t">' + fmtTime(x.game.time) + '</span><span class="c"><strong>' + esc(x.club.name) + "</strong>" +
-        '<span class="muted">' + esc(x.club.town) + '</span></span><span class="pill' + (type === "Lesson" ? " lesson" : "") + '">' + type + "</span></li>";
+        '<span class="muted">' + esc(x.club.town) + '</span></span><a class="pill' + (type === "Lesson" ? " lesson" : "") + '" href="#play" data-day="' + tk + '"' + (type === "Open" ? "" : ' data-newcomer="1"') +
+        ' title="See today&rsquo;s ' + (type === "Open" ? "" : "newcomer-friendly ") + 'games on Play">' + type + "</a></li>";
     }).join("") : '<li class="none">No club games are listed for today. Try tomorrow, or play online on Bridge Base Online.</li>';
     var more = today.length - SHOW;
 
@@ -344,7 +345,7 @@
         '<div class="body"><div class="title-row"><h3>' + esc(ev.title) + '</h3><span class="badge">' + esc(ev.kind) + "</span>" +
         (silver ? '<span class="badge silver">Silver points</span>' : "") + (ev.kind === "Regional" ? '<span class="badge gold">Gold points</span>' : "") + (ev.kind === "NABC" ? '<span class="badge gold">Platinum and gold points</span>' : "") + "</div>" +
         '<div class="muted">' + fmtRange(ev) + " &middot; " + esc(ev.venue) + (ev.venue !== ev.address ? ", " + esc(ev.address) : "") + "</div>" + sessions +
-        '<div class="btn-row">' + ext(gcalUrl(ev), "Add to Google Calendar", "btn sm") + ext(mapsUrl(ev.address), "Directions", "btn ghost sm") +
+        '<div class="btn-row">' + ext(gcalUrl(ev), "Add to Google Calendar", "btn sm") + (ev.kind === "NABC" ? "" : ext(mapsUrl(ev.address), "Directions", "btn ghost sm")) +
         (ev.flyer ? ext(ev.flyer, "Flyer and session times (PDF)", "btn ghost sm") : "") + (ev.link ? ext(ev.link, ev.kind === "NABC" ? "ACBL website" : ev.kind === "Regional" ? "District 25 website" : "Event website", "btn ghost sm") : "") +
         "</div></div></article>";
     }).join("");
@@ -619,10 +620,12 @@
   }
   window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
   // data-then: open a page at a section. data-newcomer: open Play filtered to newcomer games.
+  // data-day: open Play on that day (the home page's game-type labels), newcomer filter only if data-newcomer is set too.
   document.addEventListener("click", function (e) {
-    var a = e.target.closest("a[data-then], a[data-newcomer]");
+    var a = e.target.closest("a[data-then], a[data-newcomer], a[data-day]");
     if (!a) return;
     if (a.dataset.newcomer) { play.day = "All"; play.newcomer = true; play.when = "any"; }
+    if (a.dataset.day) { play.day = a.dataset.day; play.newcomer = !!a.dataset.newcomer; play.when = "any"; play.region = "All"; play.q = ""; }
     if (a.dataset.then) {
       if (a.getAttribute("href") === (location.hash || "#home")) {
         e.preventDefault();
