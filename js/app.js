@@ -121,9 +121,19 @@
     return '<a' + (cls ? ' class="' + cls + '"' : "") + ' href="' + l.href + '"' + (l.then ? ' data-then="' + l.then + '"' : "") +
       (l.newcomer ? ' data-newcomer="1"' : "") + ">" + (inner || l.text) + "</a>";
   }
+  // A game whose label says it meets on one week of the month ("First Saturday of the month only")
+  // plays only on that week; every other game plays every week.
+  var NTH = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5 };
+  function playsOn(game, date) {
+    var m = /\b(first|second|third|fourth|fifth|last)\s+\w+\s+of\s+(the|each|every)\s+month/i.exec(game.label || "");
+    if (!m) return true;
+    var w = m[1].toLowerCase();
+    if (w === "last") return new Date(date.getFullYear(), date.getMonth(), date.getDate() + 7).getMonth() !== date.getMonth();
+    return Math.ceil(date.getDate() / 7) === NTH[w];
+  }
   function renderHome() {
     var tk = todayKey(), now = new Date();
-    var today = allGames().filter(function (x) { return x.game.day === tk && !x.club.stale; });
+    var today = allGames().filter(function (x) { return x.game.day === tk && !x.club.stale && playsOn(x.game, now); });
     var nc = allGames().filter(function (x) { return x.game.newcomer && !x.club.stale; });
     var SHOW = 5;
 
