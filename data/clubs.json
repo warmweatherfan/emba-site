@@ -442,27 +442,6 @@
   ]
  },
  {
-  "id": "sagamore-bridge-club-plymouth",
-  "name": "Sagamore Bridge Club",
-  "town": "Plymouth",
-  "region": "South Shore",
-  "venue": "Zion Lutheran Church",
-  "address": "384 Court St, Plymouth, MA",
-  "contact": "Stan Piltch",
-  "phone": "781-465-4050",
-  "email": "stan@piltchservices.com",
-  "web": "https://www.sagamorebridgeclub.net",
-  "acbl": "https://my.acbl.org/club-results/204131",
-  "games": [
-   {
-    "day": "Thu",
-    "time": "10:15",
-    "label": "Open Pairs"
-   }
-  ],
-  "note": "Park in back. Enter through the large glass doors and go downstairs."
- },
- {
   "id": "saltmarsh-dbc-nantucket",
   "name": "Saltmarsh DBC",
   "town": "Nantucket",
