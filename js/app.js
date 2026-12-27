@@ -95,22 +95,23 @@
   var scrollAfterRoute = null; // set by a link that should open a page at a particular section (data-then)
 
   // The three first steps for new players, shown on the home page's Learn card and on the Learn page.
-  // Written once here so the two can't drift apart. "home" is the short line for the card, "page" the fuller text.
+  // Written once here so the two can't drift apart. "home" is the short line for the card, "page" the fuller text;
+  // the card links to "homeLink" if set, else the first of "links".
   function learnSteps() {
     var nc = allGames().filter(function (x) { return x.game.newcomer && !x.club.stale; }).length;
+    var teacher = data.teachers.length ? [{ text: "Find a teacher near you", href: "#learn", then: "local-teachers" }] : [];
+    var teacherTitle = data.teachers.length ? { href: "#learn", then: "local-teachers" } : { href: "#learn" };
     return [
-      { title: "Try bridge free online", home: "Free ACBL classes and videos teach the basics at home.",
-        page: "ACBL, the American Contract Bridge League, offers a free introductory class on Zoom, online beginner classes and a library of short videos, so you can learn the basics at home at your own pace.",
-        titleLink: { href: "#learn" },
-        links: [{ text: "Free ACBL lessons", href: "https://www.acbl.org/learn/", ext: true },
-                { text: "ACBL video library", href: "https://www.acbl.org/video-library/", ext: true },
-                { text: "New to bridge? ACBL&rsquo;s starter guide", href: "https://www.acbl.org/bff/", ext: true }] },
-      { title: "Take a beginner course", home: "Six to eight weeks with a local teacher, no experience needed.",
-        page: "Most courses run six to eight weeks and assume no experience. ACBL-accredited teachers across the unit teach at clubs, libraries and senior centers.",
-        titleLink: data.teachers.length ? { href: "#learn", then: "local-teachers" } : { href: "#learn" },
-        links: (data.teachers.length ? [{ text: "Find a teacher near you", href: "#learn", then: "local-teachers" }] : [])
-          .concat([{ text: "Search ACBL&rsquo;s teacher directory", href: "https://my.acbl.org/teachers/directory", ext: true }]) },
-      { title: "Play a newcomer game", home: numWord(nc) + " newcomer-friendly game" + (nc === 1 ? "" : "s") + " every week, some with a short lesson first.",
+      { title: "Take a beginner class", home: "Local teachers and clubs run beginner courses. No experience needed.",
+        page: "Local teachers and clubs run beginner courses, usually six to eight weeks, with no experience needed. ACBL-accredited teachers across the unit teach at clubs, libraries and senior centers.",
+        titleLink: teacherTitle,
+        links: teacher.concat([{ text: "Search ACBL&rsquo;s teacher directory", href: "https://my.acbl.org/teachers/directory", ext: true }]) },
+      { title: "Keep learning", home: "Follow-up classes and practice sessions build on your course, and ACBL&rsquo;s free videos help between classes.",
+        homeLink: { text: "ACBL lessons and videos", href: "https://www.acbl.org/learn/", ext: true },
+        page: "Follow-up classes and practice sessions build on what you learned. Between classes, ACBL&rsquo;s free lessons and short videos are a good way to review.",
+        titleLink: teacherTitle,
+        links: teacher.concat([{ text: "ACBL lessons and videos", href: "https://www.acbl.org/learn/", ext: true }]) },
+      { title: "Play your first games", home: numWord(nc) + " newcomer-friendly game" + (nc === 1 ? "" : "s") + " every week, some with a short lesson first.",
         page: "499er, novice and supervised games are limited to newer players, and a director or teacher is on hand to help. Some include a short lesson before play.",
         titleLink: { href: "#play", newcomer: true },
         links: [{ text: "See newcomer games", href: "#play", newcomer: true }] }
@@ -180,7 +181,7 @@
           "<p>New to bridge, or coming back to it? Start with these three steps.</p>" +
           '<ol class="lsteps">' + learnSteps().map(function (st, i) {
             return '<li><span class="num" aria-hidden="true">' + (i + 1) + "</span><span>" + stepLink(st.titleLink, "", "<strong>" + st.title + "</strong>") +
-              st.home + " " + stepLink(st.links[0], "", st.links[0].text + " &rarr;") + "</span></li>";
+              st.home + " " + stepLink(st.homeLink || st.links[0], "", (st.homeLink || st.links[0]).text + " &rarr;") + "</span></li>";
           }).join("") +
           "</ol>" +
           '<a class="btn heart" href="#learn">How to get started</a>' +
