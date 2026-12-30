@@ -204,17 +204,14 @@
   },
   {
    "name": "Tournament",
-   "chair": "Stan Piltch",
+   "chair": "David Aronson",
    "members": [
-    "Saul Agranoff",
-    "David Aronson",
-    "Cathy Cooper",
-    "David Metcalf",
-    "Rita Vachani",
-    "Abhijit Dutta",
+    "Tom Shea",
     "Rob Jones",
-    "Hardin Matthews",
-    "Curtis Barton"
+    "Saul Agranoff",
+    "Stuart Whittle",
+    "Rita Vachani",
+    "Muriel Golden"
    ]
   },
   {
